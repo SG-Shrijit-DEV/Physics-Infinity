@@ -49,15 +49,23 @@ export function SearchClient() {
   const results = useMemo(() => {
     const t = q.trim().toLowerCase();
     if (!t) return [];
+    // Word-order independent: every word must appear somewhere, so "law gauss" finds Gauss's law.
+    const terms = t.split(/\s+/).filter(Boolean);
     return all
       .filter((h) => kind === "All" || h.kind === kind)
       .map((h) => {
         const title = h.title.toLowerCase();
         const sub = h.sub.toLowerCase();
+        const hay = `${title} ${sub}`;
+        if (!terms.every((term) => hay.includes(term))) return { ...h, score: 0 };
         let score = 0;
         if (title === t) score += 200;
-        if (title.startsWith(t)) score += 120;
-        if (title.includes(t)) score += 70;
+        else if (title.startsWith(t)) score += 120;
+        else if (terms.every((term) => title.includes(term))) score += 80;
+        else if (title.includes(t)) score += 70;
+        else score += 35;
+        // Reward titles that cover more of the query over titles that merely mention it once.
+        score += terms.filter((term) => title.includes(term)).length * 12;
         if (sub.includes(t)) score += 25;
         if (h.kind === "Chapter") score += 8;
         return { ...h, score };
@@ -123,7 +131,11 @@ export function SearchClient() {
         </div>
       ) : (
         <div className="mt-8">
-          <div className="text-[11.5px] text-ink-500">{results.length} results for “{q}”</div>
+          <div className="text-[11.5px] text-ink-500">
+            {results.length}
+            {results.length === 60 ? "+" : ""} results for “{q.trim()}”
+            {kind !== "All" && ` in ${kind.toLowerCase()}s`}
+          </div>
           <div className="mt-5 space-y-7">
             {Object.entries(grouped).map(([k, items]) => {
               const Icon = KIND_ICON[k as keyof typeof KIND_ICON] ?? Layers;
