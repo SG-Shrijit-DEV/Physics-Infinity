@@ -5,31 +5,31 @@ A complete physics learning universe — Class 10 through IPhO — built as one 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm run build   # 143 prerendered routes
+npm run build   # 176 prerendered pages
 ```
 
 ## The map
 
 | Area | Routes | What it is |
 | --- | --- | --- |
-| Knowledge tree | `/learn`, `/learn/<chapter>?stage=1…12` | 62 chapters in 10 domains, each with a 12-stage ladder |
+| Knowledge tree | `/learn`, `/learn/<chapter>?stage=1…12` | 61 chapters in 10 domains, each with a 12-stage ladder |
 | Dependency graph | `/graph` | Every prerequisite edge, traceable upstream and downstream |
 | Practice engine | `/practice`, `/practice/run?chapter=…&stage=…&n=…&seed=…` | Generated + curated problems, timed runner, XP, revision scheduling |
 | Simulations | `/simulations`, `/simulations/<slug>` | 10 live canvas labs (projectile, SHM, YDSE, orbit, field, lens, gas, relativity…) |
 | AI tutor | `/tutor` | Socratic, hints-only coach with voice I/O, whiteboard and derivation lab |
 | Roadmaps | `/roadmaps`, `/roadmaps/<slug>` | Seven paths: boards → JEE Main → JEE Adv → NSEP → INPhO → IPhO → engineering |
-| Planner | `/planner` | 6-month / 1-year / 2-year plans with an honest capacity check |
+| Planner | `/planner` | 6-month / 1-year / 2-year plans from real hours; chapters that do not fit are listed, never silently dropped |
 | FPM Classes | `/fpm`, `/fpm/classrooms`, `/fpm/schedule`, `/fpm/homework`, `/fpm/enroll`, `/pricing` | Seven mentored batches, YouTube video tracks, daily assignments |
-| Library | `/library`, `/library/<id>` | 28 free books and paper archives (NCERT, Irodov, Pathfinder, OCW, Feynman…) |
+| Library | `/library`, `/library/<id>` | 57 free books, courses and archives (NCERT, Irodov, Pathfinder, OCW, Feynman, IPhO/EuPhO/BPhO papers…) |
 | Formulas | `/formulas` | Every equation in the tree, with conditions and a copy-LaTeX button |
-| Encyclopedia | `/encyclopedia` | 23 entries on the ideas underneath the syllabus |
+| Encyclopedia | `/encyclopedia` | 50 entries on the ideas underneath the syllabus, each cross-linked to the chapters it explains |
 | Olympiad lab | `/olympiad` | NSEP→IPhO pathway, experimental physics, error budgets |
 | Student | `/dashboard`, `/dashboard/mistakes`, `/dashboard/achievements`, `/arena` | Mastery, readiness, mistake notebook, ranks, weekly league |
 | Admin | `/admin` | Content coverage matrix and inventory (noindex) |
 
 ## Rules the product holds itself to
 
-- **Nothing is behind a paywall.** All 62 chapters, all ladder stages, every problem, the simulations, the library and the planner are free with no account. Batches sell structure and feedback, never content.
+- **Nothing is behind a paywall.** All 61 chapters, all ladder stages, every problem, the simulations, the library and the planner are free with no account. Batches sell structure and feedback, never content.
 - **No public schedules.** FPM batch timings are members-only; non-members see the shape of the week (`BatchGate`, `SchedulePanel`) but never the clock. `/fpm/schedule` is `noindex`.
 - **The tutor never answers.** `src/lib/coach.ts` reads each chapter's ideas/pitfalls/tricks and returns one Socratic move at a time. It runs locally — no query leaves the device.
 - **Progress is local-first.** `LearnerProvider` + `localStorage` (`physics-infinity:learner:v1`), so the whole platform works offline after first load with no sign-up.
@@ -47,7 +47,7 @@ src/
     fpm/                   HomeworkBoard, EnrollWizard, BatchGate, SchedulePanel
     arena/ ai/ sims/ library/ ui/
   data/
-    curriculum/            8 domain files + types + index (62 chapters, formulas, videos)
+    curriculum/            8 domain files + types + index (61 chapters); deep-dives-a/b/c + enrichment + formulas-extra merge long-form essays, extra pitfalls/tricks and formulas at load time
     questions/             generators (parametric numericals), mcqs, stages
     fpm.ts homework.ts roadmaps.ts encyclopedia.ts pricing.ts rivals.ts approaches.ts sims.ts library.ts
   lib/
@@ -59,6 +59,6 @@ Design system lives in `src/app/globals.css` (`@theme inline`): ink-950 `#05060a
 
 ## Content notes
 
-- Curriculum data is hand-written per chapter: ideas, formulas with conditions, pitfalls, tricks, history, real-world uses, prerequisites, exam tags, FPM week, video ids (verified YouTube ids only), and an optional deep dive.
+- Curriculum data is hand-written per chapter: ideas, formulas with conditions, pitfalls, tricks, history, real-world uses, prerequisites, exam tags, FPM week, video ids (verified YouTube ids only), and a deep dive. All 61 chapters have a deep dive essay (roughly 200 words each, ~11,000 words total) and at least three pitfalls, two tricks and four formulas.
 - Numerical questions are generated parametrically with a seed, so `?seed=` reproduces a set exactly and every answer is computed rather than transcribed.
 - Only free, legally linkable sources are listed in `/library`; the copyright note on the browser makes that explicit.

@@ -12,6 +12,7 @@ import { DEEP_DIVES_A } from "@/data/deep-dives-a";
 import { DEEP_DIVES_B } from "@/data/deep-dives-b";
 import { DEEP_DIVES_C } from "@/data/deep-dives-c";
 import { EXTRA_PITFALLS, EXTRA_TRICKS } from "@/data/enrichment";
+import { EXTRA_FORMULAS } from "@/data/formulas-extra";
 
 export * from "./types";
 
@@ -39,6 +40,11 @@ for (const c of CHAPTERS) {
   if (pit) c.pitfalls = [...new Set([...c.pitfalls, ...pit])];
   const trk = EXTRA_TRICKS[c.id];
   if (trk) c.tricks = [...new Set([...c.tricks, ...trk])];
+  const fml = EXTRA_FORMULAS[c.id];
+  if (fml) {
+    const names = new Set(c.formulas.map((f) => f.name.toLowerCase()));
+    c.formulas = [...c.formulas, ...fml.filter((f) => !names.has(f.name.toLowerCase()))];
+  }
 }
 
 export const CHAPTER_MAP: Record<string, Chapter> = Object.fromEntries(

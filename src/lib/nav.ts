@@ -26,6 +26,7 @@ export const NAV: NavItem[] = [
   { label: "Library", href: "/library", desc: "Free books & papers", group: "Resources" },
   { label: "Formula Universe", href: "/formulas", desc: "Every equation", group: "Resources" },
   { label: "Encyclopedia", href: "/encyclopedia", desc: "Concepts & history", group: "Resources" },
+  { label: "Search", href: "/search", desc: "Everything, indexed", group: "Resources" },
   { label: "Mistake Notebook", href: "/dashboard/mistakes", desc: "Your error log", group: "You" },
   { label: "Dashboard", href: "/dashboard", desc: "Progress & readiness", group: "You" },
   { label: "Achievements", href: "/dashboard/achievements", desc: "Ranks & badges", group: "You" },
@@ -67,6 +68,7 @@ export const FOOTER_LINKS: { title: string; items: { label: string; href: string
     title: "Resources",
     items: [
       { label: "Library", href: "/library" },
+      { label: "Search", href: "/search" },
       { label: "Formula Universe", href: "/formulas" },
       { label: "Encyclopedia", href: "/encyclopedia" },
     ],
