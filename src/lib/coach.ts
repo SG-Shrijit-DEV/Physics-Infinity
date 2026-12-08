@@ -2,6 +2,7 @@
 
 import { CHAPTERS } from "@/data/curriculum";
 import type { Chapter } from "@/data/curriculum/types";
+import { ENTRIES } from "@/data/encyclopedia";
 
 /* ────────────────────────────────────────────────────────────────
    A deterministic Socratic coach. It never gives the answer.
@@ -19,6 +20,8 @@ export type CoachMove =
 export interface CoachTurn {
   move: CoachMove;
   chapterTitle: string;
+  /** encyclopedia entry worth reading alongside this turn */
+  entry?: { id: string; term: string };
 }
 
 const OPENERS = [
@@ -61,6 +64,12 @@ function chapterFromMessage(message: string): Chapter | undefined {
   const scored = CHAPTERS.map((c) => {
     let s = 0;
     if (t.includes(c.title.toLowerCase())) s += 100;
+    // Word-level title overlap: "stuck on rotation" should find Rotational Motion,
+    // not a chapter that mentions rotation once in its ideas.
+    for (const w of c.title.toLowerCase().split(/\W+/)) {
+      if (w.length > 4 && t.includes(w)) s += 45;
+      else if (w.length > 4 && t.includes(w.slice(0, Math.max(5, w.length - 3)))) s += 18;
+    }
     for (const tag of c.tags) if (tag.length > 3 && t.includes(tag.toLowerCase())) s += 12;
     for (const kw of c.ideas) {
       const words = kw.toLowerCase().split(/\W+/).filter((w) => w.length > 4);
@@ -73,6 +82,18 @@ function chapterFromMessage(message: string): Chapter | undefined {
     return { c, s };
   }).sort((a, b) => b.s - a.s);
   return scored[0]?.s > 0 ? scored[0].c : undefined;
+}
+
+/** Match an encyclopedia concept so the coach can point at the deep idea, not just the chapter. */
+function entryFromMessage(message: string) {
+  const t = message.toLowerCase();
+  return ENTRIES.map((e) => {
+    let s = 0;
+    if (t.includes(e.term.toLowerCase())) s += 80;
+    for (const w of e.term.toLowerCase().split(/\W+/)) if (w.length > 4 && t.includes(w)) s += 20;
+    for (const w of e.short.toLowerCase().split(/\W+/)) if (w.length > 6 && t.includes(w)) s += 2;
+    return { e, s };
+  }).sort((a, b) => b.s - a.s)[0];
 }
 
 /** Detect what the student is doing so the coach responds to the move, not the topic. */
@@ -89,6 +110,8 @@ function classify(message: string): "question" | "stuck" | "attempt" | "answer" 
 export function coach(message: string, turnIndex: number): CoachTurn {
   const ch = chapterFromMessage(message);
   const mode = classify(message);
+  const best = entryFromMessage(message);
+  const entry = best && best.s >= 20 ? { id: best.e.id, term: best.e.term } : undefined;
   const seed = turnIndex * 7919 + message.length * 31;
 
   if (mode === "meta") {
@@ -102,9 +125,20 @@ export function coach(message: string, turnIndex: number): CoachTurn {
   }
 
   if (!ch) {
+    if (entry) {
+      const full = ENTRIES.find((e) => e.id === entry.id)!;
+      return {
+        move: {
+          kind: "nudge",
+          text: `You are asking about ${full.term}: ${full.short} Before I start questioning you — what do you already believe about it, and which chapter did you meet it in?`,
+        },
+        chapterTitle: full.category,
+        entry,
+      };
+    }
     return {
       move: {
-        kind: ch ? "question" : "scope",
+        kind: "scope",
         text: "I cannot tell which chapter this belongs to yet. Name the chapter — or paste the problem statement with the given quantities — and I will start from the right end.",
       },
       chapterTitle: "Unscoped",
@@ -119,6 +153,7 @@ export function coach(message: string, turnIndex: number): CoachTurn {
         text: `Start smaller. In ${ch.title}, the first thing that must be true is: ${idea} Does that hold in your problem? If not, which assumption breaks?`,
       },
       chapterTitle: ch.title,
+      entry,
     };
   }
 
@@ -143,6 +178,7 @@ export function coach(message: string, turnIndex: number): CoachTurn {
         formula: { name: f.name, latex: f.latex },
       },
       chapterTitle: ch.title,
+      entry,
     };
   }
 

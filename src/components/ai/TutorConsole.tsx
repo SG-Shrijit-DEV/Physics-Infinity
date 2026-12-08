@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Send, Sparkles, Mic, MicOff, Volume2, VolumeX, ShieldQuestion } from "lucide-react";
 import { coach, openingLine, COACH_RULES, type CoachTurn } from "@/lib/coach";
@@ -139,7 +140,14 @@ export function TutorConsole() {
                 )}
               >
                 {m.from === "coach" && m.chapterTitle && m.chapterTitle !== "Coach" && (
-                  <div className="mb-1 text-[9.5px] uppercase tracking-wider text-ink-500">{m.chapterTitle}</div>
+                  <div className="mb-1 flex items-center gap-1.5 text-[9.5px] uppercase tracking-wider text-ink-500">
+                    {m.chapterTitle}
+                    {m.entry && (
+                      <Link href={`/encyclopedia#${m.entry.id}`} className="normal-case tracking-normal text-plasma-300 hover:text-plasma-200">
+                        · {m.entry.term}
+                      </Link>
+                    )}
+                  </div>
                 )}
                 <p className="text-[12.5px] leading-relaxed whitespace-pre-wrap">{m.move.text}</p>
                 {"formula" in m.move && m.move.formula && (
