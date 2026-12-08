@@ -401,11 +401,20 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
 
               {ch.deepDive && (
                 <Panel title="Deep dive" icon={GraduationCap} tone="quark">
-                  <div className="notes space-y-3">
-                    {ch.deepDive.split("\n\n").map((para, i) => (
-                      <p key={i} className="text-[13.5px] leading-relaxed text-ink-200"><RichTex text={para} /></p>
-                    ))}
+                  <div className="mb-3 flex flex-wrap items-center gap-2 text-[10.5px] text-ink-500">
+                    <span>{ch.deepDive.split(/\s+/).filter(Boolean).length.toLocaleString("en")} words</span>
+                    <span className="text-ink-700">·</span>
+                    <span>~{Math.max(1, Math.round(ch.deepDive.split(/\s+/).filter(Boolean).length / 200))} min read</span>
+                    <span className="text-ink-700">·</span>
+                    <span>the essay behind the formulas</span>
                   </div>
+                  <Collapsible label="Read the essay" count={ch.deepDive.split("\n\n").length}>
+                    <div className="notes space-y-3">
+                      {ch.deepDive.split("\n\n").map((para, i) => (
+                        <p key={i} className="text-[13.5px] leading-relaxed text-ink-200"><RichTex text={para} /></p>
+                      ))}
+                    </div>
+                  </Collapsible>
                 </Panel>
               )}
 
@@ -599,6 +608,30 @@ function Row({ k, v }: { k: string; v: string }) {
     <div className="flex items-center justify-between">
       <span className="text-ink-400">{k}</span>
       <span className="font-mono text-ink-200 tabular">{v}</span>
+    </div>
+  );
+}
+
+function Collapsible({
+  label, count, children, open: initial = false,
+}: {
+  label: string;
+  count?: number;
+  children: React.ReactNode;
+  open?: boolean;
+}) {
+  const [open, setOpen] = useState(initial);
+  return (
+    <div>
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-3 py-1 text-[11px] text-ink-300 transition-colors hover:border-white/30 hover:text-white"
+      >
+        {open ? "Collapse" : label}
+        {typeof count === "number" && <span className="font-mono text-[9.5px] text-ink-600">{count} ¶</span>}
+        <ChevronRight className={cn("h-3 w-3 transition-transform", open && "rotate-90")} />
+      </button>
+      {open && <div className="mt-3 animate-fade">{children}</div>}
     </div>
   );
 }
