@@ -129,6 +129,38 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
     setShowHint(false);
   }
 
+  // Keyboard shortcuts: A–D (or 1–4) answers, Enter advances, H reveals the hint.
+  // Skipped while the learner is typing, and never hijacks Escape or browser keys.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || done || !q?.options) return;
+      const key = e.key.toLowerCase();
+      const letters = ["a", "b", "c", "d"];
+      const byLetter = letters.indexOf(key);
+      const byNumber = "1234".indexOf(key);
+      const choice = byLetter >= 0 ? byLetter : byNumber;
+      if (choice >= 0 && choice < q.options.length) {
+        e.preventDefault();
+        submit(choice);
+        return;
+      }
+      if (key === "enter" && revealed) {
+        e.preventDefault();
+        next();
+        return;
+      }
+      if (key === "h" && !revealed) {
+        e.preventDefault();
+        setShowHint(true);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q, revealed, done]);
+
   function rerunFlagged() {
     const subset = questions.filter((x) => flagged.has(x.id));
     if (!subset.length) return;
@@ -336,6 +368,12 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
                 key={i}
                 onClick={() => submit(i)}
                 disabled={revealed}
+                aria-pressed={revealed ? isPicked : false}
+                aria-label={
+                  revealed
+                    ? `${opt}${isCorrect ? " — correct answer" : isPicked ? " — your answer, incorrect" : ""}`
+                    : opt
+                }
                 className={cn(
                   "group flex items-start gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all",
                   state === "idle" && "border-white/8 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.05]",
@@ -394,7 +432,11 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
         )}
 
         {revealed && (
-          <div className="animate-rise mt-6 rounded-2xl border border-white/8 bg-ink-950/50 p-5">
+          <div
+            role="status"
+            aria-live="polite"
+            className="animate-rise mt-6 rounded-2xl border border-white/8 bg-ink-950/50 p-5"
+          >
             <div className="mb-2 flex items-center gap-2">
               <Check className="h-3.5 w-3.5 text-gluon-300" />
               <span className="text-[12px] font-medium text-white">Worked solution</span>
@@ -423,12 +465,22 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
       </div>
 
       <div className="mt-4 flex items-center justify-between text-[11.5px] text-ink-500">
-        <span>
+        <span role="status" aria-live="polite">
           {answers.length > 0 && `${correctCount}/${answers.length} correct · ${accuracy}%`}
         </span>
-        <span className="flex items-center gap-1.5">
-          <span className={cn("h-1.5 w-1.5 rounded-full", answers.length && answers[answers.length - 1].correct ? "bg-gluon-400" : "bg-ink-600")} />
-          auto-saving progress
+        <span className="flex items-center gap-3">
+          <span className="hidden items-center gap-1.5 sm:flex">
+            <kbd className="rounded border border-white/12 px-1 text-[10px] text-ink-400">A</kbd>
+            <span className="text-ink-600">–</span>
+            <kbd className="rounded border border-white/12 px-1 text-[10px] text-ink-400">D</kbd>
+            <span className="ml-1">answer</span>
+            <kbd className="ml-1.5 rounded border border-white/12 px-1 text-[10px] text-ink-400">↵</kbd>
+            <span>next</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className={cn("h-1.5 w-1.5 rounded-full", answers.length && answers[answers.length - 1].correct ? "bg-gluon-400" : "bg-ink-600")} />
+            auto-saving progress
+          </span>
         </span>
       </div>
     </div>
