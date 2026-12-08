@@ -476,6 +476,22 @@ export const examQuestions: ItemBuilder = (ch) => {
 
 const tricksSafe = () => trickQuestions;
 
+/**
+ * Rotate the option order by a hash of the question text.
+ *
+ * Without this, every builder that knew its answer was "statement A" would ship
+ * that answer as option 1, and a learner could beat the bank by always picking
+ * position 1. Assertion–reason items rotate too — their options are labelled, so
+ * the rotation only changes where each label sits.
+ */
+function decorrelate(item: ConceptItem): ConceptItem {
+  const shift = pick(hashStr(item.q + item.options[item.answer]), 4);
+  if (shift === 0) return item;
+  const opts = [...item.options];
+  const rotated = [...opts.slice(opts.length - shift), ...opts.slice(0, opts.length - shift)];
+  return { ...item, options: rotated as [string, string, string, string], answer: (opts.length - shift + item.answer) % opts.length };
+}
+
 /** Builds a deterministic, deduplicated bank of *N* items for one chapter + stage. */
 export function conceptBank(ch: Chapter, stage: number, count: number): ConceptItem[] {
   const builders: ItemBuilder[] =
@@ -501,7 +517,7 @@ export function conceptBank(ch: Chapter, stage: number, count: number): ConceptI
       const key = `${item.q}|${item.options.join("|")}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      out.push(item);
+      out.push(decorrelate(item));
     }
   }
   // Reasoning banks are small by nature (5–12 honest items per chapter).

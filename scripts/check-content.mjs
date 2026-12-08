@@ -103,6 +103,17 @@ console.log("\nQuestions");
   const dupOptions = Q.MCQS.filter((m) => new Set(m.options.map((o) => o.trim())).size !== m.options.length);
   dupOptions.length ? soft(`repeated options inside a question: ${dupOptions.map((m) => m.id).join(", ")}`) : ok("no repeated options within a question");
 
+  // A predictable answer position lets a learner beat the bank without reading it.
+  {
+    const hist = [0, 0, 0, 0];
+    for (const m of Q.MCQS) if (m.answer >= 0 && m.answer < 4) hist[m.answer]++;
+    const total = hist.reduce((a, b) => a + b, 0) || 1;
+    const worst = Math.max(...hist.map((h) => h / total));
+    worst > 0.4
+      ? bad(`answer positions are skewed: ${hist.map((h, i) => `${i}=${((100 * h) / total).toFixed(1)}%`).join(", ")}`)
+      : ok(`answers are evenly spread across the four positions (worst ${(worst * 100).toFixed(1)}%)`);
+  }
+
   const badStage = Q.MCQS.filter((m) => !(m.stage >= 4 && m.stage <= 12));
   badStage.length ? bad(`MCQ stage outside 4–12: ${badStage.map((m) => `${m.id}=${m.stage}`).join(", ")}`) : ok("MCQ stages all inside the ladder");
 
