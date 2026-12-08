@@ -6,8 +6,9 @@ A complete physics learning universe — Class 10 through IPhO — built as one 
 npm install
 npm run dev     # http://localhost:3000
 npm run build   # 177 prerendered pages
-npm run check   # content + planner integrity gate
-npm run verify  # check + typecheck + lint + build
+npm test        # 27-assertion test suite (determinism, answer keys, coverage, planner, tutor)
+npm run check   # content + planner integrity gate (44 checks)
+npm run verify  # check + test + typecheck + lint + build
 ```
 
 ## The map
@@ -79,8 +80,8 @@ Honest list of what is not finished; the content gate (`npm run check`) prints t
 
 - **Depth within a cell is bounded.** All 549 cells have a pool and can fill a 24-question paper from their own stage (gate-enforced), but a chapter with four numerical generators still has a finite supply per stage — the reasoning bank and the seed variation raise it, and repeated long sessions will eventually meet a repeat. Adding generators raises the floor; `npm run check` reports the register.
 - **Question counts are lower bounds.** The footer figure (52,956) counts the largest set the runner can build per cell plus parametric headroom; it is a floor, not a total, because seeds are unbounded. Per-stage labels on chapter pages quote the measured distinct stems for that stage across the tree.
-- **The reasoning bank is templated, not hand-authored.** Its items are true by construction (each is quoted from the chapter's own ideas, pitfalls, tricks, formulas or dependency edges), but the phrasing is generated from a handful of stems per builder. The 175 original hand-written MCQs remain as the bespoke core.
+- **Most reasoning items are templated, not hand-authored.** They are true by construction (quoted from each chapter's own ideas, pitfalls, tricks, formulas or dependency edges), but the phrasing comes from a handful of stems per builder. There are now **208 hand-written items** — 175 original plus 33 stage-7 depth questions with pitfall distractors — and hand-written items always rank first in a set, but the bespoke core covers roughly a third of the chapters so far.
 - **Video coverage.** All 61 chapters now map to at least one lecture, including MIT OpenCourseWare / Stanford recordings for the five advanced chapters that previously had none. Each of those five currently has one to two verified lectures rather than the usual four tracks, so the "4 lectures" expectation only holds for the introductory chapters.
 - **Single seed per generator sample.** Set contents change with `?seed=`, but the pools above are measured with one seed; treat ~29.5k as a floor.
 - **No backend of any kind.** Progress, notes and enrolment live in `localStorage`; `/fpm/enroll` is a demo and takes no payment. The leaderboard's other 24 rows are deterministic training partners, labelled as such on `/arena`.
-- **No test suite.** Verification is `npm run verify` (content gate + typecheck + lint + build) plus an HTML route sweep; there are no unit or e2e tests, and Playwright could not be installed in this environment.
+- **Browser tests are absent.** `npm test` covers the model deterministically (27 assertions: seed reproducibility, answer keys, distractor quality, cell coverage, URL clamping, learner maths, curriculum acyclicity, planner budgets, tutor behaviour). There is no DOM/e2e layer because Playwright cannot be installed in this environment, so rendering is checked with an HTML route sweep instead.

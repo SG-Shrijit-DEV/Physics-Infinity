@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s · Physics Infinity",
   },
   description:
-    "One continuous physics journey — Class 10 to JEE Advanced, NSEP, INPhO, APhO and IPhO. Concept chapters, 12-stage learning ladders, thousands of problems, simulations, FPM mentored classes and a complete free library.",
+    "One continuous physics journey — Class 10 to JEE Advanced, NSEP, INPhO, APhO and IPhO. Concept chapters, 12-stage learning ladders, 52,000+ graded problems, simulations, FPM mentored classes and a complete free library.",
   applicationName: "Physics Infinity",
   keywords: [
     "physics", "JEE Advanced", "JEE Main", "NSEP", "INPhO", "APhO", "IPhO",

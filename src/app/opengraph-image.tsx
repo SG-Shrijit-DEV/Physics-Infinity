@@ -50,7 +50,7 @@ export default function OpengraphImage() {
             Twelve stages per chapter.
           </span>
           <span style={{ fontSize: 24, color: "#96a2c0", marginTop: 22, maxWidth: 900 }}>
-            61 chapters · thousands of generated problems · ten simulations · free books · a Socratic tutor that never
+            61 chapters · 52,000+ graded problems · ten simulations · free books · a Socratic tutor that never
             gives the answer
           </span>
         </div>
