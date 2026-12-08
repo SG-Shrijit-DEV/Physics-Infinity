@@ -10,7 +10,7 @@ const BASE = "https://physicsinfinity.app";
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const staticRoutes = [
-    "", "/learn", "/roadmaps", "/practice", "/simulations", "/olympiad", "/tutor", "/graph",
+    "", "/learn", "/roadmaps", "/practice", "/simulations", "/lab", "/questions", "/olympiad", "/tutor", "/graph",
     "/fpm", "/fpm/classrooms", "/fpm/homework", "/fpm/enroll", "/library", "/formulas",
     "/encyclopedia", "/dashboard", "/dashboard/mistakes", "/dashboard/achievements", "/planner", "/arena", "/search",
   ].map((p) => ({ url: `${BASE}${p}`, lastModified: now, changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.8 }));
