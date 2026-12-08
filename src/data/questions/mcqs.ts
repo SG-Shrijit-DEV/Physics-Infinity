@@ -6,7 +6,7 @@ export interface MCQ {
   /** ladder stage: 4 concept, 6 conceptual, 7 reasoning, 8 hard, 9 pyq, 10 advanced, 11 olympiad, 12 arena */
   stage: number;
   difficulty: 1 | 2 | 3 | 4 | 5;
-  exam: "board" | "jee-main" | "jee-adv" | "nsep" | "inpho";
+  exam: "board" | "jee-main" | "jee-adv" | "nsep" | "inpho" | "apho" | "ipho" | "university";
   q: string;
   options: string[];
   answer: number;
@@ -856,7 +856,7 @@ const RAW: Omit<MCQ, "id">[] = [
     q: "After 4 half-lives, the fraction of a sample remaining is:",
     options: ["1/4", "1/8", "1/16", "1/32"],
     answer: 2,
-    solution: "(1/2)⁴ = 1/16.",
+    solution: "Each half-life halves the sample: after 4 half-lives the fraction left is $(1/2)^4 = 1/16$, i.e. 6.25%. The activity falls by the same factor, so a sample that is 1/16 as large is also 1/16 as active.",
     concept: "half-life",
   },
   {
@@ -925,7 +925,9 @@ const RAW: Omit<MCQ, "id">[] = [
   },
 ];
 
-export const MCQS: MCQ[] = RAW.map((m, i) => M(m, i));
+import { RAW_EXTRA } from "./mcqs-extra";
+
+export const MCQS: MCQ[] = [...RAW, ...RAW_EXTRA].map((m, i) => M(m, i));
 
 export function mcqsFor(chapterId: string, stage?: number): MCQ[] {
   return MCQS.filter((m) => m.chapterId === chapterId && (stage === undefined || m.stage === stage));

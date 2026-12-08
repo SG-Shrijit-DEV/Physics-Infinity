@@ -1035,6 +1035,10 @@ export const GENERATORS: Record<string, (r: Rng) => RawProblem> = {
   },
 };
 
+Object.assign(GENERATORS, GENERATORS_EXTRA);
+
+import { GENERATORS_EXTRA, CHAPTER_GENERATORS_EXTRA } from "./generators-extra";
+
 export interface ChapterGeneratorSpec {
   key: string;
   /** stages this generator feeds */
@@ -1237,6 +1241,10 @@ export const CHAPTER_GENERATORS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "reactance", stages: [6, 10] },
   ],
 };
+
+Object.entries(CHAPTER_GENERATORS_EXTRA).forEach(([k, v]) => {
+  CHAPTER_GENERATORS[k] = [...(CHAPTER_GENERATORS[k] ?? []), ...v];
+});
 
 export function generatorsFor(chapterId: string, stage: number): string[] {
   const specs = CHAPTER_GENERATORS[chapterId] ?? [];
