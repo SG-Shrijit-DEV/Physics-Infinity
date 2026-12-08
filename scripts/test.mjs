@@ -104,6 +104,20 @@ test("every mcq answer index points inside its options", () => {
     assert.ok(m.answer >= 0 && m.answer < m.options.length, `${m.id}: answer ${m.answer} outside options`);
   }
 });
+test("the worked solution states the value that is marked", () => {
+  for (const c of CHAPTERS) {
+    for (let stage = 4; stage <= 12; stage++) {
+      for (const q of S.buildFromParams({ chapter: c.id, stage: String(stage), n: "24", seed: "stated" }).questions) {
+        if (q.kind !== "numeric" || !q.numeric) continue;
+        const text = q.solution.join(" ");
+        assert.ok(
+          text.includes(String(q.numeric.value)),
+          `${q.id}: solution never states the marked value ${q.numeric.value}`,
+        );
+      }
+    }
+  }
+});
 test("every question has a written solution and a hint", () => {
   for (const c of CHAPTERS) {
     for (let stage = 4; stage <= 12; stage++) {

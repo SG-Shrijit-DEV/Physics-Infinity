@@ -54,7 +54,17 @@ function numericToQuestion(chapterId: string, stage: number, gen: string, seed: 
     // option and `numeric.value` can never disagree. Authored-choice items ask for
     // a formula or a shape, so there is no numeric answer to expose.
     numeric: authored ? undefined : { value: correct, unit: raw.unit, decimals: raw.decimals },
-    solution: raw.solution.map(sciText),
+    // A worked solution must actually state the answer that is being marked. Some
+    // generators print the intermediate at two or three decimals (or in scientific
+    // notation) and the keyed option is the rounded value, so close the gap
+    // explicitly instead of leaving the learner to infer the rounding.
+    solution: (() => {
+      const steps = raw.solution.map(sciText);
+      const stated = steps.some((x) => x.includes(String(correct)));
+      if (stated) return steps;
+      const places = raw.decimals === 0 ? "the nearest whole number" : `${raw.decimals} decimal place${raw.decimals === 1 ? "" : "s"}`;
+      return [...steps, `Rounded to ${places} this is ${correct}${raw.unit ? ` ${raw.unit}` : ""} — the value being marked.`];
+    })(),
     hint: sciText(raw.hint),
     concept: raw.concept,
     difficulty: DIFF_BY_STAGE[stage] ?? 3,
