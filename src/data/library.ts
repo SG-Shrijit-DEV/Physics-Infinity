@@ -16,9 +16,15 @@ export interface Book {
   source: string;
   chapters?: string[];
   free: true;
+  /** publication year or range, if meaningful */
+  year?: string;
+  /** one line on when this is the right book to open */
+  why?: string;
 }
 
 const NCERT = "https://ncert.nic.in/textbook/pdf";
+
+import { BOOKS_EXTRA } from "./library-extra";
 
 export const BOOKS: Book[] = [
   {
@@ -390,6 +396,7 @@ export const BOOKS: Book[] = [
     source: "data.nasa.gov",
     free: true,
   },
+  ...BOOKS_EXTRA,
 ];
 
 export const CATEGORIES = [

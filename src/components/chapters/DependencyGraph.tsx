@@ -47,7 +47,6 @@ export function DependencyGraph() {
 
     const maxDepth = Math.max(...CHAPTERS.map((c) => depth.get(c.id) ?? 0));
     const cols = maxDepth + 1;
-    const rows = 9;
     const colOf = (c: Chapter) => depth.get(c.id) ?? 0;
     // bucket by depth, order by domain then level
     const buckets = new Map<number, Chapter[]>();
@@ -73,7 +72,6 @@ export function DependencyGraph() {
         });
       });
     }
-    void rows;
     const pos = new Map(nodes.map((n) => [n.ch.id, n]));
     const edges: { from: Node; to: Node; key: string }[] = [];
     for (const n of nodes) {

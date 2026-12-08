@@ -40,9 +40,17 @@ export default async function BookPage({ params }: { params: Promise<{ id: strin
             <Chip tone="plasma">{b.level}</Chip>
             {b.pdf ? <Chip tone="gluon"><Download className="h-2.5 w-2.5" /> direct PDF</Chip> : <Chip tone="neutral">website</Chip>}
             <Chip tone="neutral">{b.source}</Chip>
+            {b.year && <Chip tone="neutral">{b.year}</Chip>}
           </div>
 
           <p className="mt-6 text-[14.5px] leading-relaxed text-ink-200">{b.blurb}</p>
+
+          {b.why && (
+            <div className="mt-6 rounded-2xl border border-plasma-500/15 bg-plasma-500/[0.05] px-4 py-3.5">
+              <div className="text-[10px] font-medium uppercase tracking-[0.14em] text-plasma-300">When to open this</div>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-ink-200">{b.why}</p>
+            </div>
+          )}
 
           {b.chapters && (
             <div className="mt-7">

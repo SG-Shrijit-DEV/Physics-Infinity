@@ -169,8 +169,7 @@ export function questionsForCategory(kind: "concept" | "numeric" | "mixed" | "ar
 export function totalQuestionCapacity() {
   // a claim we can actually back: sum over chapters x stages x variants
   let n = 0;
-  for (const [id, specs] of Object.entries(CHAPTER_GENERATORS)) {
-    void id;
+  for (const specs of Object.values(CHAPTER_GENERATORS)) {
     n += specs.length * 7 * 24;
   }
   return n + MCQS.length;

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useCanvas, grid, arrow } from "./useCanvas";
-import { cn } from "@/lib/cn";
 
 const PLASMA = "#5b8dff";
 const PHOTON = "#f7b955";
@@ -500,13 +499,9 @@ export function OrbitSim() {
     ctx.shadowBlur = 0;
     ctx.fillStyle = INK;
     ctx.font = "11px ui-monospace, monospace";
-    const speed = Math.hypot(b.vx, b.vy);
-    const vc = Math.sqrt(GM / r0);
     ctx.fillText(`r = ${r.toFixed(0)} px`, 14, 22);
     ctx.fillText(`v/v_circular = ${vFactor.toFixed(2)}`, 14, 40);
     ctx.fillText(vFactor < 1 ? "sub-orbital — the satellite falls in" : vFactor >= Math.sqrt(2) - 0.01 ? "escape trajectory" : "bound ellipse", 14, 58);
-    void speed;
-    void vc;
   });
   return (
     <Shell
@@ -859,4 +854,3 @@ export const SIM_COMPONENTS: Record<string, () => React.JSX.Element> = {
   relativity: RelativitySim,
 };
 
-void cn;

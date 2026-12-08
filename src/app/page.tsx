@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight, Compass, Orbit, Waves, Flame, Zap, Magnet, Aperture, Atom, Sigma, FlaskConical,
-  BookOpen, GraduationCap, Layers, Calculator, Trophy, Radio, type LucideIcon,
+  BookOpen, GraduationCap, Layers, Calculator, Trophy, Radio, CalendarRange, Swords, type LucideIcon,
 } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
 import { Chip, SectionLabel, Stat, Card, Divider } from "@/components/ui/Primitives";
@@ -271,22 +271,27 @@ export default function HomePage() {
 
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { icon: Layers, t: "Prerequisite graph", d: "See exactly what a chapter needs before you open it — and what it unlocks afterwards." },
-            { icon: GraduationCap, t: "Exam readiness", d: "Live readiness estimates for JEE Main, JEE Advanced and olympiad, from your actual accuracy." },
-            { icon: Trophy, t: "XP, ranks and streaks", d: "Eight ranks from Apprentice to Laureate, badges per concept, and daily streaks." },
-            { icon: Calculator, t: "Formula universe", d: `All ${TOTAL_FORMULAS} formulas searchable, each linked to its chapter, derivation and questions.` },
-            { icon: BookOpen, t: "Mistake notebook", d: "Every wrong answer is logged by concept and scheduled for spaced revision." },
-            { icon: Sigma, t: "Calculus ladder", d: "Every chapter written at five levels — intuition, no calculus, calculus, olympiad and engineering — so you never read above your head." },
-            { icon: Compass, t: "Socratic AI tutor", d: "A hints-only coach with voice input, spoken replies, a whiteboard and step-by-step derivation walkthroughs. It never gives the answer." },
-            { icon: Layers, t: "Study planner", d: "6-month, 1-year and 2-year plans built from your real available hours — with an honest capacity check that says when it does not fit." },
-            { icon: Orbit, t: "Seven roadmaps", d: "Boards, JEE Main, JEE Advanced, NSEP, INPhO, IPhO and engineering physics, each with milestones and chapter ordering." },
-            { icon: Trophy, t: "Challenge arena", d: "Stage 12 problems, a weekly XP league and a global leaderboard with promotion and relegation." },
-          ].map(({ icon: Icon, t, d }) => (
-            <Card key={t} className="card-sheen p-6">
-              <Icon className="h-5 w-5 text-ink-300" />
-              <h3 className="mt-5 text-[14px] font-medium text-white">{t}</h3>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-ink-400">{d}</p>
-            </Card>
+            { icon: Layers, t: "Prerequisite graph", href: "/graph", d: "See exactly what a chapter needs before you open it — and what it unlocks afterwards." },
+            { icon: GraduationCap, t: "Exam readiness", href: "/dashboard", d: "Live readiness estimates for JEE Main, JEE Advanced and olympiad, from your actual accuracy." },
+            { icon: Trophy, t: "XP, ranks and streaks", href: "/dashboard/achievements", d: "Eight ranks from Apprentice to Laureate, badges per concept, and daily streaks." },
+            { icon: Calculator, t: "Formula universe", href: "/formulas", d: `All ${TOTAL_FORMULAS} formulas searchable, each linked to its chapter, derivation and questions.` },
+            { icon: BookOpen, t: "Mistake notebook", href: "/dashboard/mistakes", d: "Every wrong answer is logged by concept and scheduled for spaced revision." },
+            { icon: Sigma, t: "Calculus ladder", href: "/learn", d: "Every chapter written at five levels — intuition, no calculus, calculus, olympiad and engineering — so you never read above your head." },
+            { icon: Compass, t: "Socratic AI tutor", href: "/tutor", d: "A hints-only coach with voice input, spoken replies, a whiteboard and step-by-step derivation walkthroughs. It never gives the answer." },
+            { icon: CalendarRange, t: "Study planner", href: "/planner", d: "6-month, 1-year and 2-year plans built from your real available hours — with an honest capacity check that says when it does not fit." },
+            { icon: Orbit, t: "Seven roadmaps", href: "/roadmaps", d: "Boards, JEE Main, JEE Advanced, NSEP, INPhO, IPhO and engineering physics, each with milestones and chapter ordering." },
+            { icon: Swords, t: "Challenge arena", href: "/arena", d: "Stage 12 problems, a weekly XP league and a global leaderboard with promotion and relegation." },
+          ].map(({ icon: Icon, t, d, href }) => (
+            <Link key={t} href={href} className="group">
+              <Card hover className="card-sheen h-full p-6">
+                <Icon className="h-5 w-5 text-ink-300 transition-colors group-hover:text-plasma-300" />
+                <h3 className="mt-5 flex items-center gap-1.5 text-[14px] font-medium text-white">
+                  {t}
+                  <ArrowRight className="h-3 w-3 text-ink-600 transition-transform group-hover:translate-x-0.5 group-hover:text-plasma-300" />
+                </h3>
+                <p className="mt-2 text-[12.5px] leading-relaxed text-ink-400">{d}</p>
+              </Card>
+            </Link>
           ))}
         </div>
       </section>

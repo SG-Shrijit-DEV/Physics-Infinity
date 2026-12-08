@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, FlaskConical, Target, Trophy, BookOpen, Calculator, ExternalLink, Ruler } from "lucide-react";
-import { SectionLabel, Card, Chip, TONE_TEXT, Stat } from "@/components/ui/Primitives";
+import { SectionLabel, Card, Stat } from "@/components/ui/Primitives";
 import { CHAPTERS } from "@/data/curriculum";
 import { BOOKS } from "@/data/library";
 import { cn } from "@/lib/cn";
@@ -230,5 +230,3 @@ export default function OlympiadPage() {
   );
 }
 
-void TONE_TEXT;
-void Chip;

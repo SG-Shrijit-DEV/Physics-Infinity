@@ -13,9 +13,8 @@ import {
 } from "@/lib/state";
 import { getHomework } from "@/data/homework";
 import { dayKey, cn, fmtMinutes } from "@/lib/cn";
-import { Card, Chip, Progress, TONE_TEXT, Stat, EmptyState } from "@/components/ui/Primitives";
+import { Card, Chip, Progress, EmptyState } from "@/components/ui/Primitives";
 import { BtnLink } from "@/components/ui/Button";
-import type { LucideIcon } from "lucide-react";
 
 export function Dashboard() {
   const { state, ready } = useLearner();
@@ -310,6 +309,3 @@ export function Dashboard() {
   );
 }
 
-void Stat;
-void TONE_TEXT;
-void Trophy as unknown as LucideIcon;

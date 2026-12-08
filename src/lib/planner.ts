@@ -24,6 +24,12 @@ export interface Plan {
   utilisation: number;
   endDate: string;
   warnings: string[];
+  /** chapters that actually got a slot inside the calendar */
+  placedChapters: number;
+  /** chapters in scope that the calendar could not fit at all */
+  unplaced: { id: string; title: string; minutes: number }[];
+  /** hours of teaching the calendar can absorb in total */
+  capacityMinutes: number;
 }
 
 export const TRACK_WEEKS = { "6mo": 26, "1yr": 52, "2yr": 96 } as const;
@@ -70,11 +76,11 @@ export function buildPlan(input: PlanInput): Plan {
   const scoped = scopeFor(input.goal);
   const totalMinutes = scoped.reduce((s, c) => s + c.minutes, 0);
   const warnings: string[] = [];
+  const spareWeeks = input.weeksOff;
 
   if (totalMinutes > capacity) {
-    const ratio = totalMinutes / capacity;
     warnings.push(
-      `This scope needs ${Math.round(totalMinutes / 60)} hours but the schedule provides ${Math.round(capacity / 60)}. At ${input.hoursPerWeek} h/week you will cover about ${Math.round((100 / ratio))}% of it — reduce the goal, extend the track, or accept partial depth.`,
+      `This scope needs ${Math.round(totalMinutes / 60)} hours of teaching. The calendar provides ${Math.round(capacity / 60)} at ${input.hoursPerWeek} h/week — you are ${Math.round((totalMinutes - capacity) / 60)} hours short before any revision.`,
     );
   }
   if (input.hoursPerWeek > 30) {
@@ -88,23 +94,37 @@ export function buildPlan(input: PlanInput): Plan {
 
   const plan: PlanWeek[] = [];
   let cursor = 0;
-  let acc = 0;
 
   for (let w = 1; w <= usable; w++) {
-    const target = acc + minutesPerWeek;
     const items: PlanWeek["items"] = [];
     let spent = 0;
-    while (cursor < scoped.length && spent + scoped[cursor].minutes <= minutesPerWeek - spent) {
+    while (cursor < scoped.length) {
       const c = scoped[cursor];
       if (spent + c.minutes > minutesPerWeek) break;
       items.push({ id: c.id, minutes: c.minutes, domain: c.domain });
       spent += c.minutes;
       cursor++;
     }
-    // Sunday is always review — mark it by leaving a small gap
-    acc = target;
     plan.push({ week: w, label: weekLabel(input.startDate, w), totalMinutes: spent, items });
-    if (cursor >= scoped.length && w > 4) break;
+    // Everything is scheduled — stop early rather than padding empty weeks.
+    if (cursor >= scoped.length && plan.length >= 4) break;
+  }
+
+  const placed = scoped.slice(0, cursor);
+  const unplaced = scoped.slice(cursor).map((c) => ({ id: c.id, title: c.title, minutes: c.minutes }));
+
+  if (unplaced.length > 0) {
+    const extraWeeks = Math.ceil(unplaced.reduce((s, c) => s + c.minutes, 0) / minutesPerWeek);
+    warnings.push(
+      `${unplaced.length} chapter${unplaced.length === 1 ? "" : "s"} (${Math.round(unplaced.reduce((s, c) => s + c.minutes, 0) / 60)} h) do not fit in the calendar — you need about ${extraWeeks} more week${extraWeeks === 1 ? "" : "s"}. They are listed below rather than silently dropped.`,
+    );
+  } else if (plan.length < usable) {
+    warnings.push(
+      `Your schedule has ${usable - plan.length} spare week${usable - plan.length === 1 ? "" : "s"}. Use them for revision, not for new chapters.`,
+    );
+  }
+  if (spareWeeks === 0) {
+    warnings.push("Zero weeks off is how plans break. Put one buffer week per two months into that field.");
   }
 
   const endDate = addWeeks(input.startDate, plan.length + input.weeksOff);
@@ -112,10 +132,13 @@ export function buildPlan(input: PlanInput): Plan {
   return {
     weeks: plan,
     totalChapters: scoped.length,
+    placedChapters: placed.length,
     totalMinutes,
     utilisation: Math.round((plan.reduce((s, w) => s + w.totalMinutes, 0) / (plan.length * minutesPerWeek || 1)) * 100),
+    capacityMinutes: capacity,
     endDate,
     warnings,
+    unplaced,
   };
 }
 
@@ -136,7 +159,11 @@ export function planSummary(input: PlanInput) {
   return {
     chapters: scope.length,
     minutes: scope.reduce((s, c) => s + c.minutes, 0),
-    domains: [...new Set(scope.map((c) => c.domain))].map((d) => DOMAINS.find((x) => x.id === d)!),
+    domains: [...new Set(scope.map((c) => c.domain))].map((d) => ({
+      ...DOMAINS.find((x) => x.id === d)!,
+      chapters: scope.filter((c) => c.domain === d).length,
+      hours: Math.round(scope.filter((c) => c.domain === d).reduce((s, c) => s + c.minutes, 0) / 60),
+    })),
   };
 }
 

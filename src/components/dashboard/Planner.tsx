@@ -123,12 +123,14 @@ export function Planner() {
 
         <Card className="p-5">
           <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-200">In scope</div>
-          <div className="mt-3 grid grid-cols-4 gap-2 text-center">
+          <div className="mt-3 grid grid-cols-3 gap-x-2 gap-y-3 text-center">
             {[
               [summary.chapters, "chapters"],
               [Math.round(summary.minutes / 60), "hours"],
               [plan.weeks.length, "weeks used"],
-              [`${plan.utilisation}%`, "capacity used"],
+              [plan.placedChapters, "scheduled"],
+              [`${plan.utilisation}%`, "weekly fill"],
+              [`${Math.round((plan.totalMinutes / (plan.capacityMinutes || 1)) * 100)}%`, "of capacity"],
             ].map(([v, k]) => (
               <div key={String(k)}>
                 <div className="font-mono text-[15px] text-white tabular">{v}</div>
@@ -141,7 +143,7 @@ export function Planner() {
               <div key={d.id} className="flex items-center justify-between text-[10.5px]">
                 <span className={TONE_TEXT[d.hue]}>{d.short}</span>
                 <span className="font-mono text-ink-500">
-                  {summary.chapters > 0 ? Math.round((0 / 1) * 100) : 0}
+                  {d.chapters} ch · {d.hours} h
                 </span>
               </div>
             ))}
@@ -229,6 +231,30 @@ export function Planner() {
             </Card>
           ))}
         </div>
+
+        {plan.unplaced.length > 0 && (
+          <Card className="p-5">
+            <div className="flex items-center justify-between">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-200">Does not fit</div>
+              <span className="font-mono text-[10px] text-photon-300">{plan.unplaced.length} chapters</span>
+            </div>
+            <p className="mt-1.5 text-[10.5px] leading-relaxed text-ink-500">
+              These are in scope but the calendar ran out. Nothing is hidden — shorten the scope, extend the track, or add hours.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-1">
+              {plan.unplaced.map((c) => (
+                <Link
+                  key={c.id}
+                  href={`/learn/${c.id}`}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-white/[0.02] px-2 py-1 text-[10.5px] text-ink-400 transition-colors hover:border-white/25 hover:text-white"
+                >
+                  {c.title}
+                  <span className="font-mono text-[9px] text-ink-600">{Math.round(c.minutes / 60)}h</span>
+                </Link>
+              ))}
+            </div>
+          </Card>
+        )}
 
         {plan.weeks.length > 8 && (
           <div className="flex justify-center pt-1">

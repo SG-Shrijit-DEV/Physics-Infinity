@@ -82,7 +82,7 @@ export function LibraryBrowser() {
 
             <h3 className="mt-3.5 text-[14.5px] font-medium leading-snug text-white">{b.title}</h3>
             <div className="mt-1 text-[11.5px] text-ink-400">{b.author}</div>
-            <p className="mt-2.5 flex-1 text-[12px] leading-relaxed text-ink-400">{b.blurb}</p>
+            <p className="mt-2.5 flex-1 text-[12px] leading-relaxed text-ink-400">{b.why ?? b.blurb}</p>
 
             {b.chapters && (
               <div className="mt-3 flex flex-wrap gap-1">
