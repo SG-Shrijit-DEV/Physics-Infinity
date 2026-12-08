@@ -483,6 +483,15 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
             <div className="space-y-5">
               <PracticePanel ch={ch} stage={stage} />
 
+              <div className="flex flex-wrap gap-2">
+                <BtnLink href={`/questions?chapter=${ch.id}`} variant="outline" size="sm">
+                  Browse {ch.title} questions with solutions
+                </BtnLink>
+                <BtnLink href={`/practice/run?chapter=${ch.id}&stage=1&n=10`} variant="ghost" size="sm">
+                  Mixed-length set
+                </BtnLink>
+              </div>
+
               <Panel title="What this stage is testing" icon={Trophy}>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {STAGES.slice(3).map((st) => (

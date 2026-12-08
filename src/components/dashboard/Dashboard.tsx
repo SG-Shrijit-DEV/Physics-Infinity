@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useMemo } from "react";
 import {
   Flame, Trophy, Target, ArrowRight, BookOpen, Clock, TrendingUp, Sparkles, RefreshCw,
-  CircleAlert, GraduationCap, Zap, BarChart3, ChevronRight,
+  CircleAlert, GraduationCap, Zap, BarChart3,
 } from "lucide-react";
 import { useLearner } from "@/components/providers/LearnerProvider";
 import { CHAPTERS, chapter as getChapter, DOMAINS } from "@/data/curriculum";
 import {
   levelOf, rankOf, overallProgress, examReadiness, chapterPct, weakChapters, dueRevisions, xpForLevel,
+  scheduleRevision, retentionOf,
 } from "@/lib/state";
 import { getHomework } from "@/data/homework";
 import { dayKey, cn, fmtMinutes } from "@/lib/cn";
@@ -17,7 +18,7 @@ import { Card, Chip, Progress, EmptyState } from "@/components/ui/Primitives";
 import { BtnLink } from "@/components/ui/Button";
 
 export function Dashboard() {
-  const { state, ready } = useLearner();
+  const { state, ready, update } = useLearner();
   const lvl = levelOf(state.xp);
   const rank = rankOf(lvl.level);
   const overall = overallProgress(state);
@@ -153,15 +154,28 @@ export function Dashboard() {
             </p>
           ) : (
             <div className="mt-3 space-y-1.5">
-              {due.slice(0, 5).map(({ id }) => {
+              {due.slice(0, 5).map(({ id, overdueDays }) => {
                 const ch = getChapter(id);
                 if (!ch) return null;
+                const keep = retentionOf(state, id);
                 return (
-                  <Link key={id} href={`/learn/${id}?stage=3`} className="flex items-center gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2 hover:border-white/20">
-                    <Clock className="h-3 w-3 text-photon-400" />
-                    <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink-200">{ch.title}</span>
-                    <ChevronRight className="h-3 w-3 text-ink-500" />
-                  </Link>
+                  <div key={id} className="flex items-center gap-2 rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2">
+                    <Clock className="h-3 w-3 shrink-0 text-photon-400" />
+                    <Link href={`/practice/run?chapter=${id}&stage=6&n=8&mode=timed`} className="min-w-0 flex-1 truncate text-[11.5px] text-ink-200 hover:text-white">
+                      {ch.title}
+                    </Link>
+                    <span className="shrink-0 font-mono text-[9.5px] text-photon-300/80">
+                      {overdueDays > 0 ? `${overdueDays}d late` : "due"}
+                      {keep !== null && <span className="text-ink-500"> · {keep}%</span>}
+                    </span>
+                    <button
+                      onClick={() => update((s) => scheduleRevision(s, id))}
+                      className="shrink-0 rounded-md border border-white/10 px-1.5 py-0.5 text-[9.5px] text-ink-300 hover:border-white/30 hover:text-white"
+                      title="I revised this — push it further down the ladder"
+                    >
+                      done
+                    </button>
+                  </div>
                 );
               })}
             </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { SectionLabel } from "@/components/ui/Primitives";
 import { QuestionBank } from "@/components/questions/QuestionBank";
 
@@ -19,7 +20,9 @@ export default function QuestionsPage() {
         paper instead, build a set from the practice engine.
       </p>
       <div className="mt-9">
-        <QuestionBank />
+        <Suspense fallback={<div className="text-[13px] text-ink-500">Loading the bank…</div>}>
+          <QuestionBank />
+        </Suspense>
       </div>
     </div>
   );

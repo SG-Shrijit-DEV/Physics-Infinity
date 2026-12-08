@@ -42,6 +42,8 @@ export interface LearnerState {
   videosSeen: string[];
   notes: Record<string, string>;
   revision: Record<string, number>; // chapterId -> next due timestamp
+  /** how many times a chapter has been through the revision ladder */
+  reps: Record<string, number>;
   examDate?: string;
   classroom?: string;
   hoursPerWeek?: number;
@@ -64,6 +66,7 @@ export const DEFAULT_STATE: LearnerState = {
   videosSeen: [],
   notes: {},
   revision: {},
+  reps: {},
 };
 
 export function loadState(): LearnerState {
@@ -71,7 +74,7 @@ export function loadState(): LearnerState {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return { ...DEFAULT_STATE, joinedAt: Date.now() };
-    const parsed = JSON.parse(raw) as LearnerState;
+    const parsed = JSON.parse(raw) as Partial<LearnerState>;
     return { ...DEFAULT_STATE, ...parsed };
   } catch {
     return { ...DEFAULT_STATE, joinedAt: Date.now() };
@@ -162,15 +165,28 @@ export function dueRevisions(s: LearnerState) {
   const now = Date.now();
   return Object.entries(s.revision)
     .filter(([, due]) => due <= now)
-    .map(([id, due]) => ({ id, due }));
+    .map(([id, due]) => ({ id, due, overdueDays: Math.floor((now - due) / 864e5) }))
+    .sort((a, b) => b.overdueDays - a.overdueDays);
 }
 
 /** next revision interval in days by repetition count */
 const INTERVALS = [1, 2, 4, 8, 15, 30, 60];
 
-export function scheduleRevision(s: LearnerState, chapterId: string, repetitions: number) {
-  const days = INTERVALS[Math.min(repetitions, INTERVALS.length - 1)];
+export function scheduleRevision(s: LearnerState, chapterId: string, repetitions?: number) {
+  s.reps ??= {};
+  // Every successful revision pass pushes the chapter further along the ladder
+  // (1 → 2 → 4 → 8 → 15 → 30 → 60 days) instead of rescheduling at a fixed interval.
+  const n = repetitions ?? s.reps[chapterId] ?? 0;
+  const days = INTERVALS[Math.min(n, INTERVALS.length - 1)];
+  s.reps[chapterId] = Math.min(n + 1, INTERVALS.length - 1);
   s.revision[chapterId] = Date.now() + days * 864e5;
+}
+
+/** Chapter-level accuracy for the revision screen: how well is this actually known? */
+export function retentionOf(s: LearnerState, chapterId: string) {
+  const a = s.attempts.filter((x) => x.chapterId === chapterId).slice(-30);
+  if (a.length === 0) return null;
+  return Math.round((a.filter((x) => x.correct).length / a.length) * 100);
 }
 
 export function touchStreak(s: LearnerState) {

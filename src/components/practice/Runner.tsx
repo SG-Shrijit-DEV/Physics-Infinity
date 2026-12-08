@@ -69,7 +69,7 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
       }
       if (chapterId && stage) {
         const seen = s.attempts.filter((a) => a.chapterId === chapterId && a.stage === stage);
-        if (seen.filter((a) => a.correct).length >= 5) scheduleRevision(s, chapterId, 1);
+        if (seen.filter((a) => a.correct).length >= 5) scheduleRevision(s, chapterId);
       }
     });
   }
@@ -85,6 +85,13 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
         if (chapterId) {
           const p = (s.chapters[chapterId] ??= { stagesDone: [], videoWatched: 0, confidence: 0 });
           if (stage && ok >= 3 && !p.stagesDone.includes(stage)) p.stagesDone.push(stage);
+          // Failing a set is evidence, not just a score: send the chapter back
+          // to the start of the revision ladder so it comes round again tomorrow.
+          if (ok < 3) {
+            s.reps ??= {};
+            s.reps[chapterId] = 0;
+            scheduleRevision(s, chapterId, 0);
+          }
         }
       });
       return;

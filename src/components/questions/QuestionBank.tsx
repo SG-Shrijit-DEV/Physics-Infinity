@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Search, Filter, ChevronDown, ArrowRight, Shuffle, ExternalLink, Sigma } from "lucide-react";
 import { MCQS } from "@/data/questions/mcqs";
@@ -38,11 +39,12 @@ function DIFF_LABEL(d: number) {
 }
 
 export function QuestionBank() {
-  const [q, setQ] = useState("");
-  const [chapter, setChapter] = useState("all");
-  const [domain, setDomain] = useState("all");
-  const [exam, setExam] = useState("all");
-  const [diff, setDiff] = useState("all");
+  const params = useSearchParams();
+  const [q, setQ] = useState(params.get("q") ?? "");
+  const [chapter, setChapter] = useState(params.get("chapter") ?? "all");
+  const [domain, setDomain] = useState(params.get("domain") ?? "all");
+  const [exam, setExam] = useState(params.get("exam") ?? "all");
+  const [diff, setDiff] = useState(params.get("diff") ?? "all");
   const [open, setOpen] = useState<string | null>(null);
   const [limit, setLimit] = useState(25);
 

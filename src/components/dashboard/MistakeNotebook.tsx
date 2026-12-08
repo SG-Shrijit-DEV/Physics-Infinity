@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight, RefreshCw, Filter, CircleAlert, CheckCircle2, Trash2 } from "lucide-react";
 import { useLearner } from "@/components/providers/LearnerProvider";
-import { mistakeLog } from "@/lib/state";
+import { mistakeLog, dueRevisions } from "@/lib/state";
 import { chapter as getChapter } from "@/data/curriculum";
 import { Card, Chip, Progress, EmptyState } from "@/components/ui/Primitives";
 import { BtnLink } from "@/components/ui/Button";
@@ -14,8 +14,8 @@ export function MistakeNotebook() {
   const { state, update } = useLearner();
   const [filter, setFilter] = useState<string>("all");
   const mistakes = useMemo(() => mistakeLog(state), [state]);
-  const [dueNow, setDueNow] = useState(0);
-  useEffect(() => { setDueNow(Date.now()); }, []);
+  const due = useMemo(() => dueRevisions(state), [state]);
+  const dueIds = new Set(due.map((d) => d.id));
 
   const byChapter = useMemo(() => {
     const m = new Map<string, { total: number; wrong: number; concepts: Map<string, number> }>();
@@ -91,15 +91,20 @@ export function MistakeNotebook() {
         </Card>
 
         <Card className="p-4">
-          <div className="eyebrow">Spaced repetition</div>
+          <div className="flex items-center justify-between">
+            <div className="eyebrow">Spaced repetition</div>
+            <span className={cn("font-mono text-[10px]", due.length > 0 ? "text-tachyon-400" : "text-ink-500")}>
+              {due.length} due
+            </span>
+          </div>
           <p className="mt-2 text-[11px] leading-relaxed text-ink-400">
-            Chapters you solve well enter a 1 → 2 → 4 → 8 → 15 → 30 → 60 day revision cycle. Due items appear on
-            your dashboard and in daily homework.
+            Chapters you solve well enter a 1 → 2 → 4 → 8 → 15 → 30 → 60 day revision cycle. Every pass you mark
+            done on the dashboard pushes the chapter one step further out; a set you fail resets the schedule.
           </p>
           <div className="mt-3 flex flex-wrap gap-1">
             {Object.entries(state.revision).slice(0, 6).map(([id, due]) => {
               const ch = getChapter(id);
-              const overdue = due <= dueNow;
+              const overdue = dueIds.has(id);
               return ch ? (
                 <Chip key={id} tone={overdue ? "tachyon" : "neutral"}>
                   {ch.title.slice(0, 18)} · {overdue ? "due" : new Date(due).toLocaleDateString("en", { day: "numeric", month: "short" })}
