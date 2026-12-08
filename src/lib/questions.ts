@@ -113,8 +113,16 @@ export function buildSet(chapterId: string, stage: number, count = 10, seedStr =
   const curated = mcqsFor(chapterId, stage).map(mcqToQuestion);
   // curated first, then generated
   const gens = generatorsFor(chapterId, stage);
-  const usedCurated = curated.slice(0, Math.min(curated.length, Math.ceil(count * 0.4)));
-  out.push(...usedCurated);
+  // When a stage has no numeric generators at all (the reasoning stages), the
+  // concept bank *is* the pool, so take all of it instead of a 40% slice.
+  const curatedQuota = gens.length ? Math.ceil(count * 0.4) : count;
+  // Reasoning-bank items can share a stem with different options; a set must never
+  // show the same wording twice, so dedupe on the stem as we go.
+  for (const q of curated) {
+    if (out.length >= curatedQuota) break;
+    if (out.some((x) => x.stem === q.stem)) continue;
+    out.push(q);
+  }
 
   let i = 0;
   let guard = 0;

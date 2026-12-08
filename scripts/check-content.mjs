@@ -111,7 +111,8 @@ console.log("\nQuestions");
   let produced = 0;
   for (const c of CHAPTERS) {
     for (let stage = 4; stage <= 12; stage++) {
-      const keys = G.generatorsFor(c.id, stage);
+      // `concept` is the reasoning bank, not a numeric generator — skip it here.
+      const keys = G.generatorsFor(c.id, stage).filter((k) => k !== "concept");
       if (!keys.length) continue;
       for (const key of keys) {
         const gen = G.GENERATORS[key];

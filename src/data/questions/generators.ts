@@ -31,7 +31,7 @@ export interface RawProblem {
   hint: string;
   concept: string;
   /** exam flavour */
-  flavour?: "jee-main" | "jee-adv" | "nsep" | "board" | "inpho";
+  flavour?: "jee-main" | "jee-adv" | "nsep" | "board" | "inpho" | "ipho" | "apho" | "university";
 }
 
 export const G = 9.8;
@@ -1036,9 +1036,13 @@ export const GENERATORS: Record<string, (r: Rng) => RawProblem> = {
   },
 };
 
-Object.assign(GENERATORS, GENERATORS_EXTRA);
-
 import { GENERATORS_EXTRA, CHAPTER_GENERATORS_EXTRA } from "./generators-extra";
+import { GENERATORS_A } from "./numericals-a";
+import { GENERATORS_B } from "./numericals-b";
+import { GENERATORS_C } from "./numericals-c";
+import { CHAPTER_POOLS } from "./chapter-pools";
+
+Object.assign(GENERATORS, GENERATORS_EXTRA, GENERATORS_A, GENERATORS_B, GENERATORS_C);
 
 export interface ChapterGeneratorSpec {
   key: string;
@@ -1247,9 +1251,40 @@ Object.entries(CHAPTER_GENERATORS_EXTRA).forEach(([k, v]) => {
   CHAPTER_GENERATORS[k] = [...(CHAPTER_GENERATORS[k] ?? []), ...v];
 });
 
+// The pool plan supersedes the hand-written table above: every chapter gets a
+// declared pool for all nine quiz stages, with its own reasoning bank on the
+// conceptual stages.
+for (const [chapterId, specs] of Object.entries(CHAPTER_POOLS)) {
+  CHAPTER_GENERATORS[chapterId] = specs;
+}
+
+// The reasoning bank is worth using on every quiz stage, not only the conceptual
+// ones: it keeps the numeric stages from repeating one generator when the chapter
+// has a small numeric pool, and it is exactly the "assertion–reason" flavour that
+// JEE Advanced and olympiads mix into numerical papers.
+for (const specs of Object.values(CHAPTER_GENERATORS)) {
+  const concept = specs.find((spec) => spec.key === "concept");
+  if (concept) concept.stages = [4, 5, 6, 7, 8, 9, 10, 11, 12];
+}
+
 export function generatorsFor(chapterId: string, stage: number): string[] {
   const specs = CHAPTER_GENERATORS[chapterId] ?? [];
-  return specs.filter((s) => s.stages.includes(stage)).map((s) => s.key);
+  return specs
+    .filter((s) => s.stages.includes(stage))
+    // `concept` is the reasoning bank, filled by the MCQ path rather than a numeric generator
+    .map((s) => s.key)
+    .filter((k) => k === "concept" || Boolean(GENERATORS[k]));
+}
+
+/** Does this chapter/stage declare the reasoning bank? */
+export function hasConceptBank(chapterId: string, stage: number): boolean {
+  const specs = CHAPTER_GENERATORS[chapterId] ?? [];
+  return specs.some((s) => s.key === "concept" && s.stages.includes(stage));
+}
+
+/** Chapters that declare any pool at all (used by the content gate). */
+export function poolChapters(): string[] {
+  return Object.keys(CHAPTER_GENERATORS);
 }
 
 export function hasGenerators(chapter: Chapter) {

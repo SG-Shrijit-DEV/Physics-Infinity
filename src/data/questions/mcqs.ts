@@ -926,8 +926,42 @@ const RAW: Omit<MCQ, "id">[] = [
 ];
 
 import { RAW_EXTRA } from "./mcqs-extra";
+import { CHAPTERS } from "@/data/curriculum";
+import { conceptBank } from "./concept-bank";
 
-export const MCQS: MCQ[] = [...RAW, ...RAW_EXTRA].map((m, i) => M(m, i));
+/** Hand-written items first; the reasoning bank then fills the conceptual stages. */
+const CURATED: MCQ[] = [...RAW, ...RAW_EXTRA].map((m, i) => M(m, i));
+
+const REASONING_STAGES = [4, 7, 9, 10, 11, 12];
+
+function buildReasoningBank(): MCQ[] {
+  const out: MCQ[] = [];
+  for (const ch of CHAPTERS) {
+    for (const stage of REASONING_STAGES) {
+      const items = conceptBank(ch, stage, 12);
+      items.forEach((it, k) => {
+        out.push({
+          id: `rb-${ch.id}-s${stage}-${k}`,
+          chapterId: ch.id,
+          stage,
+          difficulty: it.difficulty,
+          exam: stage >= 11 ? "inpho" : stage === 10 ? "jee-adv" : stage === 9 ? "jee-adv" : stage === 7 ? "jee-adv" : "board",
+          q: it.q,
+          options: [...it.options],
+          answer: it.answer,
+          solution: it.solution,
+          concept: it.concept,
+        });
+      });
+    }
+  }
+  return out;
+}
+
+export const MCQS: MCQ[] = [...CURATED, ...buildReasoningBank()];
+
+/** Hand-written only — used where a curated count is quoted. */
+export const CURATED_MCQS: MCQ[] = CURATED;
 
 export function mcqsFor(chapterId: string, stage?: number): MCQ[] {
   return MCQS.filter((m) => m.chapterId === chapterId && (stage === undefined || m.stage === stage));
