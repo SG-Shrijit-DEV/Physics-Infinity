@@ -1,0 +1,179 @@
+import { GENERATORS, makeRng, RawProblem, generatorsFor, CHAPTER_GENERATORS } from "@/data/questions/generators";
+import { MCQS, MCQ, mcqsFor } from "@/data/questions/mcqs";
+import { chapter as getChapter } from "@/data/curriculum";
+import { hashRand } from "@/lib/cn";
+
+export type QKind = "mcq" | "numeric";
+
+export interface Question {
+  id: string;
+  chapterId: string;
+  chapterTitle: string;
+  stage: number;
+  kind: QKind;
+  stem: string;
+  prompt: string;
+  options?: string[];
+  answer: number;
+  numeric?: { value: number; unit: string; decimals: number };
+  solution: string[];
+  hint: string;
+  concept: string;
+  difficulty: 1 | 2 | 3 | 4 | 5;
+  exam: string;
+  source: string;
+}
+
+const DIFF_BY_STAGE: Record<number, 1 | 2 | 3 | 4 | 5> = {
+  4: 1, 5: 2, 6: 3, 7: 3, 8: 3, 9: 3, 10: 4, 11: 5, 12: 5,
+};
+
+function numericToQuestion(chapterId: string, stage: number, gen: string, seed: number, idx: number): Question | null {
+  const fn = GENERATORS[gen];
+  if (!fn) return null;
+  const rng = makeRng(seed);
+  const raw: RawProblem = fn(rng);
+  const correct = roundTo(raw.value, raw.decimals);
+  const opts = buildNumericOptions(correct, raw.decimals, seed);
+  const ch = getChapter(chapterId);
+  return {
+    id: `${chapterId}-s${stage}-${gen}-${idx}`,
+    chapterId,
+    chapterTitle: ch?.title ?? chapterId,
+    stage,
+    kind: "numeric",
+    stem: raw.stem,
+    prompt: `Find $${raw.ask}$ in ${raw.unit || "the appropriate unit"}.`,
+    options: opts.map((o) => `${o} ${raw.unit}`.trim()),
+    answer: opts.indexOf(correct),
+    numeric: { value: raw.value, unit: raw.unit, decimals: raw.decimals },
+    solution: raw.solution,
+    hint: raw.hint,
+    concept: raw.concept,
+    difficulty: DIFF_BY_STAGE[stage] ?? 3,
+    exam: raw.flavour ?? "jee-main",
+    source: "Physics Infinity problem engine",
+  };
+}
+
+function roundTo(v: number, d: number) {
+  const f = Math.pow(10, d);
+  return Math.round(v * f) / f;
+}
+
+function buildNumericOptions(correct: number, decimals: number, seed: number) {
+  const set = new Set<number>([correct]);
+  const mags = [0.5, 0.75, 2, 1.5, 1.25, 0.6, 3, 0.25];
+  let i = 0;
+  while (set.size < 4 && i < 60) {
+    const m = mags[Math.floor(hashRand(String(seed), i) * mags.length)];
+    const sign = hashRand(String(seed), i + 31) > 0.85 ? -1 : 1;
+    const delta = 1 + (hashRand(String(seed), i + 7) - 0.5) * 0.5;
+    let cand = roundTo(correct * m * delta * sign, decimals);
+    if (Math.abs(cand - correct) < Math.pow(10, -decimals) * 2) {
+      cand = roundTo(correct + (i + 1) * Math.pow(10, -decimals) * 3, decimals);
+    }
+    set.add(cand);
+    i++;
+  }
+  const arr = Array.from(set);
+  // deterministic shuffle with the correct answer included
+  for (let j = arr.length - 1; j > 0; j--) {
+    const k = Math.floor(hashRand(String(seed), j + 100) * (j + 1));
+    [arr[j], arr[k]] = [arr[k], arr[j]];
+  }
+  return arr;
+}
+
+function mcqToQuestion(m: MCQ): Question {
+  const ch = getChapter(m.chapterId);
+  return {
+    id: m.id,
+    chapterId: m.chapterId,
+    chapterTitle: ch?.title ?? m.chapterId,
+    stage: m.stage,
+    kind: "mcq",
+    stem: m.q,
+    prompt: "Choose the correct option.",
+    options: m.options,
+    answer: m.answer,
+    solution: [m.solution],
+    hint: "Recall the defining principle, then test each option against it.",
+    concept: m.concept,
+    difficulty: m.difficulty,
+    exam: m.exam,
+    source: "Physics Infinity concept bank",
+  };
+}
+
+/** Build a practice set for a chapter + stage. Deterministic for a given seed. */
+export function buildSet(chapterId: string, stage: number, count = 10, seedStr = "default"): Question[] {
+  const out: Question[] = [];
+  const curated = mcqsFor(chapterId, stage).map(mcqToQuestion);
+  // curated first, then generated
+  const gens = generatorsFor(chapterId, stage);
+  const usedCurated = curated.slice(0, Math.min(curated.length, Math.ceil(count * 0.4)));
+  out.push(...usedCurated);
+
+  let i = 0;
+  let guard = 0;
+  while (out.length < count && gens.length && guard < count * 6) {
+    const g = gens[i % gens.length];
+    const seed = Math.floor(hashRand(seedStr + chapterId + stage, i + 977) * 1e9);
+    const q = numericToQuestion(chapterId, stage, g, seed, i);
+    if (q) {
+      // avoid duplicate stems within a set
+      if (!out.some((x) => x.stem === q.stem)) out.push(q);
+    }
+    i++;
+    guard++;
+  }
+
+  // top up with curated from any stage of this chapter
+  if (out.length < count) {
+    for (const m of mcqsFor(chapterId)) {
+      if (out.length >= count) break;
+      const q = mcqToQuestion(m);
+      if (!out.some((x) => x.stem === q.stem)) out.push(q);
+    }
+  }
+
+  return out.slice(0, count);
+}
+
+/** Build a mixed exam-style set across chapters. */
+export function buildMixedSet(chapterIds: string[], count: number, seedStr: string): Question[] {
+  const perChapter = Math.max(2, Math.ceil(count / Math.max(1, chapterIds.length)));
+  const stages = [5, 6, 8, 10];
+  const out: Question[] = [];
+  chapterIds.forEach((id, ci) => {
+    const stage = stages[ci % stages.length];
+    out.push(...buildSet(id, stage, perChapter, seedStr + ci));
+  });
+  return out.slice(0, count);
+}
+
+export function questionsForCategory(kind: "concept" | "numeric" | "mixed" | "arena", chapterIds: string[], count: number, seed: string) {
+  const stages = kind === "concept" ? [4, 7] : kind === "numeric" ? [5, 6] : kind === "arena" ? [11, 12, 10] : [6, 8, 10];
+  const out: Question[] = [];
+  let i = 0;
+  while (out.length < count && i < 60) {
+    const id = chapterIds[i % chapterIds.length];
+    const st = stages[i % stages.length];
+    out.push(...buildSet(id, st, 3, seed + i));
+    i++;
+  }
+  return out.slice(0, count);
+}
+
+export function totalQuestionCapacity() {
+  // a claim we can actually back: sum over chapters x stages x variants
+  let n = 0;
+  for (const [id, specs] of Object.entries(CHAPTER_GENERATORS)) {
+    void id;
+    n += specs.length * 7 * 24;
+  }
+  return n + MCQS.length;
+}
+
+export { MCQS };

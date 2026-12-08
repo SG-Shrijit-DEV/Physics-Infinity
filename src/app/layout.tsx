@@ -1,0 +1,46 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import { AppShell } from "@/components/shell/AppShell";
+
+
+export const metadata: Metadata = {
+  title: {
+    default: "Physics Infinity — From Class 10 to IPhO",
+    template: "%s · Physics Infinity",
+  },
+  description:
+    "One continuous physics journey — Class 10 to JEE Advanced, NSEP, INPhO, APhO and IPhO. Concept chapters, 12-stage learning ladders, thousands of problems, simulations, FPM mentored classes and a complete free library.",
+  applicationName: "Physics Infinity",
+  keywords: [
+    "physics", "JEE Advanced", "JEE Main", "NSEP", "INPhO", "APhO", "IPhO",
+    "olympiad physics", "class 10 physics", "class 11 physics", "class 12 physics",
+    "Pathfinder", "Irodov", "FPM classes",
+  ],
+  authors: [{ name: "Physics Infinity" }],
+  openGraph: {
+    title: "Physics Infinity — From Class 10 to IPhO",
+    description: "A complete physics learning universe. One chapter at a time, from first principles to olympiad mastery.",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#05060a",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html
+      lang="en"
+      className="h-full antialiased"
+      suppressHydrationWarning
+    >
+      <body className="min-h-full grain">
+        <AppShell>{children}</AppShell>
+      </body>
+    </html>
+  );
+}
