@@ -211,7 +211,7 @@ export const formulaQuestions: ItemBuilder = (ch) => {
 
 /** Why-this-chapter items — built from the chapter's own `why` paragraph. */
 export const rationaleQuestions: ItemBuilder = (ch) =>
-  ch.ideas.map((idea, i) =>
+  ch.ideas.map((idea) =>
     conceptual(
       `Why does **${ch.title}** belong in a Class 10 → IPhO curriculum? (${ch.ideas.indexOf(idea) + 1}/${ch.ideas.length})`,
       [
@@ -272,7 +272,7 @@ export const applicationQuestions: ItemBuilder = (ch) =>
 export const downstreamQuestions: ItemBuilder = (ch) => {
   const deps = dependents(ch.id);
   if (!deps.length) return [];
-  return deps.slice(0, 6).map((d, i) => {
+  return deps.slice(0, 6).map((d) => {
     const others = CHAPTERS.filter((c) => c.id !== d.id && !deps.some((x) => x.id === c.id));
     const opts = [d.title];
     for (let k = 0; k < 40 && opts.length < 3; k++) {
@@ -473,8 +473,6 @@ export const examQuestions: ItemBuilder = (ch) => {
   }
   return out;
 };
-
-const tricksSafe = () => trickQuestions;
 
 /**
  * Rotate the option order by a hash of the question text.

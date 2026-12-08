@@ -21,15 +21,17 @@ interface Ctx {
 const LearnerContext = createContext<Ctx | null>(null);
 
 export function LearnerProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<LearnerState>(DEFAULT_STATE);
+  // Stored progress is read lazily on the client, so the first paint already has it
+  // and nothing is written back from an effect body.
+  const [state, setState] = useState<LearnerState>(() =>
+    typeof window === "undefined" ? DEFAULT_STATE : touchStreak(loadState()),
+  );
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const s = touchStreak(loadState());
-    setState(s);
-    saveState(s);
     setReady(true);
-  }, []);
+    saveState(state);
+  }, [state]);
 
   const update = useCallback((fn: (s: LearnerState) => void) => {
     setState((prev) => {

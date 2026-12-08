@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { NotebookPen, Check, Trash2, Download } from "lucide-react";
 import { useLearner } from "@/components/providers/LearnerProvider";
 import { cn } from "@/lib/cn";
@@ -15,16 +15,10 @@ const PROMPTS = [
 
 export function ChapterNotes({ chapterId, title }: { chapterId: string; title: string }) {
   const { state, update } = useLearner();
-  const [text, setText] = useState("");
+  // Seeded from the learner's saved note on mount; the panel is keyed by chapter in
+  // the parent, so a chapter change remounts it rather than needing an effect.
+  const [text, setText] = useState(() => state.notes[chapterId] ?? "");
   const [saved, setSaved] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    setText(state.notes[chapterId] ?? "");
-    setLoaded(true);
-    // only initialise once per chapter
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chapterId]);
 
   function save() {
     update((s) => {
@@ -72,7 +66,7 @@ export function ChapterNotes({ chapterId, title }: { chapterId: string; title: s
         onChange={(e) => setText(e.target.value)}
         onBlur={save}
         rows={6}
-        placeholder={loaded ? "Rewrite the derivation from memory. If you cannot, you did not learn it." : ""}
+        placeholder="Rewrite the derivation from memory. If you cannot, you did not learn it."
         className="mt-3 w-full resize-y rounded-xl border border-white/10 bg-black/25 px-3.5 py-3 text-[12.5px] leading-relaxed text-ink-100 placeholder:text-ink-600 focus:border-white/25 focus:outline-none"
       />
 

@@ -4,8 +4,6 @@
  * Every check here has caught a real defect at least once, so it runs in CI-style
  * before a release: `npm run check`.
  */
-import { register } from "node:module";
-import { pathToFileURL } from "node:url";
 
 // tsx-free path resolution: this file is executed with `node --experimental-strip-types`
 // only via `npm run check`, which uses tsx. Keep it dependency-free otherwise.
@@ -13,10 +11,19 @@ import { pathToFileURL } from "node:url";
 const fail = [];
 const warn = [];
 const ok = (msg) => console.log(`  ✓ ${msg}`);
-const bad = (msg) => {
+function bad(msg) {
   fail.push(msg);
   console.log(`  ✗ ${msg}`);
-};
+}
+/**
+ * Assertion shape: report a confirmed pass, or a named failure.
+ * The failure message may be a thunk, so a diagnostic that indexes into a
+ * non-empty collection cannot throw on the passing path.
+ */
+function ensure(cond, good, err) {
+  if (cond) ok(good);
+  else bad(typeof err === "function" ? err() : err);
+}
 const soft = (msg) => {
   warn.push(msg);
   console.log(`  ! ${msg}`);
@@ -43,65 +50,68 @@ console.log("\nCurriculum");
 {
   const ids = CHAPTERS.map((c) => c.id);
   const dupes = ids.filter((v, i) => ids.indexOf(v) !== i);
-  dupes.length ? bad(`duplicate chapter ids: ${[...new Set(dupes)].join(", ")}`) : ok(`${ids.length} chapters, ids unique`);
+  ensure(!(dupes.length), `${ids.length} chapters, ids unique`, `duplicate chapter ids: ${[...new Set(dupes)].join(", ")}`);
 
   const noDomain = CHAPTERS.filter((c) => !DOMAINS.some((d) => d.id === c.domain));
-  noDomain.length ? bad(`chapters with unknown domain: ${noDomain.map((c) => c.id).join(", ")}`) : ok("every chapter sits in a real domain");
+  ensure(!(noDomain.length), "every chapter sits in a real domain", `chapters with unknown domain: ${noDomain.map((c) => c.id).join(", ")}`);
 
   const badPrereq = CHAPTERS.flatMap((c) => c.prereqs.filter((p) => !CHAPTER_MAP[p]).map((p) => `${c.id}→${p}`));
-  badPrereq.length ? bad(`dangling prerequisites: ${badPrereq.join(", ")}`) : ok("all prerequisite edges resolve");
+  ensure(!(badPrereq.length), "all prerequisite edges resolve", `dangling prerequisites: ${badPrereq.join(", ")}`);
 
   const selfRef = CHAPTERS.filter((c) => c.prereqs.includes(c.id));
-  selfRef.length ? bad(`chapter depends on itself: ${selfRef.map((c) => c.id).join(", ")}`) : ok("no self-prerequisites");
+  ensure(!(selfRef.length), "no self-prerequisites", `chapter depends on itself: ${selfRef.map((c) => c.id).join(", ")}`);
 
   const cycles = findCycles(CHAPTER_MAP);
-  cycles.length ? bad(`prerequisite cycle: ${cycles[0].join(" → ")}`) : ok("prerequisite graph is acyclic");
+  ensure(!(cycles.length), "prerequisite graph is acyclic", () => `prerequisite cycle: ${cycles[0].join(" → ")}`);
 
   const noDive = CHAPTERS.filter((c) => !c.deepDive || c.deepDive.length < 400);
-  noDive.length ? bad(`thin or missing deep dive: ${noDive.map((c) => c.id).join(", ")}`) : ok(`deep dives present on all ${CHAPTERS.length} chapters`);
+  ensure(!(noDive.length), `deep dives present on all ${CHAPTERS.length} chapters`, `thin or missing deep dive: ${noDive.map((c) => c.id).join(", ")}`);
 
   const thinPit = CHAPTERS.filter((c) => c.pitfalls.length < 3);
-  thinPit.length ? bad(`fewer than 3 pitfalls: ${thinPit.map((c) => c.id).join(", ")}`) : ok("≥3 pitfalls everywhere");
+  ensure(!(thinPit.length), "≥3 pitfalls everywhere", `fewer than 3 pitfalls: ${thinPit.map((c) => c.id).join(", ")}`);
 
   const thinTrick = CHAPTERS.filter((c) => c.tricks.length < 2);
-  thinTrick.length ? bad(`fewer than 2 tricks: ${thinTrick.map((c) => c.id).join(", ")}`) : ok("≥2 tricks everywhere");
+  ensure(!(thinTrick.length), "≥2 tricks everywhere", `fewer than 2 tricks: ${thinTrick.map((c) => c.id).join(", ")}`);
 
   const thinForm = CHAPTERS.filter((c) => c.formulas.length < 4);
-  thinForm.length ? bad(`fewer than 4 formulas: ${thinForm.map((c) => c.id).join(", ")}`) : ok(`≥4 formulas everywhere (${ALL_FORMULAS.length} total)`);
+  ensure(!(thinForm.length), `≥4 formulas everywhere (${ALL_FORMULAS.length} total)`, `fewer than 4 formulas: ${thinForm.map((c) => c.id).join(", ")}`);
 
   const noIdea = CHAPTERS.filter((c) => c.ideas.length < 3);
-  noIdea.length ? bad(`fewer than 3 core ideas: ${noIdea.map((c) => c.id).join(", ")}`) : ok("≥3 core ideas everywhere");
+  ensure(!(noIdea.length), "≥3 core ideas everywhere", `fewer than 3 core ideas: ${noIdea.map((c) => c.id).join(", ")}`);
 
   const thinWhy = CHAPTERS.filter((c) => c.why.length < 40);
-  thinWhy.length ? soft(`short 'why this matters': ${thinWhy.map((c) => c.id).join(", ")}`) : ok("every chapter explains why it matters");
+  if (thinWhy.length) soft(`short 'why this matters': ${thinWhy.map((c) => c.id).join(", ")}`);
+  else ok("every chapter explains why it matters");
 
   const fpm = CHAPTERS.map((c) => c.fpmWeek).filter((w) => typeof w === "number");
   if (fpm.length) {
     const gaps = CHAPTERS.filter((c) => typeof c.fpmWeek !== "number");
-    gaps.length ? soft(`no FPM week: ${gaps.map((c) => c.id).join(", ")}`) : ok("every chapter has an FPM week");
+    if (gaps.length) soft(`no FPM week: ${gaps.map((c) => c.id).join(", ")}`);
+    else ok("every chapter has an FPM week");
   }
 
   const badMinutes = CHAPTERS.filter((c) => !(c.minutes > 0 && c.minutes < 600));
-  badMinutes.length ? bad(`implausible study time: ${badMinutes.map((c) => `${c.id}=${c.minutes}`).join(", ")}`) : ok("study times all plausible");
+  ensure(!(badMinutes.length), "study times all plausible", `implausible study time: ${badMinutes.map((c) => `${c.id}=${c.minutes}`).join(", ")}`);
 }
 
 console.log("\nQuestions");
 {
   const mcqIds = Q.MCQS.map((m) => m.id);
   const dup = mcqIds.filter((v, i) => mcqIds.indexOf(v) !== i);
-  dup.length ? bad(`duplicate MCQ ids: ${[...new Set(dup)].slice(0, 5).join(", ")}`) : ok(`${mcqIds.length} curated MCQs, ids unique`);
+  ensure(!(dup.length), `${mcqIds.length} curated MCQs, ids unique`, `duplicate MCQ ids: ${[...new Set(dup)].slice(0, 5).join(", ")}`);
 
   const orphan = Q.MCQS.filter((m) => !CHAPTER_MAP[m.chapterId]);
-  orphan.length ? bad(`MCQs pointing at unknown chapters: ${orphan.slice(0, 5).map((m) => `${m.id}→${m.chapterId}`).join(", ")}`) : ok("every MCQ belongs to a real chapter");
+  ensure(!(orphan.length), "every MCQ belongs to a real chapter", `MCQs pointing at unknown chapters: ${orphan.slice(0, 5).map((m) => `${m.id}→${m.chapterId}`).join(", ")}`);
 
   const badAnswer = Q.MCQS.filter((m) => !(m.answer >= 0 && m.answer < m.options.length));
-  badAnswer.length ? bad(`answer index out of range: ${badAnswer.map((m) => m.id).join(", ")}`) : ok("every answer index is in range");
+  ensure(!(badAnswer.length), "every answer index is in range", `answer index out of range: ${badAnswer.map((m) => m.id).join(", ")}`);
 
   const noSolution = Q.MCQS.filter((m) => !m.solution || m.solution.length < 20);
-  noSolution.length ? bad(`MCQs without a real solution: ${noSolution.map((m) => m.id).join(", ")}`) : ok("every MCQ has a written solution");
+  ensure(!(noSolution.length), "every MCQ has a written solution", `MCQs without a real solution: ${noSolution.map((m) => m.id).join(", ")}`);
 
   const dupOptions = Q.MCQS.filter((m) => new Set(m.options.map((o) => o.trim())).size !== m.options.length);
-  dupOptions.length ? soft(`repeated options inside a question: ${dupOptions.map((m) => m.id).join(", ")}`) : ok("no repeated options within a question");
+  if (dupOptions.length) soft(`repeated options inside a question: ${dupOptions.map((m) => m.id).join(", ")}`);
+  else ok("no repeated options within a question");
 
   // A predictable answer position lets a learner beat the bank without reading it.
   {
@@ -109,13 +119,15 @@ console.log("\nQuestions");
     for (const m of Q.MCQS) if (m.answer >= 0 && m.answer < 4) hist[m.answer]++;
     const total = hist.reduce((a, b) => a + b, 0) || 1;
     const worst = Math.max(...hist.map((h) => h / total));
-    worst > 0.4
-      ? bad(`answer positions are skewed: ${hist.map((h, i) => `${i}=${((100 * h) / total).toFixed(1)}%`).join(", ")}`)
-      : ok(`answers are evenly spread across the four positions (worst ${(worst * 100).toFixed(1)}%)`);
+    ensure(
+      !(worst > 0.4),
+      `answers are evenly spread across the four positions (worst ${(worst * 100).toFixed(1)}%)`,
+      `answer positions are skewed: ${hist.map((h, i) => `${i}=${((100 * h) / total).toFixed(1)}%`).join(", ")}`,
+    );
   }
 
   const badStage = Q.MCQS.filter((m) => !(m.stage >= 4 && m.stage <= 12));
-  badStage.length ? bad(`MCQ stage outside 4–12: ${badStage.map((m) => `${m.id}=${m.stage}`).join(", ")}`) : ok("MCQ stages all inside the ladder");
+  ensure(!(badStage.length), "MCQ stages all inside the ladder", `MCQ stage outside 4–12: ${badStage.map((m) => `${m.id}=${m.stage}`).join(", ")}`);
 
   // Questions are prose: no JavaScript float notation ("2.800e-2") may reach a learner.
   {
@@ -132,9 +144,11 @@ console.log("\nQuestions");
         }
       }
     }
-    dirty.length
-      ? bad(`questions showing JavaScript float notation: ${dirty.slice(0, 8).join(", ")}${dirty.length > 8 ? "…" : ""}`)
-      : ok("no question text exposes raw float notation");
+    ensure(
+      !dirty.length,
+      "no question text exposes raw float notation",
+      `questions showing JavaScript float notation: ${dirty.slice(0, 8).join(", ")}${dirty.length > 8 ? "…" : ""}`,
+    );
   }
 
   // Generator sanity: every chapter generator must produce a numeric, finite answer.
@@ -166,37 +180,39 @@ console.log("\nQuestions");
       }
     }
   }
-  broken.length ? bad(`generator failures: ${broken.slice(0, 6).join(", ")}`) : ok(`${produced} generated questions, all finite`);
+  ensure(!(broken.length), `${produced} generated questions, all finite`, `generator failures: ${broken.slice(0, 6).join(", ")}`);
 
   const genChapters = Object.keys(G.CHAPTER_GENERATORS);
   const uncovered = CHAPTERS.filter((c) => !genChapters.includes(c.id));
-  uncovered.length ? soft(`chapters with no generators: ${uncovered.map((c) => c.id).join(", ")}`) : ok(`generators cover all ${CHAPTERS.length} chapters`);
+  if (uncovered.length) soft(`chapters with no generators: ${uncovered.map((c) => c.id).join(", ")}`);
+  else ok(`generators cover all ${CHAPTERS.length} chapters`);
 }
 
 console.log("\nLibrary, encyclopedia, media");
 {
   const bookIds = L.BOOKS.map((b) => b.id);
   const dup = bookIds.filter((v, i) => bookIds.indexOf(v) !== i);
-  dup.length ? bad(`duplicate book ids: ${[...new Set(dup)].join(", ")}`) : ok(`${bookIds.length} library resources, ids unique`);
+  ensure(!(dup.length), `${bookIds.length} library resources, ids unique`, `duplicate book ids: ${[...new Set(dup)].join(", ")}`);
 
   const nonFree = L.BOOKS.filter((b) => b.free !== true);
-  nonFree.length ? bad(`library entries not marked free: ${nonFree.map((b) => b.id).join(", ")}`) : ok("every library link is a free resource");
+  ensure(!(nonFree.length), "every library link is a free resource", `library entries not marked free: ${nonFree.map((b) => b.id).join(", ")}`);
 
   const badUrl = L.BOOKS.filter((b) => !/^https?:\/\//.test(b.url));
-  badUrl.length ? bad(`library URLs not absolute: ${badUrl.map((b) => b.id).join(", ")}`) : ok("all library URLs are absolute");
+  ensure(!(badUrl.length), "all library URLs are absolute", `library URLs not absolute: ${badUrl.map((b) => b.id).join(", ")}`);
 
   const entryIds = E.ENTRIES.map((e) => e.id);
   const dupE = entryIds.filter((v, i) => entryIds.indexOf(v) !== i);
-  dupE.length ? bad(`duplicate encyclopedia ids: ${[...new Set(dupE)].join(", ")}`) : ok(`${entryIds.length} encyclopedia entries, ids unique`);
+  ensure(!(dupE.length), `${entryIds.length} encyclopedia entries, ids unique`, `duplicate encyclopedia ids: ${[...new Set(dupE)].join(", ")}`);
 
   const badCh = E.ENTRIES.flatMap((e) => e.chapterIds.filter((c) => !CHAPTER_MAP[c]).map((c) => `${e.id}→${c}`));
-  badCh.length ? bad(`encyclopedia entries pointing at unknown chapters: ${badCh.join(", ")}`) : ok("every entry links to real chapters");
+  ensure(!(badCh.length), "every entry links to real chapters", `encyclopedia entries pointing at unknown chapters: ${badCh.join(", ")}`);
 
   const badRel = E.ENTRIES.flatMap((e) => e.related.filter((r) => !entryIds.includes(r)).map((r) => `${e.id}→${r}`));
-  badRel.length ? bad(`encyclopedia see-also pointing nowhere: ${badRel.join(", ")}`) : ok("all see-also links resolve");
+  ensure(!(badRel.length), "all see-also links resolve", `encyclopedia see-also pointing nowhere: ${badRel.join(", ")}`);
 
   const uncovered = CHAPTERS.filter((c) => !E.ENTRIES.some((e) => e.chapterIds.includes(c.id)));
-  uncovered.length ? soft(`chapters with no encyclopedia concept: ${uncovered.map((c) => c.id).join(", ")}`) : ok(`all ${CHAPTERS.length} chapters have at least one concept entry`);
+  if (uncovered.length) soft(`chapters with no encyclopedia concept: ${uncovered.map((c) => c.id).join(", ")}`);
+  else ok(`all ${CHAPTERS.length} chapters have at least one concept entry`);
 
   // Stage coverage: report the pool honestly so thin stages cannot quietly disappear.
   const emptyCells = [];
@@ -223,39 +239,43 @@ console.log("\nLibrary, encyclopedia, media");
       if (own < 24) thin.push(`${c.id}@${stage}=${own}`);
     }
   }
-  thin.length
-    ? bad(`chapter×stage cells that cannot fill a 24-question paper from their own stage: ${thin.join(", ")}`)
-    : ok(`all ${cells} chapter×stage cells fill a full 24-question paper from their own stage`);
+  ensure(
+    !thin.length,
+    `all ${cells} chapter×stage cells fill a full 24-question paper from their own stage`,
+    `chapter×stage cells that cannot fill a 24-question paper from their own stage: ${thin.join(", ")}`,
+  );
 
   const noVideo = CHAPTERS.filter((c) => !(V.videosFor(c.id, c.videos) ?? []).length);
-  noVideo.length ? soft(`chapters with no curated video: ${noVideo.map((c) => c.id).join(", ")}`) : ok("every chapter has at least one video or verified fallback");
+  if (noVideo.length) soft(`chapters with no curated video: ${noVideo.map((c) => c.id).join(", ")}`);
+  else ok("every chapter has at least one video or verified fallback");
 
   const badVid = CHAPTERS.flatMap((c) => (V.videosFor(c.id, c.videos) ?? []).filter((v) => !/^[\w-]{11}$/.test(v.id)).map((v) => `${c.id}:${v.id}`));
-  badVid.length ? bad(`malformed YouTube ids: ${badVid.join(", ")}`) : ok("all video ids are well-formed");
+  ensure(!(badVid.length), "all video ids are well-formed", `malformed YouTube ids: ${badVid.join(", ")}`);
 
   const simSlugs = S.SIMS.map((s) => s.slug);
   const dupS = simSlugs.filter((v, i) => simSlugs.indexOf(v) !== i);
-  dupS.length ? bad(`duplicate simulation slugs: ${[...new Set(dupS)].join(", ")}`) : ok(`${simSlugs.length} simulations, slugs unique`);
+  ensure(!(dupS.length), `${simSlugs.length} simulations, slugs unique`, `duplicate simulation slugs: ${[...new Set(dupS)].join(", ")}`);
 
   const badSimCh = S.SIMS.flatMap((s) => s.chapterIds.filter((c) => !CHAPTER_MAP[c]).map((c) => `${s.slug}→${c}`));
-  badSimCh.length ? bad(`simulations pointing at unknown chapters: ${badSimCh.join(", ")}`) : ok("every simulation links to a real chapter");
+  ensure(!(badSimCh.length), "every simulation links to a real chapter", `simulations pointing at unknown chapters: ${badSimCh.join(", ")}`);
 
   const roadmapSlugs = R.ROADMAPS.map((r) => r.slug);
   const dupR = roadmapSlugs.filter((v, i) => roadmapSlugs.indexOf(v) !== i);
-  dupR.length ? bad(`duplicate roadmap slugs: ${[...new Set(dupR)].join(", ")}`) : ok(`${roadmapSlugs.length} roadmaps, slugs unique`);
+  ensure(!(dupR.length), `${roadmapSlugs.length} roadmaps, slugs unique`, `duplicate roadmap slugs: ${[...new Set(dupR)].join(", ")}`);
 
   const roadmapChapters = new Set(R.ROADMAPS.flatMap((r) => r.milestones.flatMap((m) => m.chapterIds)));
   const noRoadmap = CHAPTERS.filter((c) => !roadmapChapters.has(c.id));
-  noRoadmap.length ? bad(`chapters on no roadmap: ${noRoadmap.map((c) => c.id).join(", ")}`) : ok("every chapter appears on at least one roadmap");
+  ensure(!(noRoadmap.length), "every chapter appears on at least one roadmap", `chapters on no roadmap: ${noRoadmap.map((c) => c.id).join(", ")}`);
 
   const badRoadmapCh = R.ROADMAPS.flatMap((r) => r.milestones.flatMap((m) => m.chapterIds.filter((id) => !CHAPTER_MAP[id]).map((id) => `${r.slug}→${id}`)));
-  badRoadmapCh.length ? bad(`roadmap milestones referencing unknown chapters: ${badRoadmapCh.join(", ")}`) : ok("all roadmap milestones resolve");
+  ensure(!(badRoadmapCh.length), "all roadmap milestones resolve", `roadmap milestones referencing unknown chapters: ${badRoadmapCh.join(", ")}`);
 
   const emptyMilestone = R.ROADMAPS.flatMap((r) => r.milestones.filter((m) => m.chapterIds.length === 0).map((m) => `${r.slug}:${m.label}`));
-  emptyMilestone.length ? soft(`empty roadmap milestones: ${emptyMilestone.join(", ")}`) : ok("no empty milestones");
+  if (emptyMilestone.length) soft(`empty roadmap milestones: ${emptyMilestone.join(", ")}`);
+  else ok("no empty milestones");
 
   const badRival = RI.RIVALS.filter((r) => !(r.xp > 0 && r.accuracy > 0 && r.accuracy <= 100));
-  badRival.length ? bad(`implausible rival rows: ${badRival.map((r) => r.name).join(", ")}`) : ok(`${RI.RIVALS.length} league rivals look sane`);
+  ensure(!(badRival.length), `${RI.RIVALS.length} league rivals look sane`, `implausible rival rows: ${badRival.map((r) => r.name).join(", ")}`);
 }
 
 console.log("\nPlanner");
@@ -276,7 +296,7 @@ console.log("\nPlanner");
     if (!Number.isFinite(plan.utilisation)) broken.push(`${track}/${goal}/${hours}h: NaN utilisation`);
     if (/\d{4}-\d{2}-\d{2}/.test(plan.endDate) === false) broken.push(`${track}/${goal}/${hours}h: bad end date`);
   }
-  broken.length ? bad(`planner: ${broken.slice(0, 4).join(" | ")}`) : ok(`${combos.length} planner combinations schedule honestly`);
+  ensure(!(broken.length), `${combos.length} planner combinations schedule honestly`, `planner: ${broken.slice(0, 4).join(" | ")}`);
 }
 
 console.log("");

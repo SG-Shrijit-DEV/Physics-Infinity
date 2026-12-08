@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { CalendarRange, TriangleAlert, ArrowRight, Clock, Target, BookOpen } from "lucide-react";
 import { buildPlan, planSummary, relatedRoadmap, type PlanInput } from "@/lib/planner";
 import { chapter as getChapter, DOMAINS } from "@/data/curriculum";
-import { Card, Chip, Progress, TONE_TEXT } from "@/components/ui/Primitives";
+import { Card, Progress, TONE_TEXT } from "@/components/ui/Primitives";
 import { Btn } from "@/components/ui/Button";
 import { cn, dayKey } from "@/lib/cn";
 

@@ -35,7 +35,10 @@ function numericToQuestion(chapterId: string, stage: number, gen: string, seed: 
   const rng = makeRng(seed);
   const raw: RawProblem = fn(rng);
   const correct = roundTo(raw.value, raw.decimals);
-  const opts = buildNumericOptions(correct, raw.decimals, seed);
+  // Generators whose answer is a symbol or a shape supply their own options.
+  const authored = raw.choices;
+  const numericOpts = buildNumericOptions(correct, raw.decimals, seed);
+  const optionText: string[] = authored ? authored.options.slice() : numericOpts.map((o) => `${o} ${raw.unit}`.trim());
   const ch = getChapter(chapterId);
   return {
     id: `${chapterId}-s${stage}-${gen}-${idx}`,
@@ -45,11 +48,12 @@ function numericToQuestion(chapterId: string, stage: number, gen: string, seed: 
     kind: "numeric",
     stem: sciText(raw.stem),
     prompt: `Find $${sciText(raw.ask)}$ in ${raw.unit || "the appropriate unit"}.`,
-    options: opts.map((o) => `${o} ${raw.unit}`.trim()),
-    answer: opts.indexOf(correct),
+    options: optionText,
+    answer: authored ? authored.answer : numericOpts.indexOf(correct),
     // The option text is the rounded value; expose that same number so the keyed
-    // option and `numeric.value` can never disagree.
-    numeric: { value: correct, unit: raw.unit, decimals: raw.decimals },
+    // option and `numeric.value` can never disagree. Authored-choice items ask for
+    // a formula or a shape, so there is no numeric answer to expose.
+    numeric: authored ? undefined : { value: correct, unit: raw.unit, decimals: raw.decimals },
     solution: raw.solution.map(sciText),
     hint: sciText(raw.hint),
     concept: raw.concept,

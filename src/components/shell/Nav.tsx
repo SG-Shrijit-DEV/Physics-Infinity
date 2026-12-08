@@ -27,14 +27,24 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
   const { state, ready } = useLearner();
   const lvl = levelOf(state.xp);
 
+  // Read the scroll position once on mount, then only on real scroll events, so the
+  // first paint is already correct and no state is written during the effect body.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const raf = requestAnimationFrame(onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  // A route change closes the menu — derived, not stored.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");

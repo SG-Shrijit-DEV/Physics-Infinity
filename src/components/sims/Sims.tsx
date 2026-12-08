@@ -5,9 +5,7 @@ import { useCanvas, grid, arrow } from "./useCanvas";
 
 const PLASMA = "#5b8dff";
 const PHOTON = "#f7b955";
-const GLUON = "#4edbb0";
 const QUARK = "#bf7dff";
-const TACHYON = "#ff7d9d";
 const INK = "rgba(255,255,255,0.55)";
 
 function Slider({
@@ -81,7 +79,13 @@ export function ProjectileSim() {
     setRunning(false);
   };
 
-  useEffect(reset, [v0, angle, g]);
+  // Changing a control re-arms the shot inside the same update, so there is no
+  // effect that mirrors state back into state.
+  const setLaunch = (fn: () => void) => {
+    fn();
+    setTrail([]);
+    setRunning(false);
+  };
 
   const range = (v0 * v0 * Math.sin((2 * angle * Math.PI) / 180)) / g;
   const hmax = (v0 * v0 * Math.pow(Math.sin((angle * Math.PI) / 180), 2)) / (2 * g);
@@ -163,9 +167,9 @@ export function ProjectileSim() {
       canvas={<canvas ref={ref} className="block h-[380px] w-full sm:h-[440px]" />}
       controls={
         <>
-          <Slider label="Launch speed" value={v0} min={8} max={60} step={1} unit="m/s" onChange={setV0} />
-          <Slider label="Launch angle" value={angle} min={5} max={85} step={1} unit="°" onChange={setAngle} />
-          <Slider label="Gravity" value={g} min={1.6} max={24.8} step={0.1} unit="m/s²" onChange={setG} />
+          <Slider label="Launch speed" value={v0} min={8} max={60} step={1} unit="m/s" onChange={(v) => setLaunch(() => setV0(v))} />
+          <Slider label="Launch angle" value={angle} min={5} max={85} step={1} unit="°" onChange={(v) => setLaunch(() => setAngle(v))} />
+          <Slider label="Gravity" value={g} min={1.6} max={24.8} step={0.1} unit="m/s²" onChange={(v) => setLaunch(() => setG(v))} />
           <div className="flex gap-2 pt-1">
             <button
               onClick={() => { reset(); setRunning(true); }}
@@ -333,7 +337,6 @@ export function YDSESim() {
   const [D, setScreen] = useState(1.4);
   const beta = (lam * 1e-9 * D) / (d * 1e-3);
   const ref = useCanvas(({ ctx, w, h }) => {
-    const scale = 1e4;
     for (let x = 0; x < w; x += 2) {
       const px = ((x - w / 2) / w) * 30e-3; // metres on the screen
       const phase = (Math.PI * px * (d * 1e-3)) / (lam * 1e-9 * D);
@@ -370,8 +373,17 @@ export function PendulumSim() {
   const [damp, setDamp] = useState(0.06);
   const [g, setG] = useState(9.8);
   const state = useRef({ th: 0.5, om: 0, t: 0 });
-  useEffect(() => { state.current = { th: 0.5, om: 0, t: 0 }; }, [L, g]);
+  // Releasing the bob is an event, not a render-time read: the reset lives in the
+  // handlers for the controls that change the swing.
+  const restartSwing = () => { state.current = { th: 0.5, om: 0, t: 0 }; };
   const T = 2 * Math.PI * Math.sqrt(L / g);
+  // The canvas animates outside React, so the readout samples the live angle a few
+  // times a second instead of peeking at a ref during render.
+  const [live, setLive] = useState(0.5);
+  useEffect(() => {
+    const id = setInterval(() => setLive(state.current.th), 250);
+    return () => clearInterval(id);
+  }, []);
   const ref = useCanvas(({ ctx, w, h, dt }) => {
     const s = state.current;
     const alpha = -(g / L) * Math.sin(s.th) - damp * s.om;
@@ -416,15 +428,15 @@ export function PendulumSim() {
       canvas={<canvas ref={ref} className="block h-[380px] w-full sm:h-[440px]" />}
       controls={
         <>
-          <Slider label="Length" value={L} min={0.3} max={3} step={0.05} unit="m" onChange={setL} />
-          <Slider label="Gravity" value={g} min={1.6} max={20} step={0.1} unit="m/s²" onChange={setG} />
+          <Slider label="Length" value={L} min={0.3} max={3} step={0.05} unit="m" onChange={(v) => { setL(v); restartSwing(); }} />
+          <Slider label="Gravity" value={g} min={1.6} max={20} step={0.1} unit="m/s²" onChange={(v) => { setG(v); restartSwing(); }} />
           <Slider label="Damping" value={damp} min={0} max={0.6} step={0.01} onChange={setDamp} />
-          <button onClick={() => { state.current = { th: 0.5, om: 0, t: 0 }; }} className="h-9 w-full rounded-full border border-white/12 text-[12.5px] text-ink-200">
+          <button onClick={restartSwing} className="h-9 w-full rounded-full border border-white/12 text-[12.5px] text-ink-200">
             Restart swing
           </button>
         </>
       }
-      readout={<Readout items={[["Period T", `${T.toFixed(2)} s`], ["Frequency", `${(1 / T).toFixed(2)} Hz`], ["Small-angle check", `${(state.current.th * 57.2958).toFixed(0)}° → ${Math.abs(state.current.th) < 0.2 ? "valid" : "approximation drifts"}`], ["Damping regime", damp === 0 ? "undamped" : damp < 0.25 ? "underdamped" : "heavy"]]} />}
+      readout={<Readout items={[["Period T", `${T.toFixed(2)} s`], ["Frequency", `${(1 / T).toFixed(2)} Hz`], ["Small-angle check", `${(live * 57.2958).toFixed(0)}° → ${Math.abs(live) < 0.2 ? "valid" : "approximation drifts"}`], ["Damping regime", damp === 0 ? "undamped" : damp < 0.25 ? "underdamped" : "heavy"]]} />}
     />
   );
 }

@@ -22,7 +22,6 @@ import { ChapterNotes } from "./ChapterNotes";
 import { useLearner } from "@/components/providers/LearnerProvider";
 import { chapterPct, addXp } from "@/lib/state";
 import { cn, fmtMinutes } from "@/lib/cn";
-import { generatorsFor } from "@/data/questions/generators";
 import { mcqsFor } from "@/data/questions/mcqs";
 import { ENTRIES } from "@/data/encyclopedia";
 
@@ -279,7 +278,7 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
 
           {stage === 1 && (
             <div className="mt-5">
-              <ChapterNotes chapterId={ch.id} title={ch.title} />
+              <ChapterNotes key={ch.id} chapterId={ch.id} title={ch.title} />
             </div>
           )}
 
@@ -693,7 +692,6 @@ function stageLabel(n: number, fallback: string) {
 }
 
 function PracticePanel({ ch, stage }: { ch: Chapter; stage: number }) {
-  const gens = generatorsFor(ch.id, stage);
   const curated = mcqsFor(ch.id, stage).length;
   const totalCurated = mcqsFor(ch.id).length;
   const capacity = distinctFor(ch.id, stage);

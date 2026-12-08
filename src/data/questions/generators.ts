@@ -30,6 +30,13 @@ export interface RawProblem {
   solution: string[];
   hint: string;
   concept: string;
+  /**
+   * Multiple-choice payload for generators whose answer is not a number
+   * (dimensional formulas, graph shapes, orders of magnitude). When present,
+   * `options` and `answer` are used verbatim and `value` is only a stable
+   * non-negative integer marker so downstream checks stay happy.
+   */
+  choices?: { options: [string, string, string, string]; answer: 0 | 1 | 2 | 3 };
   /** exam flavour */
   flavour?: "jee-main" | "jee-adv" | "nsep" | "board" | "inpho" | "ipho" | "apho" | "university";
 }
@@ -54,18 +61,41 @@ export const GENERATORS: Record<string, (r: Rng) => RawProblem> = {
     ];
     const i = Math.floor(r(0, exps.length - 0.001));
     const [name, sym, [M, L, T]] = exps[i];
-    const fmt = (n: number) => (n === 1 ? "1" : String(n));
-    const correct = `[M^${fmt(M)}L^${fmt(L)}T^${fmt(T)}]`;
+    // Rendered through KaTeX, so the formula is real typeset mathematics.
+    const texDim = (a: number, b: number, c: number) =>
+      `$[\\mathrm{M}^{${a}}\\mathrm{L}^{${b}}\\mathrm{T}^{${c}}]$`;
+    const correct = texDim(M, L, T);
+    // Plausible near-misses: swap two exponents, or drop the exponent on one base
+    // dimension. Every wrong option is one a student really writes.
+    const near: string[] = [];
+    const variants: number[][] = [
+      [M, T, L],
+      [L, M, T],
+      [-M, L, T],
+      [M, L, T + 1],
+      [M, L + 1, T],
+      [M + 1, L, T],
+    ];
+    for (const [a, b, c] of variants) {
+      const opt = texDim(a, b, c);
+      if (opt !== correct && !near.includes(opt)) near.push(opt);
+      if (near.length === 3) break;
+    }
+    while (near.length < 3) near.push(texDim(M + near.length + 2, L, T));
+    const options = [correct, ...near] as [string, string, string, string];
+    const shift = Math.floor(r(0, 3.999));
+    const rotated = [...options.slice(shift), ...options.slice(0, shift)] as [string, string, string, string];
     return {
       stem: `Write the dimensional formula of **${name}** (symbol $${sym}$).`,
       ask: `\\text{dimensions of } ${sym}`,
       value: i,
       unit: "",
       decimals: 0,
+      choices: { options: rotated, answer: rotated.indexOf(correct) as 0 | 1 | 2 | 3 },
       solution: [
         `Start from the defining relation for ${name}.`,
         `${sym} can be expressed in base dimensions M, L, T.`,
-        `Checking each power against the definition gives $${correct}$.`,
+        `Checking each power against the definition gives ${correct}.`,
       ],
       hint: "Break the quantity down into mass, length and time factors.",
       concept: "dimensional analysis",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Clock, Users, CalendarDays, BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Clock, BookOpen } from "lucide-react";
 import { CLASSROOMS } from "@/data/fpm";
 import { chapter as getChapter } from "@/data/curriculum";
 import { Chip, SectionLabel, Card, TONE_TEXT } from "@/components/ui/Primitives";

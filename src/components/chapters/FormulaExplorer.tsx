@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { Search, Copy, Check, Sigma, ArrowRight, Printer } from "lucide-react";
 import { ALL_FORMULAS, DOMAINS, type FormulaEntry } from "@/data/curriculum";
 import { Tex } from "@/components/ui/Tex";
-import { Chip, TONE_TEXT } from "@/components/ui/Primitives";
+import { TONE_TEXT } from "@/components/ui/Primitives";
 import { cn } from "@/lib/cn";
 
 export function FormulaExplorer() {

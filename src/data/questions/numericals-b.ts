@@ -7,14 +7,11 @@ import type { Rng, RawProblem } from "./generators";
 
 const rd = (v: number, d = 2) => Math.round(v * Math.pow(10, d)) / Math.pow(10, d);
 const PICK = <T,>(r: Rng, arr: T[]): T => arr[Math.min(arr.length - 1, Math.floor(r(0, arr.length - 0.001)))];
+const M_E = 9.11e-31;
 const K = 8.99e9;
 const E_CHARGE = 1.6e-19;
-const M_E = 9.11e-31;
 const H = 6.626e-34;
 const C_LIGHT = 3e8;
-const M_P = 1.673e-27;
-const M_N = 1.675e-27;
-const U = 1.66e-27;
 const EV = 1.6e-19;
 
 export const GENERATORS_B: Record<string, (r: Rng) => RawProblem> = {

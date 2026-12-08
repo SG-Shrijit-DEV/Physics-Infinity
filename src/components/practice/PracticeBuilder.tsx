@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Calculator, Search, Check, Sparkles, Shuffle, Trophy, Clock, ArrowRight, X } from "lucide-react";
 import { CHAPTERS, DOMAINS } from "@/data/curriculum";
 import { STAGES } from "@/data/questions/stages";
-import { Chip, Card } from "@/components/ui/Primitives";
+import { Card } from "@/components/ui/Primitives";
 import { Btn } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 

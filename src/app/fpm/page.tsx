@@ -8,7 +8,7 @@ import { CLASSROOMS, DAILY_RHYTHM, WEEK_PATTERN, FPM_PHASES, TOTAL_SEATS } from 
 import { CHAPTERS } from "@/data/curriculum";
 import { BatchGate } from "@/components/fpm/BatchGate";
 import { Chip, SectionLabel, Card, TONE_TEXT, Divider } from "@/components/ui/Primitives";
-import { Btn, BtnLink } from "@/components/ui/Button";
+import { BtnLink } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {

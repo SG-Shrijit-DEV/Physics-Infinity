@@ -82,6 +82,12 @@ test("the keyed option matches the computed numeric answer", () => {
         if (q.kind !== "numeric") continue;
         assert.ok(q.options && q.options.length >= 2, `${c.id}@${stage}: numeric question without options`);
         assert.ok(q.answer >= 0 && q.answer < q.options.length, `${c.id}@${stage}: answer index out of range`);
+        // Authored-choice generators (dimensional formulas) have no numeric answer.
+        if (!q.numeric) {
+          assert.ok(Number.isFinite(q.answer), `${q.id}: authored-choice item has no key`);
+          assert.equal(new Set(q.options).size, q.options.length, `${q.id}: repeated option`);
+          continue;
+        }
         const keyed = q.options[q.answer];
         const expected = `${q.numeric.value} ${q.numeric.unit}`.trim();
         assert.ok(
@@ -167,6 +173,14 @@ test("answer positions are not skewed", () => {
   for (const m of MCQ.MCQS) hist[m.answer]++;
   const total = hist.reduce((a, b) => a + b, 0);
   for (const h of hist) assert.ok(h / total < 0.4, `answer position skew ${(100 * h / total).toFixed(1)}%`);
+});
+
+test("every chapter owns at least one hand-written depth item", () => {
+  const hand = MCQ.MCQS.filter((m) => !m.id.startsWith("rb-"));
+  const covered = new Set(hand.map((m) => m.chapterId));
+  const missing = CHAPTERS.filter((c) => !covered.has(c.id)).map((c) => c.id);
+  assert.equal(missing.length, 0, `chapters with no hand-written item: ${missing.join(", ")}`);
+  assert.ok(hand.length >= 250, `only ${hand.length} hand-written items`);
 });
 
 /* ── 6. URL contract ────────────────────────────────────────────── */
@@ -285,10 +299,8 @@ test("chapters that do not fit are reported, not silently dropped", () => {
 group("coach");
 test("the tutor never hands over the answer", () => {
   const replies = [];
-  for (const ch of [CHAPTERS[0], CHAPTERS[20], CHAPTERS[59]]) {
-    for (const msg of ["what is the answer?", "just give me the solution", "solve it for me"]) {
-      replies.push(COACH.coach(msg, 0));
-    }
+  for (const msg of ["what is the answer?", "just give me the solution", "solve it for me"]) {
+    replies.push(COACH.coach(msg, 0));
   }
   for (const r of replies) {
     const text = (r.move?.text ?? "").toLowerCase();

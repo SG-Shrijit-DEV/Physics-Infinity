@@ -929,9 +929,10 @@ import { RAW_EXTRA } from "./mcqs-extra";
 import { CHAPTERS } from "@/data/curriculum";
 import { conceptBank } from "./concept-bank";
 import { RAW_DEPTH } from "./mcqs-depth";
+import { RAW_DEPTH_B } from "./mcqs-depth-b";
 
 /** Hand-written items first; the reasoning bank then fills the conceptual stages. */
-const CURATED: MCQ[] = [...RAW, ...RAW_EXTRA, ...RAW_DEPTH].map((m, i) => M(m, i));
+const CURATED: MCQ[] = [...RAW, ...RAW_EXTRA, ...RAW_DEPTH, ...RAW_DEPTH_B].map((m, i) => M(m, i));
 
 const REASONING_STAGES = [4, 7, 9, 10, 11, 12];
 

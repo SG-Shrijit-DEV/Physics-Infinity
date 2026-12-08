@@ -1,21 +1,19 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowRight, Sparkles, Play } from "lucide-react";
 import { TOTAL_CHAPTERS, TOTAL_FORMULAS } from "@/data/curriculum";
 import { BtnLink } from "@/components/ui/Button";
 
 export function Hero() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-
+  // The entrance is a pure CSS animation with `both` fill, so it runs on the first
+  // paint without a mounted flag flipping after hydration.
   return (
     <section className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
           {/* copy */}
-          <div className={mounted ? "animate-rise" : "opacity-0"}>
+          <div className="animate-rise">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-[11.5px] text-ink-300 backdrop-blur">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gluon-400 opacity-70" />

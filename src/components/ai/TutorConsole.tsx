@@ -14,22 +14,18 @@ interface Msg extends CoachTurn {
 }
 
 export function TutorConsole() {
-  const [msgs, setMsgs] = useState<Msg[]>([]);
+  // The console opens with a coach question, derived once so the first paint is
+  // already populated instead of being filled in from an effect.
+  const [msgs, setMsgs] = useState<Msg[]>(() => [{ ...openingLine(), id: 0, from: "coach", at: 0 }]);
   const [input, setInput] = useState("");
   const [turn, setTurn] = useState(0);
   const [speak, setSpeak] = useState(false);
   const [listening, setListening] = useState(false);
-  const [voiceOk, setVoiceOk] = useState(false);
+  // Capability detection is derived on the client instead of parked in an effect.
+  const [voiceOk] = useState(() => typeof window !== "undefined" && "speechSynthesis" in window);
   const recRef = useRef<{ stop: () => void } | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
   const idRef = useRef(1);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    setVoiceOk("speechSynthesis" in window);
-    const o = openingLine();
-    setMsgs([{ ...o, id: 0, from: "coach", at: Date.now() }]);
-  }, []);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
