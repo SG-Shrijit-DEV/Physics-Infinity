@@ -8,6 +8,10 @@ import { MAGNETISM } from "./magnetism";
 import { OPTICS } from "./optics";
 import { MODERN } from "./modern";
 import { ADVANCED } from "./advanced";
+import { DEEP_DIVES_A } from "@/data/deep-dives-a";
+import { DEEP_DIVES_B } from "@/data/deep-dives-b";
+import { DEEP_DIVES_C } from "@/data/deep-dives-c";
+import { EXTRA_PITFALLS, EXTRA_TRICKS } from "@/data/enrichment";
 
 export * from "./types";
 
@@ -27,6 +31,16 @@ export const CHAPTERS: Chapter[] = [
 ];
 
 /** Insertion order matters for the "recommended path". */
+/** Merge the long-form essay library into the chapter records once, at module load. */
+const DEEP = { ...DEEP_DIVES_A, ...DEEP_DIVES_B, ...DEEP_DIVES_C };
+for (const c of CHAPTERS) {
+  if (!c.deepDive && DEEP[c.id]) c.deepDive = DEEP[c.id];
+  const pit = EXTRA_PITFALLS[c.id];
+  if (pit) c.pitfalls = [...new Set([...c.pitfalls, ...pit])];
+  const trk = EXTRA_TRICKS[c.id];
+  if (trk) c.tricks = [...new Set([...c.tricks, ...trk])];
+}
+
 export const CHAPTER_MAP: Record<string, Chapter> = Object.fromEntries(
   CHAPTERS.map((c) => [c.id, c]),
 );
