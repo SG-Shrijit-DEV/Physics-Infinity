@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Search, Filter, ChevronDown, ArrowRight, Shuffle, ExternalLink, Sigma } from "lucide-react";
 import { MCQS } from "@/data/questions/mcqs";
 import { CHAPTER_GENERATORS } from "@/data/questions/generators";
+import { totalQuestionCapacity } from "@/lib/questions";
 import { CHAPTERS, DOMAINS, chapter as getChapter } from "@/data/curriculum";
 import { Card, Chip, TONE_TEXT } from "@/components/ui/Primitives";
 import { RichTex } from "@/components/ui/Tex";
@@ -63,11 +64,7 @@ export function QuestionBank() {
     });
   }, [q, chapter, domain, exam, diff]);
 
-  const generatedCapacity = useMemo(() => {
-    let n = 0;
-    for (const specs of Object.values(CHAPTER_GENERATORS)) for (const spec of specs) n += spec.stages.length * 24;
-    return n;
-  }, []);
+  const generatedCapacity = useMemo(() => totalQuestionCapacity() - MCQS.length, []);
 
   const shown = filtered.slice(0, limit);
   const reset = () => {

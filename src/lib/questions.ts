@@ -201,14 +201,15 @@ export function stageCapacity(stage: number) {
   return n;
 }
 
+let cachedTotal: number | undefined;
+
 export function totalQuestionCapacity() {
-  // A claim we can actually back: every generator key, in every stage it feeds,
-  // times the number of distinct seeds the runner uses per set (24).
-  let n = 0;
-  for (const specs of Object.values(CHAPTER_GENERATORS)) {
-    for (const spec of specs) n += spec.stages.length * 24;
-  }
-  return n + MCQS.length;
+  // Measured, not estimated: build a wide set for every chapter/stage pair and count
+  // distinct stems. This is a lower bound — any new seed produces new problems — but
+  // every number quoted in the UI is one we can reproduce.
+  if (cachedTotal !== undefined) return cachedTotal;
+  cachedTotal = totalReachableQuestions();
+  return cachedTotal;
 }
 
 export { MCQS };
