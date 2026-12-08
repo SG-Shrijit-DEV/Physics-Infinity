@@ -119,6 +119,14 @@ export function DependencyGraph() {
     return out;
   }, [active]);
 
+  // Chapters whose prerequisites are all mastered but which the learner has not started.
+  const readyNow = useMemo(() => {
+    return CHAPTERS.filter((c) => {
+      if (chapterPct(state.chapters[c.id]) > 0) return false;
+      return c.prereqs.every((p) => chapterPct(state.chapters[p]) >= 80);
+    });
+  }, [state.chapters]);
+
   const dim = (id: string) => {
     if (!active) return false;
     return !(id === active || chain.has(id) || downstream.has(id));
@@ -136,6 +144,37 @@ export function DependencyGraph() {
         <span className="ml-auto flex items-center gap-1.5 text-[10.5px] text-ink-500">
           <GitBranch className="h-3 w-3" /> {nodes.length} chapters · {edges.length} prerequisite edges
         </span>
+      </div>
+
+      <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
+        <label className="flex items-center gap-2 text-[11px] text-ink-400">
+          <span className="whitespace-nowrap">Trace a chapter</span>
+          <select
+            value={active ?? ""}
+            onChange={(e) => setActive(e.target.value || null)}
+            className="h-8 max-w-[240px] rounded-lg border border-white/10 bg-ink-900 px-2 text-[11.5px] text-ink-100 focus:border-white/25 focus:outline-none"
+          >
+            <option value="">— none —</option>
+            {CHAPTERS.map((c) => (
+              <option key={c.id} value={c.id}>{c.title}</option>
+            ))}
+          </select>
+        </label>
+        {readyNow.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 sm:ml-auto">
+            <span className="text-[10.5px] uppercase tracking-wider text-gluon-300/80">Ready now · {readyNow.length}</span>
+            {readyNow.slice(0, 5).map((c) => (
+              <Link
+                key={c.id}
+                href={`/learn/${c.id}`}
+                className="rounded-full border border-gluon-400/30 bg-gluon-400/[0.06] px-2 py-0.5 text-[10px] text-gluon-200 hover:border-gluon-400/60"
+              >
+                {c.title}
+              </Link>
+            ))}
+            {readyNow.length > 5 && <span className="text-[10px] text-ink-600">+{readyNow.length - 5}</span>}
+          </div>
+        )}
       </div>
 
       <div className="mt-4 overflow-x-auto rounded-2xl border border-white/[0.07] bg-ink-950/40">
