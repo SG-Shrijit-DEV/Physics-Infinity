@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "check": "tsx scripts/check-content.mjs",
-    "verify": "npm run check && tsc --noEmit && npm run lint && npm run build"
+    "verify": "npm run check && npm test && tsc --noEmit && npm run lint && npm run build",
+    "test": "tsx scripts/test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",

@@ -47,7 +47,9 @@ function numericToQuestion(chapterId: string, stage: number, gen: string, seed: 
     prompt: `Find $${sciText(raw.ask)}$ in ${raw.unit || "the appropriate unit"}.`,
     options: opts.map((o) => `${o} ${raw.unit}`.trim()),
     answer: opts.indexOf(correct),
-    numeric: { value: raw.value, unit: raw.unit, decimals: raw.decimals },
+    // The option text is the rounded value; expose that same number so the keyed
+    // option and `numeric.value` can never disagree.
+    numeric: { value: correct, unit: raw.unit, decimals: raw.decimals },
     solution: raw.solution.map(sciText),
     hint: sciText(raw.hint),
     concept: raw.concept,
