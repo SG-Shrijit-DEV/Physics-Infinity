@@ -15,17 +15,29 @@ export function ChapterBrowser({ initialDomain }: { initialDomain?: string }) {
   const [q, setQ] = useState("");
   const [domain, setDomain] = useState<string>(initialDomain ?? "all");
   const [cls, setCls] = useState<(ClassTag | "All")>("All");
+  const [status, setStatus] = useState<"all" | "new" | "progress" | "done">("all");
+  const [sort, setSort] = useState<"path" | "quick" | "hard">("path");
   const { state } = useLearner();
 
   const list = useMemo(() => {
     const t = q.trim().toLowerCase();
-    return CHAPTERS.filter((c) => {
+    const filtered = CHAPTERS.filter((c) => {
       if (domain !== "all" && c.domain !== domain) return false;
       if (cls !== "All" && c.classTag !== cls) return false;
+      if (status !== "all") {
+        const pct = chapterPct(state.chapters[c.id]);
+        if (status === "new" && pct > 0) return false;
+        if (status === "progress" && (pct === 0 || pct >= 80)) return false;
+        if (status === "done" && pct < 80) return false;
+      }
       if (!t) return true;
       return [c.title, c.blurb, ...c.tags, ...c.ideas].join(" ").toLowerCase().includes(t);
     });
-  }, [q, domain, cls]);
+    if (sort === "quick") return [...filtered].sort((a, b) => a.minutes - b.minutes);
+    if (sort === "hard") return [...filtered].sort((a, b) => b.level - a.level || b.minutes - a.minutes);
+    // "path" keeps curriculum order, which is the recommended sequence
+    return filtered;
+  }, [q, domain, cls, status, sort, state.chapters]);
 
   const grouped = useMemo(() => {
     const g: Record<string, typeof CHAPTERS> = {};
@@ -65,6 +77,43 @@ export function ChapterBrowser({ initialDomain }: { initialDomain?: string }) {
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+          {([
+            ["all", "Everything"],
+            ["new", "Not started"],
+            ["progress", "In progress"],
+            ["done", "Mastered"],
+          ] as const).map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => setStatus(id)}
+              className={cn(
+                "rounded-full border px-2.5 py-1 text-[11px] transition-colors",
+                status === id ? "border-plasma-400/40 bg-plasma-500/[0.12] text-white" : "border-white/8 text-ink-400 hover:border-white/20",
+              )}
+            >
+              {label}
+            </button>
+          ))}
+          <span className="mx-1 h-3 w-px bg-white/10" />
+          {([
+            ["path", "Path order"],
+            ["quick", "Shortest first"],
+            ["hard", "Hardest first"],
+          ] as const).map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => setSort(id)}
+              className={cn(
+                "rounded-full px-2.5 py-1 text-[11px] transition-colors",
+                sort === id ? "bg-white/[0.09] text-white" : "text-ink-400 hover:text-ink-200",
+              )}
+            >
+              {label}
+            </button>
+          ))}
         </div>
 
         <div className="no-scrollbar mt-2.5 flex items-center gap-1 overflow-x-auto">
@@ -156,7 +205,7 @@ export function ChapterBrowser({ initialDomain }: { initialDomain?: string }) {
           <BookOpen className="h-5 w-5 text-ink-500" />
           <p className="text-sm text-ink-400">Nothing matches that filter. Try clearing the search.</p>
           <button
-            onClick={() => { setQ(""); setDomain("all"); setCls("All"); }}
+            onClick={() => { setQ(""); setDomain("all"); setCls("All"); setStatus("all"); setSort("path"); }}
             className="mt-2 rounded-full border border-white/12 px-4 py-1.5 text-[12px] text-ink-200 hover:border-white/25"
           >
             Reset filters
