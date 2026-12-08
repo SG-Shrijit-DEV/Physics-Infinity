@@ -55,8 +55,12 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
   useEffect(() => {
     if (!limitSeconds || done || expired) return;
     if (remaining > 0) return;
-    setExpired(true);
-    finish();
+    // Deferred by a tick so state is not written synchronously inside the effect body.
+    const t = window.setTimeout(() => {
+      setExpired(true);
+      finish();
+    }, 0);
+    return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remaining, limitSeconds, done, expired]);
 
