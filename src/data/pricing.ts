@@ -23,7 +23,7 @@ export const PLANS: Plan[] = [
     hue: "gluon",
     classrooms: [],
     includes: [
-      "All 62 chapters, all 12 stages",
+      "All 61 chapters, all 12 stages",
       "The full practice engine and question bank",
       "Daily homework and quizzes",
       "Simulations, formula universe, library and encyclopedia",

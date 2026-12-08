@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Physics Infinity — From Class 10 to IPhO",
-    description: "62 chapters, twelve stages each, from first principles to olympiad mastery.",
+    description: "61 chapters, twelve stages each, from first principles to olympiad mastery.",
   },
   alternates: { canonical: "/" },
   metadataBase: new URL("https://physicsinfinity.app"),

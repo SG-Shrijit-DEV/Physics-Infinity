@@ -81,6 +81,21 @@ export const VIDEO_FALLBACK: Record<string, ChapterVideo[]> = {
   "advanced-networks": [
     { id: "vmaKeSkjtGo", title: "CURRENT ELECTRICITY in One Shot — networks, Kirchhoff and bridge circuits", channel: "JEE Wallah", length: "6h 02m", kind: "jee" },
   ],
+  "quantum-intro": [
+    { id: "ebOF14qP21k", title: "MODERN PHYSICS in One Shot — quantisation, the photoelectric effect and the Schrödinger picture", channel: "JEE Wallah", length: "6h 40m", kind: "jee" },
+  ],
+  "math-differential-equations": [
+    { id: "RAwcPN79g0Q", title: "BASIC MATHS for Physics — differential equations and their solutions", channel: "JEE Wallah", length: "4h 12m", kind: "beginner" },
+  ],
+  "advanced-thermodynamics": [
+    { id: "fBqJdix2NjE", title: "KTG & THERMODYNAMICS in One Shot — entropy, free energy and the second law", channel: "JEE Wallah", length: "5h 48m", kind: "jee" },
+  ],
+  "mathematical-physics": [
+    { id: "RAwcPN79g0Q", title: "BASIC MATHS for Physics — vector calculus and the mathematical toolkit", channel: "JEE Wallah", length: "4h 12m", kind: "beginner" },
+  ],
+  "olympiad-lab-experiments": [
+    { id: "XJZ1PdXyJU4", title: "ERRORS & MEASUREMENT in One Shot — instruments, least count and error budgets", channel: "JEE Wallah", length: "2h 58m", kind: "jee" },
+  ],
   "polarisation": [
     { id: "3h3OexznsA0", title: "WAVE OPTICS in One Shot — Malus's law, Brewster angle and polarisation", channel: "JEE Wallah", length: "4h 58m", kind: "jee" },
   ],

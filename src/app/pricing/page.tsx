@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, X, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 import { PLANS, inr } from "@/data/pricing";
+import { TOTAL_CHAPTERS } from "@/data/curriculum";
+import { SIMS } from "@/data/sims";
+import { BOOKS } from "@/data/library";
 import { SectionLabel, Card, Chip, TONE_TEXT } from "@/components/ui/Primitives";
 import { cn } from "@/lib/cn";
 
@@ -110,7 +113,7 @@ export default function PricingPage() {
       <div className="mt-10 flex flex-wrap items-center gap-3 rounded-2xl border border-white/8 bg-white/[0.015] px-5 py-4">
         <Chip tone="gluon">free forever</Chip>
         <span className="text-[11.5px] text-ink-400">
-          62 chapters · 12 stages each · thousands of problems · 10 simulations · 28 free books
+          {TOTAL_CHAPTERS} chapters · 12 stages each · thousands of problems · {SIMS.length} simulations · {BOOKS.length} free books
         </span>
         <Link href="/fpm/enroll" className="ml-auto inline-flex items-center gap-1 text-[11.5px] text-plasma-300 hover:text-plasma-200">
           Or book a diagnostic first <ArrowRight className="h-3 w-3" />
