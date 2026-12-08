@@ -10,6 +10,7 @@ import type { Chapter } from "@/data/curriculum/types";
 import { chapter as getChapter, domainOf, dependents } from "@/data/curriculum";
 import { STAGES } from "@/data/questions/stages";
 import { approachesFor } from "@/data/approaches";
+import { videosFor } from "@/data/videoFallback";
 import { SIMS } from "@/data/sims";
 import { BOOKS } from "@/data/library";
 import { Chip, Progress, Card, TONE_TEXT } from "@/components/ui/Primitives";
@@ -22,9 +23,29 @@ import { cn, fmtMinutes } from "@/lib/cn";
 import { generatorsFor } from "@/data/questions/generators";
 import { mcqsFor } from "@/data/questions/mcqs";
 
+
+/** Curated channels per chapter family — used when a chapter has no hand-picked lecture ids. */
+function VIDEO_SOURCES(ch: Chapter) {
+  const t = ch.title;
+  const olympiad = ch.exams.some((e) => ["nsep", "inpho", "apho", "ipho"].includes(e));
+  const uni = ch.classTag === "University" || ch.level >= 5;
+  const list = [
+    { name: "Physics Galaxy — Ashish Arora", note: `concept build-up + JEE Advanced problems`, query: `${t} Physics Galaxy Ashish Arora` },
+    { name: "JEE Wallah — Manzil series", note: "one-shot revision with PYQs", query: `${t} Manzil JEE Wallah one shot` },
+    { name: "Khan Academy — physics", note: "gentle first pass with worked examples", query: `${t} Khan Academy physics` },
+  ];
+  if (uni) list.push({ name: "MIT OpenCourseWare", note: "8.01 / 8.02 lecture on this topic", query: `${t} MIT 8.01 lecture` });
+  if (olympiad)
+    list.push({ name: "Pathfinder / olympiad problem solving", note: "olympiad-level treatments and solutions", query: `${t} olympiad physics INPhO solution` });
+  if (!uni && !olympiad)
+    list.push({ name: "Walter Lewin (MIT) — classical mechanics", note: "the demonstration you will remember", query: `${t} Walter Lewin lecture` });
+  return list;
+}
+
 export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: number }) {
   const [stage, setStage] = useState(Math.min(12, Math.max(1, initialStage ?? 1)));
   const [shown, setShown] = useState<string | null>("calculus");
+  const vids = videosFor(ch.id, ch.videos);
   const { state, update } = useLearner();
   const dom = domainOf(ch.domain);
   const prog = state.chapters[ch.id];
@@ -262,26 +283,40 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
                 <span className="text-tachyon-400">olympiad</span> track for depth, and the{" "}
                 <span className="text-quark-300">university</span> track when you want the real thing.
               </div>
-              {ch.videos && ch.videos.length > 0 ? (
+              {vids && vids.length > 0 ? (
                 <div className="grid gap-4 sm:grid-cols-2">
-                  {ch.videos.map((v, i) => (
-                    <VideoCard key={v.id} v={v} chapterId={ch.id} index={i} />
+                  {vids.map((v, i) => (
+                    <VideoCard key={v.id + i} v={v} chapterId={ch.id} index={i} />
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-dashed border-white/10 p-8 text-center">
-                  <p className="text-[13px] text-ink-300">
-                    Curated lectures for this chapter are being catalogued. In the meantime, a YouTube search for
-                    the chapter title with your target exam will surface the best available material.
+                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
+                  <p className="text-[13px] text-ink-200">
+                    No single curated lecture is attached to this chapter yet — so here is the honest route: the
+                    specific channels whose treatment of <span className="text-white">{ch.title}</span> is worth
+                    your time, each linked to the right search.
                   </p>
-                  <a
-                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(ch.title + " physics lecture " + (ch.exams.includes("jee-adv") ? "JEE Advanced" : "class 12"))}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/12 px-4 py-2 text-[12px] text-ink-200 hover:border-white/25"
-                  >
-                    Search YouTube <ArrowRight className="h-3 w-3" />
-                  </a>
+                  <div className="mt-4 grid gap-1.5 sm:grid-cols-2">
+                    {VIDEO_SOURCES(ch).map((src) => (
+                      <a
+                        key={src.name}
+                        href={`https://www.youtube.com/results?search_query=${encodeURIComponent(src.query)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 transition-colors hover:border-white/20"
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[12px] text-ink-100">{src.name}</span>
+                          <span className="block truncate text-[10px] text-ink-500">{src.note}</span>
+                        </span>
+                        <ArrowRight className="h-3 w-3 shrink-0 text-ink-600 transition-transform group-hover:translate-x-0.5" />
+                      </a>
+                    ))}
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <BtnLink href="/library" variant="outline" size="sm">Read instead — free library</BtnLink>
+                    <BtnLink href={`/learn/${ch.id}?stage=3`} variant="ghost" size="sm">Written notes for this chapter</BtnLink>
+                  </div>
                 </div>
               )}
               <div className="flex justify-between">
