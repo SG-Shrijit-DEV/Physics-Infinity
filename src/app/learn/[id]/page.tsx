@@ -28,5 +28,26 @@ export default async function ChapterPage({
   const { stage } = await searchParams;
   const ch = getChapter(id);
   if (!ch) notFound();
-  return <ChapterView ch={ch} initialStage={stage ? parseInt(stage, 10) : 1} />;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: ch.title,
+    description: ch.blurb,
+    educationalLevel: ch.classTag,
+    learningResourceType: "12-stage chapter ladder",
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    timeRequired: `PT${ch.minutes}M`,
+    url: `https://physicsinfinity.app/learn/${ch.id}`,
+    keywords: [...ch.tags, ...ch.exams].join(", "),
+    teaches: ch.ideas,
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <ChapterView ch={ch} initialStage={stage ? parseInt(stage, 10) : 1} />
+    </>
+  );
 }

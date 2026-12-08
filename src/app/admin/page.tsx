@@ -9,6 +9,9 @@ import { BOOKS } from "@/data/library";
 import { SIMS } from "@/data/sims";
 import { ENTRIES } from "@/data/encyclopedia";
 import { CLASSROOMS, TOTAL_SEATS } from "@/data/fpm";
+import { videosFor } from "@/data/videoFallback";
+import { MCQS } from "@/data/questions/mcqs";
+import { CHAPTER_GENERATORS } from "@/data/questions/generators";
 
 export const metadata: Metadata = {
   title: "Admin — Content & Analytics",
@@ -17,14 +20,17 @@ export const metadata: Metadata = {
 };
 
 export default function AdminPage() {
-  const withVideos = CHAPTERS.filter((c) => (c.videos?.length ?? 0) > 0);
-  const totalVideos = CHAPTERS.reduce((s, c) => s + (c.videos?.length ?? 0), 0);
+  const vidsOf = (c: (typeof CHAPTERS)[number]) => videosFor(c.id, c.videos) ?? [];
+  const withVideos = CHAPTERS.filter((c) => vidsOf(c).length > 0);
+  const totalVideos = CHAPTERS.reduce((s, c) => s + vidsOf(c).length, 0);
+  const deepWords = CHAPTERS.reduce((s, c) => s + (c.deepDive ? c.deepDive.split(/\s+/).length : 0), 0);
+  const generatorKeys = Object.values(CHAPTER_GENERATORS).reduce((s, v) => s + v.length, 0);
   const totalFormulas = CHAPTERS.reduce((s, c) => s + c.formulas.length, 0);
   const withDeepDive = CHAPTERS.filter((c) => c.deepDive).length;
 
   const coverage = DOMAINS.map((d) => {
     const chs = CHAPTERS.filter((c) => c.domain === d.id);
-    const videos = chs.reduce((s, c) => s + (c.videos?.length ?? 0), 0);
+    const videos = chs.reduce((s, c) => s + vidsOf(c).length, 0);
     return { d, chapters: chs.length, videos, formulas: chs.reduce((s, c) => s + c.formulas.length, 0) };
   });
 
@@ -44,7 +50,7 @@ export default function AdminPage() {
           { icon: Video, k: "Videos", v: totalVideos, s: `${withVideos.length} chapters covered` },
           { icon: FileQuestion, k: "Formulas", v: totalFormulas, s: "with conditions" },
           { icon: Users, k: "Seats", v: TOTAL_SEATS, s: `${CLASSROOMS.length} batches` },
-          { icon: LineChart, k: "Deep dives", v: withDeepDive, s: `of ${CHAPTERS.length} chapters` },
+          { icon: LineChart, k: "Deep dives", v: withDeepDive, s: `${deepWords.toLocaleString("en")} words` },
         ].map(({ icon: Icon, k, v, s }) => (
           <Card key={k} className="p-4">
             <Icon className="h-3.5 w-3.5 text-ink-400" />
@@ -71,7 +77,7 @@ export default function AdminPage() {
               </thead>
               <tbody>
                 {coverage.map(({ d, chapters, videos, formulas }) => {
-                  const chsWithVideo = CHAPTERS.filter((c) => c.domain === d.id && (c.videos?.length ?? 0) > 0).length;
+                  const chsWithVideo = CHAPTERS.filter((c) => c.domain === d.id && vidsOf(c).length > 0).length;
                   const pct = Math.round((chsWithVideo / chapters) * 100);
                   return (
                     <tr key={d.id} className="border-b border-white/[0.04] last:border-0">
@@ -105,6 +111,10 @@ export default function AdminPage() {
                 ["Chapters with pitfalls", `${CHAPTERS.filter((c) => c.pitfalls.length > 0).length}/${CHAPTERS.length}`, CHAPTERS.every((c) => c.pitfalls.length > 0)],
                 ["Chapters with tricks", `${CHAPTERS.filter((c) => c.tricks.length > 0).length}/${CHAPTERS.length}`, CHAPTERS.every((c) => c.tricks.length > 0)],
                 ["Prerequisite edges", String(CHAPTERS.reduce((s, c) => s + c.prereqs.length, 0)), true],
+                ["Chapters with ≥3 pitfalls", `${CHAPTERS.filter((c) => c.pitfalls.length >= 3).length}/${CHAPTERS.length}`, CHAPTERS.every((c) => c.pitfalls.length >= 3)],
+                ["Chapters with ≥4 formulas", `${CHAPTERS.filter((c) => c.formulas.length >= 4).length}/${CHAPTERS.length}`, CHAPTERS.every((c) => c.formulas.length >= 4)],
+                ["Curated MCQs", String(MCQS.length), true],
+                ["Generator families", String(generatorKeys), true],
               ].map(([k, v, ok]) => (
                 <div key={String(k)} className="flex items-center justify-between text-[10.5px]">
                   <span className="text-ink-400">{k}</span>
@@ -137,7 +147,7 @@ export default function AdminPage() {
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {[
           { icon: ShieldCheck, t: "Question bank", d: "Generated + curated MCQs, stage-tagged", href: "/practice" },
-          { icon: Video, t: "Video library", d: "27 Manzil lectures + olympiad playlists", href: "/library" },
+          { icon: Video, t: "Video library", d: "Curated one-shots plus olympiad playlists", href: "/library" },
           { icon: LineChart, t: "Learner analytics", d: "Per-chapter mastery, seen on the dashboard", href: "/dashboard" },
         ].map(({ icon: Icon, t, d, href }) => (
           <Link key={t} href={href}>

@@ -57,6 +57,30 @@ export const VIDEO_FALLBACK: Record<string, ChapterVideo[]> = {
   "diffraction": [
     { id: "3h3OexznsA0", title: "WAVE OPTICS in One Shot — interference, diffraction and polarisation", channel: "JEE Wallah", length: "4h 58m", kind: "jee" },
   ],
+  "math-coordinate-geometry": [
+    { id: "RAwcPN79g0Q", title: "BASIC MATHS for Physics — straight lines, circles and coordinate tricks", channel: "JEE Wallah", length: "4h 12m", kind: "beginner" },
+  ],
+  "math-calculus-1": [
+    { id: "RAwcPN79g0Q", title: "BASIC MATHS for Physics — limits, differentiation and the calculus toolkit", channel: "JEE Wallah", length: "4h 12m", kind: "beginner" },
+  ],
+  "math-calculus-2": [
+    { id: "RAwcPN79g0Q", title: "BASIC MATHS for Physics — integration, areas and differential equations", channel: "JEE Wallah", length: "4h 12m", kind: "beginner" },
+  ],
+  "scientific-notation-approximation": [
+    { id: "XJZ1PdXyJU4", title: "ERRORS & MEASUREMENT in One Shot — significant figures and orders of magnitude", channel: "JEE Wallah", length: "2h 58m", kind: "jee" },
+  ],
+  "equilibrium-flexibility": [
+    { id: "mE8w2uxm6XY", title: "LAWS OF MOTION in One Shot — equilibrium, pulleys and constraint relations", channel: "JEE Wallah", length: "5h 44m", kind: "jee" },
+  ],
+  "surface-tension": [
+    { id: "gziRcxMiO_Q", title: "MECHANICAL PROPERTIES OF SOLID & FLUID — surface tension, capillarity and viscosity", channel: "JEE Wallah", length: "2h 36m", kind: "jee" },
+  ],
+  "electrostatics-conductors": [
+    { id: "mpFEnSQpJ9Q", title: "ELECTRIC CHARGES & FIELDS in One Shot — conductors, shielding and field lines", channel: "JEE Wallah", length: "6h 04m", kind: "jee" },
+  ],
+  "advanced-networks": [
+    { id: "vmaKeSkjtGo", title: "CURRENT ELECTRICITY in One Shot — networks, Kirchhoff and bridge circuits", channel: "JEE Wallah", length: "6h 02m", kind: "jee" },
+  ],
   "polarisation": [
     { id: "3h3OexznsA0", title: "WAVE OPTICS in One Shot — Malus's law, Brewster angle and polarisation", channel: "JEE Wallah", length: "4h 58m", kind: "jee" },
   ],
