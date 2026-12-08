@@ -928,9 +928,10 @@ const RAW: Omit<MCQ, "id">[] = [
 import { RAW_EXTRA } from "./mcqs-extra";
 import { CHAPTERS } from "@/data/curriculum";
 import { conceptBank } from "./concept-bank";
+import { RAW_DEPTH } from "./mcqs-depth";
 
 /** Hand-written items first; the reasoning bank then fills the conceptual stages. */
-const CURATED: MCQ[] = [...RAW, ...RAW_EXTRA].map((m, i) => M(m, i));
+const CURATED: MCQ[] = [...RAW, ...RAW_EXTRA, ...RAW_DEPTH].map((m, i) => M(m, i));
 
 const REASONING_STAGES = [4, 7, 9, 10, 11, 12];
 
