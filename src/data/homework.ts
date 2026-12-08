@@ -203,7 +203,8 @@ export function getHomework(dateStr = dayKey()): DailyHomework {
 export function recentDays(n = 7, end = new Date()): string[] {
   const out: string[] = [];
   for (let i = n - 1; i >= 0; i--) {
-    out.push(dayKey(new Date(end.getTime() - i * 864e5)));
+    const d = new Date(end.getFullYear(), end.getMonth(), end.getDate() - i);
+    out.push(dayKey(d));
   }
   return out;
 }

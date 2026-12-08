@@ -18,7 +18,7 @@ export default function TutorPage() {
       </h1>
       <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ink-300">
         Real tutoring is not explanation — it is the right question at the right moment. This coach reads the
-        chapter's ideas, pitfalls and tricks and pushes you one step at a time. It will not give you a final answer,
+        chapter&apos;s ideas, pitfalls and tricks and pushes you one step at a time. It will not give you a final answer,
         ever.
       </p>
 

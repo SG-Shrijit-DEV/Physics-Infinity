@@ -56,11 +56,6 @@ export const GENERATORS: Record<string, (r: Rng) => RawProblem> = {
     const [name, sym, [M, L, T]] = exps[i];
     const fmt = (n: number) => (n === 1 ? "1" : String(n));
     const correct = `[M^${fmt(M)}L^${fmt(L)}T^${fmt(T)}]`;
-    const wrongs = [
-      `[M^${fmt(M)}L^${fmt(L + 1)}T^${fmt(T)}]`,
-      `[M^${fmt(M + 1)}L^${fmt(L)}T^${fmt(T)}]`,
-      `[M^${fmt(M)}L^${fmt(L)}T^${fmt(T + 1)}]`,
-    ];
     return {
       stem: `Write the dimensional formula of **${name}** (symbol $${sym}$).`,
       ask: `\\text{dimensions of } ${sym}`,
@@ -510,7 +505,6 @@ export const GENERATORS: Record<string, (r: Rng) => RawProblem> = {
   /* ── Fluids & thermal ── */
   pressure_depth: (r) => {
     const d = r(2, 60);
-    const p = Math.round((1000 * G * d) / 1000);
     return {
       stem: `Find the gauge pressure ${d} m below the surface of water. ($\\rho = 1000\\ \\mathrm{kg/m^3}$)`,
       ask: "p",

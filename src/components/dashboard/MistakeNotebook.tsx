@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, RefreshCw, Filter, CircleAlert, CheckCircle2, Trash2 } from "lucide-react";
 import { useLearner } from "@/components/providers/LearnerProvider";
 import { mistakeLog } from "@/lib/state";
@@ -13,7 +13,9 @@ import { cn } from "@/lib/cn";
 export function MistakeNotebook() {
   const { state, update } = useLearner();
   const [filter, setFilter] = useState<string>("all");
-  const mistakes = mistakeLog(state);
+  const mistakes = useMemo(() => mistakeLog(state), [state]);
+  const [dueNow, setDueNow] = useState(0);
+  useEffect(() => { setDueNow(Date.now()); }, []);
 
   const byChapter = useMemo(() => {
     const m = new Map<string, { total: number; wrong: number; concepts: Map<string, number> }>();
@@ -97,7 +99,7 @@ export function MistakeNotebook() {
           <div className="mt-3 flex flex-wrap gap-1">
             {Object.entries(state.revision).slice(0, 6).map(([id, due]) => {
               const ch = getChapter(id);
-              const overdue = due <= Date.now();
+              const overdue = due <= dueNow;
               return ch ? (
                 <Chip key={id} tone={overdue ? "tachyon" : "neutral"}>
                   {ch.title.slice(0, 18)} · {overdue ? "due" : new Date(due).toLocaleDateString("en", { day: "numeric", month: "short" })}

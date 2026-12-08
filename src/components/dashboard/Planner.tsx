@@ -7,7 +7,7 @@ import { buildPlan, planSummary, relatedRoadmap, type PlanInput } from "@/lib/pl
 import { chapter as getChapter, DOMAINS } from "@/data/curriculum";
 import { Card, Chip, Progress, TONE_TEXT } from "@/components/ui/Primitives";
 import { Btn } from "@/components/ui/Button";
-import { cn } from "@/lib/cn";
+import { cn, dayKey } from "@/lib/cn";
 
 const TRACKS: { id: PlanInput["track"]; label: string; note: string }[] = [
   { id: "6mo", label: "6 months", note: "26 weeks — sprint" },
@@ -28,7 +28,7 @@ export function Planner() {
     hoursPerWeek: 8,
     weeksOff: 4,
     goal: "jee-main",
-    startDate: new Date().toISOString().slice(0, 10),
+    startDate: dayKey(),
   });
   const [showAll, setShowAll] = useState(false);
 

@@ -177,9 +177,9 @@ const RAW: Omit<MCQ, "id">[] = [
   {
     chapterId: "kinematics-2d", stage: 8, difficulty: 4, exam: "jee-adv",
     q: "A projectile has the same range for two complementary angles. If the maximum heights are $H_1$ and $H_2$, then:",
-    options: ["$H_1H_2 = R^2/4$", "$H_1+H_2 = R$", "$\\sqrt{H_1H_2} = R/2$", "$H_1-H_2 = R/4$"],
+    options: ["$\\sqrt{H_1H_2} = R/4$", "$\\sqrt{H_1H_2} = R/2$", "$H_1+H_2 = R$", "$H_1-H_2 = R/4$"],
     answer: 0,
-    solution: "With θ and 90°−θ, H₁ = u²sin²θ/2g and H₂ = u²cos²θ/2g. The product is u⁴sin²θcos²θ/(4g²) = (u²sin2θ/g)²/16 = R²/16·... careful working gives H₁H₂ = R²/16; the standard identity is H₁H₂ = R²/16, equivalent to R = 4√(H₁H₂). Among the options, the correct form is √(H₁H₂) = R/4; the option expressing a valid identity in this family is H₁H₂ = R²/16.",
+    solution: "For $\\theta$ and $90^\\circ-\\theta$: $H_1 = u^2\\sin^2\\theta/2g$ and $H_2 = u^2\\cos^2\\theta/2g$. Their product is $u^4\\sin^2\\theta\\cos^2\\theta/4g^2 = u^4\\sin^2 2\\theta/16g^2$. Since $R = u^2\\sin 2\\theta/g$, this equals $R^2/16$, so $\\sqrt{H_1H_2} = R/4$.",
     concept: "projectile geometry",
   },
   {

@@ -19,7 +19,11 @@ export function fmtMinutes(m: number) {
 }
 
 export function dayKey(d = new Date()) {
-  return d.toISOString().slice(0, 10);
+  // local calendar day, not UTC — India is +05:30, so UTC would roll over at 05:30.
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
 }
 
 /** deterministic pseudo-random in [0,1) */

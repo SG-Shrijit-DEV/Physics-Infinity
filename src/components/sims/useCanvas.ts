@@ -17,7 +17,11 @@ export function useCanvas(
 ) {
   const ref = useRef<HTMLCanvasElement | null>(null);
   const drawRef = useRef(draw);
-  drawRef.current = draw;
+
+  // keep the latest draw callback without restarting the render loop
+  useEffect(() => {
+    drawRef.current = draw;
+  });
 
   useEffect(() => {
     const canvas = ref.current;
@@ -26,7 +30,7 @@ export function useCanvas(
     if (!ctx) return;
 
     let raf = 0;
-    let start = performance.now();
+    const start = performance.now();
     let prev = start;
     let w = 0;
     let h = 0;

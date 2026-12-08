@@ -184,7 +184,7 @@ export const FLUIDS_THERMAL: Chapter[] = [
     ],
     tricks: [
       "At the same temperature, all gases have the same average kinetic energy per molecule — only the speeds differ.",
-      "Helium molecules are 4× faster than hydrogen? No — check masses carefully: v ∝ 1/√M.",
+      "rms speed goes as 1/√M, not 1/M: helium (M = 4) is only √2 times faster than hydrogen (M = 2), and √32 ≈ 5.7 times faster than oxygen (M = 32).",
     ],
     history:
       "Maxwell (1860) derived the speed distribution; Boltzmann and Gibbs extended it into statistical mechanics.",

@@ -122,7 +122,7 @@ export function buildPlan(input: PlanInput): Plan {
 function addWeeks(iso: string, n: number) {
   const d = new Date(iso + "T00:00:00");
   d.setDate(d.getDate() + n * 7);
-  return d.toISOString().slice(0, 10);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
 function weekLabel(iso: string, w: number) {

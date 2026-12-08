@@ -18,6 +18,7 @@ export const NAV: NavItem[] = [
   { label: "Classrooms", href: "/fpm/classrooms", desc: "10th · JEE Main · JEE Adv · NSEP · INPhO · APho · Calculus", group: "FPM" },
   { label: "Timetable", href: "/fpm/schedule", desc: "Members only", group: "FPM" },
   { label: "Enroll", href: "/fpm/enroll", desc: "Join a batch", group: "FPM" },
+  { label: "Pricing", href: "/pricing", desc: "Batches & scholarships", group: "FPM" },
   { label: "Homework", href: "/fpm/homework", desc: "Daily assignments", group: "FPM" },
   { label: "Library", href: "/library", desc: "Free books & papers", group: "Resources" },
   { label: "Formula Universe", href: "/formulas", desc: "Every equation", group: "Resources" },
@@ -53,6 +54,7 @@ export const FOOTER_LINKS: { title: string; items: { label: string; href: string
       { label: "Timetable", href: "/fpm/schedule" },
       { label: "Homework", href: "/fpm/homework" },
       { label: "Enroll", href: "/fpm/enroll" },
+      { label: "Pricing", href: "/pricing" },
     ],
   },
   {
