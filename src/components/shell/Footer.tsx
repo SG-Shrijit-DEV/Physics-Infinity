@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FOOTER_LINKS } from "@/lib/nav";
 import { Logo } from "./Nav";
 import { TOTAL_CHAPTERS, TOTAL_FORMULAS } from "@/data/curriculum";
+import { totalQuestionCapacity } from "@/lib/questions";
 
 export function Footer() {
   return (
@@ -18,7 +19,7 @@ export function Footer() {
             </div>
             <p className="mt-5 max-w-sm text-[13px] leading-relaxed text-ink-400">
               One continuous physics journey — Class 10 to IPhO. {TOTAL_CHAPTERS} concept chapters,{" "}
-              {TOTAL_FORMULAS} formulas, thousands of graded problems, simulations, and a mentored FPM programme.
+              {TOTAL_FORMULAS} formulas, {totalQuestionCapacity().toLocaleString("en")} graded problems, simulations, and a mentored FPM programme.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {["No paywall on theory", "Free book library", "Olympiad-ready"].map((t) => (

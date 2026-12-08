@@ -65,7 +65,7 @@ export function QuestionBank() {
 
   const generatedCapacity = useMemo(() => {
     let n = 0;
-    for (const specs of Object.values(CHAPTER_GENERATORS)) n += specs.length * 9;
+    for (const specs of Object.values(CHAPTER_GENERATORS)) for (const spec of specs) n += spec.stages.length * 24;
     return n;
   }, []);
 
@@ -134,7 +134,7 @@ export function QuestionBank() {
           <div className="text-[10px] uppercase tracking-wider text-ink-500">Bank size</div>
           <div className="mt-2 space-y-1.5 text-[11px]">
             <div className="flex justify-between"><span className="text-ink-400">Curated MCQs here</span><span className="font-mono text-ink-100">{MCQS.length}</span></div>
-            <div className="flex justify-between"><span className="text-ink-400">Generator-stage pairs</span><span className="font-mono text-ink-100">{generatedCapacity}</span></div>
+            <div className="flex justify-between"><span className="text-ink-400">Generated variants</span><span className="font-mono text-ink-100">{generatedCapacity}</span></div>
             <div className="flex justify-between"><span className="text-ink-400">Chapters with generators</span><span className="font-mono text-ink-100">{Object.keys(CHAPTER_GENERATORS).length}</span></div>
           </div>
           <p className="mt-2.5 text-[10px] leading-relaxed text-ink-500">

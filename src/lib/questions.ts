@@ -167,10 +167,11 @@ export function questionsForCategory(kind: "concept" | "numeric" | "mixed" | "ar
 }
 
 export function totalQuestionCapacity() {
-  // a claim we can actually back: sum over chapters x stages x variants
+  // A claim we can actually back: every generator key, in every stage it feeds,
+  // times the number of distinct seeds the runner uses per set (24).
   let n = 0;
   for (const specs of Object.values(CHAPTER_GENERATORS)) {
-    n += specs.length * 7 * 24;
+    for (const spec of specs) n += spec.stages.length * 24;
   }
   return n + MCQS.length;
 }
