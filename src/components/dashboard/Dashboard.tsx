@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { useLearner } from "@/components/providers/LearnerProvider";
 import { CHAPTERS, chapter as getChapter, DOMAINS } from "@/data/curriculum";
+import { STAGES } from "@/data/questions/stages";
 import {
   levelOf, rankOf, overallProgress, examReadiness, chapterPct, weakChapters, dueRevisions, xpForLevel,
   scheduleRevision, retentionOf,
@@ -31,8 +32,16 @@ export function Dashboard() {
   const started = useMemo(
     () =>
       CHAPTERS.filter((c) => (state.chapters[c.id]?.stagesDone.length ?? 0) > 0 || chapterPct(state.chapters[c.id]) > 0)
-        .map((c) => ({ ch: c, pct: chapterPct(state.chapters[c.id]) }))
-        .sort((a, b) => b.pct - a.pct),
+        .map((c) => {
+          const p = state.chapters[c.id];
+          const done = p?.stagesDone ?? [];
+          const total = STAGES.length;
+          // first stage not yet marked done is where the learner left off
+          const open = Array.from({ length: total }, (_, i) => i + 1).find((n) => !done.includes(n)) ?? total;
+          return { ch: c, pct: chapterPct(p), next: open, seen: p?.lastVisit ?? 0 };
+        })
+        // most recently touched first — that is what "continue" means
+        .sort((a, b) => b.seen - a.seen || b.pct - a.pct),
     [state.chapters],
   );
 
@@ -226,13 +235,17 @@ export function Dashboard() {
             </div>
           ) : (
             <div className="mt-4 space-y-1.5">
-              {started.slice(0, 5).map(({ ch, pct }) => (
-                <Link key={ch.id} href={`/learn/${ch.id}`} className="flex items-center gap-3 rounded-xl border border-white/8 bg-white/[0.02] px-3.5 py-2.5 transition-colors hover:border-white/20">
+              {started.slice(0, 5).map(({ ch, pct, next }) => (
+                <Link key={ch.id} href={`/learn/${ch.id}?stage=${next}`} className="group flex items-center gap-3 rounded-xl border border-white/8 bg-white/[0.02] px-3.5 py-2.5 transition-colors hover:border-white/20">
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[12px] text-ink-100">{ch.title}</div>
                     <Progress value={pct} className="mt-1.5" height={3} />
+                    <div className="mt-1 text-[10px] text-ink-500">
+                      {pct >= 100 ? "All stages done · revise" : `Up next: stage ${next}`}
+                    </div>
                   </div>
                   <span className="shrink-0 font-mono text-[10.5px] text-ink-400">{pct}%</span>
+                  <ArrowRight className="h-3 w-3 shrink-0 text-ink-600 transition-transform group-hover:translate-x-0.5 group-hover:text-ink-300" />
                 </Link>
               ))}
             </div>
