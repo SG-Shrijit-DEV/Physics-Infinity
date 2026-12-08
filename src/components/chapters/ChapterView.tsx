@@ -17,6 +17,7 @@ import { Chip, Progress, Card, TONE_TEXT } from "@/components/ui/Primitives";
 import { Btn, BtnLink } from "@/components/ui/Button";
 import { Tex, RichTex } from "@/components/ui/Tex";
 import { VideoCard } from "./VideoCard";
+import { ChapterNotes } from "./ChapterNotes";
 import { useLearner } from "@/components/providers/LearnerProvider";
 import { chapterPct } from "@/lib/state";
 import { cn, fmtMinutes } from "@/lib/cn";
@@ -271,6 +272,12 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
               <div className="flex justify-end">
                 <Btn onClick={() => setStage(2)}>Next: best lectures <ArrowRight className="h-3.5 w-3.5" /></Btn>
               </div>
+            </div>
+          )}
+
+          {stage === 1 && (
+            <div className="mt-5">
+              <ChapterNotes chapterId={ch.id} title={ch.title} />
             </div>
           )}
 
