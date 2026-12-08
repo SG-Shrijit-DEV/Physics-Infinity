@@ -16,7 +16,7 @@ export const STAGES: LadderStage[] = [
   { n: 6, name: "Intermediate Mixed", goal: "Two concepts combined. This is where real understanding is forged.", count: "mixed set", kind: "mixed", hue: "photon" },
   { n: 7, name: "Conceptual Depth", goal: "Assertion–reason, thought experiments and 'what if' questions.", count: "assertion–reason", kind: "quiz", hue: "photon" },
   { n: 8, name: "JEE Main Level", goal: "Extensive timed practice at exam difficulty.", count: "exam-grade", kind: "mixed", hue: "photon" },
-  { n: 9, name: "Previous Year Questions", goal: "Official PYQs sorted by year and difficulty.", count: "archive", kind: "mixed", hue: "quark" },
+  { n: 9, name: "Exam Archive", goal: "Exam-style problems grouped the way papers group them. No third-party questions are reproduced — every item here is original and built from this tree's physics.", count: "exam archive", kind: "mixed", hue: "quark" },
   { n: 10, name: "JEE Advanced", goal: "Integer, multiple correct, comprehension, matrix match and subjective.", count: "advanced set", kind: "mixed", hue: "tachyon" },
   { n: 11, name: "Olympiad Problems", goal: "NSEP, INPhO, APhO, IPhO and Pathfinder-style creative problems.", count: "olympiad set", kind: "arena", hue: "tachyon" },
   { n: 12, name: "Challenge Arena", goal: "Extremely hard problems with a global leaderboard. Only for the committed.", count: "ranked", kind: "arena", hue: "tachyon" },

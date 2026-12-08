@@ -32,7 +32,7 @@ export default async function ChapterPage({
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LearningResource",
+    "@type": ["LearningResource", "Course"],
     name: ch.title,
     description: ch.blurb,
     educationalLevel: ch.classTag,
@@ -43,6 +43,13 @@ export default async function ChapterPage({
     url: `https://physicsinfinity.app/learn/${ch.id}`,
     keywords: [...ch.tags, ...ch.exams].join(", "),
     teaches: ch.ideas,
+    // Course-shaped fields, so a chapter is eligible for a course rich result.
+    provider: { "@type": "Organization", name: "Physics Infinity", sameAs: "https://physicsinfinity.app" },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "online",
+      courseWorkload: `PT${ch.minutes}M`,
+    },
   };
 
   return (

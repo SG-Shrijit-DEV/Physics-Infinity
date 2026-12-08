@@ -54,7 +54,7 @@ export default function HomePage() {
           <div className="grid gap-3 sm:grid-cols-2">
             {[
               ["Chapter-based, not class-based", "One knowledge tree from measurement to quantum field theory, with prerequisites shown as a graph."],
-              ["Twelve stages, every chapter", "Intuition → lectures → notes → four difficulty tiers → PYQs → JEE Adv → olympiad → arena."],
+              ["Twelve stages, every chapter", "Intuition → lectures → notes → four difficulty tiers → exam archive → JEE Adv → olympiad → arena."],
               ["Calculus from day one, optionally", "Every concept taught five ways: no-calculus, algebraic, calculus, olympiad and engineering."],
               ["Practice that adapts", `${totalQuestionCapacity().toLocaleString("en")}+ graded problems with exact numeric answers, plus a curated conceptual bank.`],
               ["A real library", "Every free, legally available physics book and past paper, indexed by chapter and level."],

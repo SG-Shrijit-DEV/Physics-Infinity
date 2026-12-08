@@ -31,6 +31,8 @@ export const metadata: Metadata = {
     description: "61 chapters, twelve stages each, from first principles to olympiad mastery.",
   },
   metadataBase: new URL("https://physicsinfinity.app"),
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
