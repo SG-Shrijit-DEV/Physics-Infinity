@@ -691,7 +691,7 @@ function PracticePanel({ ch, stage }: { ch: Chapter; stage: number }) {
             <div className="mt-0.5 text-[10.5px] text-ink-500">25 questions · ~45 min</div>
           </Link>
           <Link
-            href={`/practice/run?chapter=${ch.id}&stage=${stage}&n=15&mode=timed&seed=exam`}
+            href={`/practice/run?chapter=${ch.id}&stage=${stage}&n=15&mode=timed&limit=30&seed=exam`}
             className="group rounded-xl border border-photon-400/25 bg-photon-400/[0.07] px-4 py-3 transition-colors hover:border-photon-400/45"
           >
             <div className="flex items-center justify-between">
