@@ -53,9 +53,18 @@ function ShellInner({ children }: { children: React.ReactNode }) {
         <div className="absolute left-1/2 top-[-20%] h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-plasma-600/10 blur-[140px] animate-drift" />
       </div>
 
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-ink-950"
+      >
+        Skip to content
+      </a>
+
       <Nav onOpenPalette={() => setPaletteOpen(true)} />
 
-      <main className={cn("flex-1", immersive && "pb-0")}>{children}</main>
+      <main id="main" tabIndex={-1} className={cn("flex-1 focus:outline-none", immersive && "pb-0")}>
+        {children}
+      </main>
 
       {!immersive && <Footer />}
 

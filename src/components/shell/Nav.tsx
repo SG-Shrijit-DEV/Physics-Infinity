@@ -73,6 +73,7 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
                   "relative rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors",
                   isActive(item.href) ? "text-white" : "text-ink-300 hover:text-white",
@@ -88,6 +89,8 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
               <button
                 onClick={() => setMore((v) => !v)}
                 onBlur={() => setTimeout(() => setMore(false), 150)}
+                aria-expanded={more}
+                aria-haspopup="menu"
                 className="flex items-center gap-1 rounded-full px-3.5 py-2 text-[13px] font-medium text-ink-300 transition-colors hover:text-white"
               >
                 More <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", more && "rotate-180")} />
@@ -155,7 +158,9 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
 
             <button
               onClick={() => setOpen((v) => !v)}
-              aria-label="Menu"
+              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
               className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-ink-200 lg:hidden"
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -165,7 +170,7 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
 
         {/* Mobile sheet */}
         {open && (
-          <div className="animate-fade border-t border-white/8 bg-ink-950/95 px-4 py-4 backdrop-blur-2xl lg:hidden">
+          <div id="mobile-nav" className="animate-fade border-t border-white/8 bg-ink-950/95 px-4 py-4 backdrop-blur-2xl lg:hidden">
             <div className="grid gap-4">
               {NAV_GROUPS.map((g) => (
                 <div key={g}>
