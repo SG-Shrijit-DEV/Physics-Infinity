@@ -104,12 +104,17 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         ...all.filter((r) => r.kind === "Chapter").slice(0, 8),
       ];
     }
+    const terms = t.split(/\s+/).filter(Boolean);
     const scored = all
       .map((r) => {
-        const hay = (r.title + " " + r.sub).toLowerCase();
+        const title = r.title.toLowerCase();
+        const hay = `${title} ${r.sub.toLowerCase()}`;
+        if (!terms.every((term) => hay.includes(term))) return { r, score: 0 };
         let score = 0;
-        if (r.title.toLowerCase().startsWith(t)) score += 100;
-        if (r.title.toLowerCase().includes(t)) score += 60;
+        if (title.startsWith(t)) score += 100;
+        if (title.includes(t)) score += 60;
+        else score += 20;
+        score += terms.filter((term) => title.includes(term)).length * 10;
         if (hay.includes(t)) score += 25;
         if (r.kind === "Chapter") score += 6;
         return { r, score };
