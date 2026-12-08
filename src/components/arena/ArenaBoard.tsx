@@ -51,6 +51,10 @@ export function ArenaBoard() {
           </div>
           <span className="font-mono text-[10px] text-ink-500">resets Monday 00:00 IST</span>
         </div>
+        <p className="border-b border-white/[0.04] bg-white/[0.012] px-5 py-2 text-[10px] leading-relaxed text-ink-500">
+          Your row is real. The other {RIVALS.length} are deterministic training partners, generated from the same
+          seed each week — no other people&apos;s data is shown or collected.
+        </p>
         <div className="divide-y divide-white/[0.04]">
           {rows.map((r, i) => {
             const move = i < myIndex ? -1 : i > myIndex ? 1 : 0;
