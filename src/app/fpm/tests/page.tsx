@@ -27,7 +27,7 @@ export default function TestsPage() {
         A test is the only honest feedback.
       </h1>
       <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ink-300">
-        Wednesday is a 45-minute topic test; Saturday is a full exam-pattern paper. Both run here in exam mode, with
+        Wednesday is a 45-minute topic test; Saturday is a 90-minute exam-pattern paper that closes itself when the clock runs out. Both run here in exam mode, with
         the solution set unlocked only after you submit. Week {week} papers are below.
       </p>
 
@@ -51,16 +51,16 @@ export default function TestsPage() {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Link
-                    href={`/practice/run?chapters=${ids}&stage=8&n=15&mode=timed&seed=test-w${week}`}
+                    href={`/practice/run?chapters=${ids}&stage=8&n=15&mode=timed&limit=45&seed=test-w${week}`}
                     className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white px-3.5 text-[11px] font-semibold text-ink-950"
                   >
                     <Clock className="h-3 w-3" /> Topic test · 45 min
                   </Link>
                   <Link
-                    href={`/practice/run?chapters=${ids}&stage=10&n=20&mode=timed&seed=full-w${week}`}
+                    href={`/practice/run?chapters=${ids}&stage=10&n=20&mode=timed&limit=90&seed=full-w${week}`}
                     className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/12 px-3.5 text-[11px] text-ink-200 hover:border-white/25"
                   >
-                    <Target className="h-3 w-3" /> Full paper · 20 Q
+                    <Target className="h-3 w-3" /> Full paper · 90 min
                   </Link>
                 </div>
               </div>

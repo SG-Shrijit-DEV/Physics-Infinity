@@ -20,9 +20,11 @@ interface Props {
   chapterId?: string;
   stage?: number;
   timed?: boolean;
+  /** hard time limit in minutes when timed; omitted means count up with no limit */
+  limitMinutes?: number;
 }
 
-export function Runner({ title, subtitle, questions, backHref, backLabel, chapterId, stage, timed }: Props) {
+export function Runner({ title, subtitle, questions, backHref, backLabel, chapterId, stage, timed, limitMinutes }: Props) {
   const { update } = useLearner();
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -32,14 +34,26 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
   const [done, setDone] = useState(false);
   const [flagged, setFlagged] = useState<Set<string>>(new Set());
   const [elapsed, setElapsed] = useState(0);
+  const [expired, setExpired] = useState(false);
 
   const q = questions[idx];
+  const limitSeconds = limitMinutes ? limitMinutes * 60 : 0;
+  const remaining = limitSeconds ? Math.max(0, limitSeconds - elapsed) : 0;
 
   useEffect(() => {
     if (done) return;
     const t = setInterval(() => setElapsed((e) => e + 1), 1000);
     return () => clearInterval(t);
   }, [done]);
+
+  // Exam mode: when the clock runs out the paper closes itself, exactly like the real thing.
+  useEffect(() => {
+    if (!limitSeconds || done || expired) return;
+    if (remaining > 0) return;
+    setExpired(true);
+    finish();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [remaining, limitSeconds, done, expired]);
 
   const correctCount = answers.filter((a) => a.correct).length;
 
@@ -74,26 +88,30 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
     });
   }
 
+  function finish() {
+    setDone(true);
+    // completing a set is not the same as passing it: the stage only closes
+    // when at least three questions in it were answered correctly.
+    const ok = answers.filter((a) => a.correct).length;
+    update((s) => {
+      s.xp += 40;
+      if (chapterId) {
+        const p = (s.chapters[chapterId] ??= { stagesDone: [], videoWatched: 0, confidence: 0 });
+        if (stage && ok >= 3 && !p.stagesDone.includes(stage)) p.stagesDone.push(stage);
+        // Failing a set is evidence, not just a score: send the chapter back
+        // to the start of the revision ladder so it comes round again tomorrow.
+        if (ok < 3) {
+          s.reps ??= {};
+          s.reps[chapterId] = 0;
+          scheduleRevision(s, chapterId, 0);
+        }
+      }
+    });
+  }
+
   function next() {
     if (idx + 1 >= questions.length) {
-      setDone(true);
-      // completing a set is not the same as passing it: the stage only closes
-      // when at least three questions in it were answered correctly.
-      const ok = answers.filter((a) => a.correct).length;
-      update((s) => {
-        s.xp += 40;
-        if (chapterId) {
-          const p = (s.chapters[chapterId] ??= { stagesDone: [], videoWatched: 0, confidence: 0 });
-          if (stage && ok >= 3 && !p.stagesDone.includes(stage)) p.stagesDone.push(stage);
-          // Failing a set is evidence, not just a score: send the chapter back
-          // to the start of the revision ladder so it comes round again tomorrow.
-          if (ok < 3) {
-            s.reps ??= {};
-            s.reps[chapterId] = 0;
-            scheduleRevision(s, chapterId, 0);
-          }
-        }
-      });
+      finish();
       return;
     }
     setIdx(idx + 1);
@@ -108,6 +126,7 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
     setRevealed(false);
     setAnswers([]);
     setDone(false);
+    setExpired(false);
     setElapsed(0);
     setShowHint(false);
     setFlagged(new Set());
@@ -150,6 +169,12 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
           <p className="mt-2 text-sm text-ink-300">
             {grade} · {correctCount} of {answers.length} correct · {Math.floor(elapsed / 60)}m {elapsed % 60}s
           </p>
+          {expired && (
+            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-tachyon-400/30 bg-tachyon-400/[0.08] px-3 py-1 text-[11px] text-tachyon-300">
+              <Clock className="h-3 w-3" /> Time up — the paper closed itself. {questions.length - answers.length} question
+              {questions.length - answers.length === 1 ? "" : "s"} left unattempted.
+            </p>
+          )}
           <div className="mx-auto mt-6 max-w-sm">
             <Progress value={accuracy} tone={tone as "gluon"} height={8} />
           </div>
@@ -210,11 +235,13 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
           <ArrowLeft className="h-3.5 w-3.5" /> {backLabel}
         </Link>
         <div className="flex items-center gap-3 text-[11.5px] text-ink-400">
-          <span className="flex items-center gap-1.5 font-mono tabular">
+          <span className={cn("flex items-center gap-1.5 font-mono tabular", limitSeconds && remaining < 60 ? "text-tachyon-400" : "")}>
             <Clock className="h-3.5 w-3.5" />
-            {String(Math.floor(elapsed / 60)).padStart(2, "0")}:{String(elapsed % 60).padStart(2, "0")}
+            {limitSeconds
+              ? `${String(Math.floor(remaining / 60)).padStart(2, "0")}:${String(remaining % 60).padStart(2, "0")} left`
+              : `${String(Math.floor(elapsed / 60)).padStart(2, "0")}:${String(elapsed % 60).padStart(2, "0")}`}
           </span>
-          {timed && <Chip tone="photon">timed</Chip>}
+          {timed && <Chip tone="photon">{limitMinutes ? `${limitMinutes} min paper` : "timed"}</Chip>}
         </div>
       </div>
 

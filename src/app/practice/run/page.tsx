@@ -38,6 +38,7 @@ export default async function RunPage({
       chapterId={set.chapterIds.length === 1 ? set.chapterIds[0] : undefined}
       stage={set.stage}
       timed={set.timed}
+      limitMinutes={set.limitMinutes}
     />
   );
 }

@@ -9,6 +9,8 @@ export interface SetRequest {
   n?: string;
   seed?: string;
   mode?: string;
+  /** optional hard limit for timed papers, in minutes */
+  limit?: string;
 }
 
 export function buildFromParams(p: SetRequest) {
@@ -21,6 +23,8 @@ export function buildFromParams(p: SetRequest) {
   const n = Math.min(60, Math.max(1, parseInt(p.n ?? "10", 10) || 10));
   const seed = p.seed ?? "pi";
   const list = ids.length ? ids : ["kinematics-1d"];
+  const parsedLimit = parseInt(p.limit ?? "", 10);
+  const limitMinutes = Number.isFinite(parsedLimit) && parsedLimit > 0 ? Math.min(240, parsedLimit) : undefined;
 
   const questions: Question[] = [];
   if (list.length === 1) {
@@ -36,6 +40,7 @@ export function buildFromParams(p: SetRequest) {
     title,
     stage,
     timed: p.mode === "timed",
+    limitMinutes,
     chapterIds: list,
   };
 }
