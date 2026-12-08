@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   description: "The deep ideas behind the chapters: Noether's theorem, entropy, four-vectors, tensors, Maxwell's equations and more.",
 };
 
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 export default function EncyclopediaPage() {
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-8">
@@ -24,13 +26,25 @@ export default function EncyclopediaPage() {
 
       <div className="mt-8 flex flex-wrap gap-1.5">
         {CATEGORIES.map((c) => (
-          <Chip key={c} tone="neutral">{c}</Chip>
+          <a key={c} href={`#cat-${slug(c)}`}>
+            <Chip tone="neutral">
+              {c} <span className="ml-1 font-mono text-[9px] text-ink-600">{ENTRIES.filter((e) => e.category === c).length}</span>
+            </Chip>
+          </a>
+        ))}
+      </div>
+
+      <div className="mt-6 flex flex-wrap gap-x-4 gap-y-1.5 border-y border-white/[0.06] py-3">
+        {ENTRIES.map((e) => (
+          <a key={e.id} href={`#${e.id}`} className="text-[11.5px] text-ink-400 transition-colors hover:text-plasma-300">
+            {e.term}
+          </a>
         ))}
       </div>
 
       <div className="mt-8 space-y-10">
         {CATEGORIES.map((cat) => (
-          <section key={cat}>
+          <section key={cat} id={`cat-${slug(cat)}`} className="scroll-mt-24">
             <div className="mb-3 flex items-center gap-3">
               <BookMarked className="h-3.5 w-3.5 text-ink-500" />
               <h2 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ink-200">{cat}</h2>
@@ -38,7 +52,7 @@ export default function EncyclopediaPage() {
             </div>
             <div className="grid gap-3 lg:grid-cols-2">
               {ENTRIES.filter((e) => e.category === cat).map((e) => (
-                <Card key={e.id} className="p-6">
+                <Card key={e.id} id={e.id} className="scroll-mt-24 p-6">
                   <h3 className="display text-xl text-white">{e.term}</h3>
                   <p className="mt-2 text-[12.5px] font-medium leading-relaxed text-plasma-200/90">{e.short}</p>
                   <div className="mt-3 space-y-2.5">
@@ -46,6 +60,21 @@ export default function EncyclopediaPage() {
                       <p key={i} className="text-[12px] leading-relaxed text-ink-400">{p}</p>
                     ))}
                   </div>
+                  {e.related.length > 0 && (
+                    <div className="mt-4 text-[10.5px] text-ink-500">
+                      See also{" "}
+                      {e.related.map((r, i) => {
+                        const rl = ENTRIES.find((x) => x.id === r);
+                        if (!rl) return null;
+                        return (
+                          <span key={r}>
+                            {i > 0 && ", "}
+                            <a href={`#${r}`} className="text-ink-300 underline decoration-white/20 underline-offset-2 hover:text-plasma-300">{rl.term}</a>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  )}
                   <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-white/[0.06] pt-3">
                     {e.chapterIds.map((id) => {
                       const ch = getChapter(id);

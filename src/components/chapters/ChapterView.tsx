@@ -23,6 +23,7 @@ import { chapterPct } from "@/lib/state";
 import { cn, fmtMinutes } from "@/lib/cn";
 import { generatorsFor } from "@/data/questions/generators";
 import { mcqsFor } from "@/data/questions/mcqs";
+import { ENTRIES } from "@/data/encyclopedia";
 
 
 /** Curated channels per chapter family — used when a chapter has no hand-picked lecture ids. */
@@ -442,6 +443,33 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
                   })}
                 </div>
               </Panel>
+
+              {(() => {
+                const ideas = ENTRIES.filter((e) => e.chapterIds.includes(ch.id));
+                if (ideas.length === 0) return null;
+                return (
+                  <Panel title="Idea entries" icon={BookOpen} tone="photon">
+                    <p className="mb-3 text-[11.5px] leading-relaxed text-ink-500">
+                      The deeper concepts this chapter touches. Each one is a page in the encyclopedia.
+                    </p>
+                    <div className="space-y-1.5">
+                      {ideas.map((e) => (
+                        <Link
+                          key={e.id}
+                          href={`/encyclopedia#${e.id}`}
+                          className="group flex items-start gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5 transition-colors hover:border-white/18"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="text-[12px] font-medium text-ink-100 group-hover:text-white">{e.term}</div>
+                            <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-ink-400">{e.short}</p>
+                          </div>
+                          <ArrowRight className="mt-1 h-3 w-3 shrink-0 text-ink-600 group-hover:text-photon-300" />
+                        </Link>
+                      ))}
+                    </div>
+                  </Panel>
+                );
+              })()}
 
               <div className="flex justify-between">
                 <Btn variant="ghost" onClick={() => setStage(2)}><ArrowLeft className="h-3.5 w-3.5" /> Lectures</Btn>

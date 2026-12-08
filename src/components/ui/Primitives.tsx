@@ -70,15 +70,18 @@ export function Card({
   children,
   className,
   hover = false,
+  id,
   as: As = "div",
 }: {
   children: React.ReactNode;
   className?: string;
   hover?: boolean;
+  id?: string;
   as?: React.ElementType;
 }) {
   return (
     <As
+      id={id}
       className={cn(
         "relative rounded-3xl border border-white/[0.07] bg-gradient-to-b from-white/[0.045] to-white/[0.015] backdrop-blur-xl",
         hover && "transition-all duration-300 hover:border-white/15 hover:from-white/[0.07] hover:to-white/[0.025] hover:-translate-y-0.5",
