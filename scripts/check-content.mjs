@@ -117,6 +117,26 @@ console.log("\nQuestions");
   const badStage = Q.MCQS.filter((m) => !(m.stage >= 4 && m.stage <= 12));
   badStage.length ? bad(`MCQ stage outside 4–12: ${badStage.map((m) => `${m.id}=${m.stage}`).join(", ")}`) : ok("MCQ stages all inside the ladder");
 
+  // Questions are prose: no JavaScript float notation ("2.800e-2") may reach a learner.
+  {
+    const SETS = await import("../src/lib/sets.ts");
+    const dirty = [];
+    for (const c of CHAPTERS) {
+      for (let stage = 4; stage <= 12; stage++) {
+        for (const q of SETS.buildFromParams({ chapter: c.id, stage: String(stage), n: "24", seed: "gate" }).questions) {
+          const text = [q.stem, q.prompt, q.hint, ...q.solution, ...(q.options ?? [])].join(" ");
+          if (/\d\.?\d*e[+-]\d/.test(text)) {
+            dirty.push(`${c.id}@${stage}`);
+            break;
+          }
+        }
+      }
+    }
+    dirty.length
+      ? bad(`questions showing JavaScript float notation: ${dirty.slice(0, 8).join(", ")}${dirty.length > 8 ? "…" : ""}`)
+      : ok("no question text exposes raw float notation");
+  }
+
   // Generator sanity: every chapter generator must produce a numeric, finite answer.
   let broken = [];
   let produced = 0;

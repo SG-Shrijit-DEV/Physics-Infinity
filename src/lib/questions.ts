@@ -43,18 +43,27 @@ function numericToQuestion(chapterId: string, stage: number, gen: string, seed: 
     chapterTitle: ch?.title ?? chapterId,
     stage,
     kind: "numeric",
-    stem: raw.stem,
-    prompt: `Find $${raw.ask}$ in ${raw.unit || "the appropriate unit"}.`,
+    stem: sciText(raw.stem),
+    prompt: `Find $${sciText(raw.ask)}$ in ${raw.unit || "the appropriate unit"}.`,
     options: opts.map((o) => `${o} ${raw.unit}`.trim()),
     answer: opts.indexOf(correct),
     numeric: { value: raw.value, unit: raw.unit, decimals: raw.decimals },
-    solution: raw.solution,
-    hint: raw.hint,
+    solution: raw.solution.map(sciText),
+    hint: sciText(raw.hint),
     concept: raw.concept,
     difficulty: DIFF_BY_STAGE[stage] ?? 3,
     exam: raw.flavour ?? "jee-main",
     source: "Physics Infinity problem engine",
   };
+}
+
+/**
+ * Generators interpolate computed numbers straight into their stems, and JavaScript
+ * renders small/large values as `2.800e-2`. Physics is written `2.800\times10^{-2}`,
+ * so every string that reaches the learner passes through here.
+ */
+function sciText(x: string) {
+  return x.replace(/(\d+(?:\.\d+)?)e([+-]\d+)/g, (_m, mant: string, exp: string) => `${mant}\\times10^{${Number(exp)}}`);
 }
 
 function roundTo(v: number, d: number) {

@@ -400,8 +400,13 @@ export const GENERATORS: Record<string, (r: Rng) => RawProblem> = {
     ];
     const b = bodies[Math.floor(r(0, 2.999))];
     const v = Math.round(Math.sqrt((2 * 6.674e-11 * b[1]) / b[2]));
+    // toExponential() renders as "5.972e+24", which is not how physics is written.
+    const sci = (x: number, digits = 3) => {
+      const [m, e] = x.toExponential(digits - 1).split("e");
+      return `${m}\\times10^{${Number(e)}}`;
+    };
     return {
-      stem: `Calculate the escape velocity from ${b[0]}. ($M = ${b[1].toExponential(3)}$ kg, $R = ${(b[2] / 1000).toFixed(0)}$ km.)`,
+      stem: `Calculate the escape velocity from ${b[0]}. ($M = ${sci(b[1])}$ kg, $R = ${(b[2] / 1000).toFixed(0)}$ km.)`,
       ask: "v_e",
       value: v,
       unit: "m/s",
