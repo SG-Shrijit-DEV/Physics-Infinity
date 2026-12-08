@@ -867,7 +867,7 @@ export const GENERATORS_A: Record<string, (r: Rng) => RawProblem> = {
       decimals: 2,
       solution: [
         `Stefan–Boltzmann: $P = e\\sigma A T^4$.`,
-        `$P = ${e}(${5.67e-8})\\,${A}\\,${T}^4 = ${rd(P, 2)}\\ \\mathrm{W}$.`,
+        `$P = ${e}\\times5.67\\times10^{-8}\\times${A}\\times${T}^4 = ${rd(P, 2)}\\ \\mathrm{W}$.`,
       ],
       hint: "T to the fourth power — a 2× temperature rise means 16× the power.",
       concept: "thermal radiation",
