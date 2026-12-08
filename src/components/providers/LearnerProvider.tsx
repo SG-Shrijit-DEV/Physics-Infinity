@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   DEFAULT_STATE,
   LearnerState,
@@ -20,19 +20,41 @@ interface Ctx {
 
 const LearnerContext = createContext<Ctx | null>(null);
 
+/**
+ * True once the component has mounted on the client.
+ *
+ * `useSyncExternalStore` returns the server snapshot during hydration and the
+ * client snapshot immediately after, which is exactly the "am I hydrated?" bit —
+ * and it needs no effect that writes state during commit.
+ */
+const mountedStore = {
+  subscribe: () => () => {},
+  getClientSnapshot: () => true,
+  getServerSnapshot: () => false,
+};
+function useMounted() {
+  return useSyncExternalStore(mountedStore.subscribe, mountedStore.getClientSnapshot, mountedStore.getServerSnapshot);
+}
+
 export function LearnerProvider({ children }: { children: React.ReactNode }) {
   // Stored progress is read lazily on the client, so the first paint already has it
   // and nothing is written back from an effect body.
   const [state, setState] = useState<LearnerState>(() =>
     typeof window === "undefined" ? DEFAULT_STATE : touchStreak(loadState()),
   );
-  const [ready, setReady] = useState(false);
+  // "ready" means "hydrated on the client", so progress UI never renders server-side.
+  const ready = useMounted();
 
+  // First visit: the streak is touched and the record is written once. This effect
+  // writes to storage only — it never sets state, so it cannot cascade a render.
   useEffect(() => {
-    setReady(true);
     saveState(state);
-  }, [state]);
+    // Only on mount: later changes are persisted inside `update`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
+  // Every mutation writes through to storage in the same update, so there is no
+  // separate "persist the state" effect to keep in sync.
   const update = useCallback((fn: (s: LearnerState) => void) => {
     setState((prev) => {
       const next: LearnerState = JSON.parse(JSON.stringify(prev));
