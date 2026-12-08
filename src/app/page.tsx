@@ -8,6 +8,7 @@ import { Hero } from "@/components/home/Hero";
 import { Chip, SectionLabel, Stat, Card, Divider } from "@/components/ui/Primitives";
 import { BtnLink } from "@/components/ui/Button";
 import { DOMAINS, CHAPTERS, TOTAL_CHAPTERS, TOTAL_FORMULAS, chaptersByDomain } from "@/data/curriculum";
+import { totalQuestionCapacity } from "@/lib/questions";
 import { STAGES } from "@/data/questions/stages";
 import { SIMS } from "@/data/sims";
 import { BOOKS } from "@/data/library";
@@ -55,7 +56,7 @@ export default function HomePage() {
               ["Chapter-based, not class-based", "One knowledge tree from measurement to quantum field theory, with prerequisites shown as a graph."],
               ["Twelve stages, every chapter", "Intuition → lectures → notes → four difficulty tiers → PYQs → JEE Adv → olympiad → arena."],
               ["Calculus from day one, optionally", "Every concept taught five ways: no-calculus, algebraic, calculus, olympiad and engineering."],
-              ["Practice that adapts", "Thousands of generated problems with exact numeric answers, plus a curated conceptual bank."],
+              ["Practice that adapts", `${totalQuestionCapacity().toLocaleString("en")}+ graded problems with exact numeric answers, plus a curated conceptual bank.`],
               ["A real library", "Every free, legally available physics book and past paper, indexed by chapter and level."],
               ["Simulations you can touch", "Ten interactive labs where changing a slider changes the physics in real time."],
             ].map(([t, d], i) => (

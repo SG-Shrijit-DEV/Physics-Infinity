@@ -94,6 +94,31 @@ console.log("\nCurriculum");
   ensure(!(badMinutes.length), "study times all plausible", `implausible study time: ${badMinutes.map((c) => `${c.id}=${c.minutes}`).join(", ")}`);
 }
 
+console.log("\nCopy");
+{
+  // Vagueness guard: every quantity the UI claims must come from a function, not
+  // from a word like "thousands". Scans the shipped TSX for the usual weasels.
+  const { readdirSync, readFileSync, statSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const files = [];
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const p = join(dir, name);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (p.endsWith(".tsx") || p.endsWith(".ts")) files.push(p);
+    }
+  };
+  walk("src/app");
+  walk("src/components");
+  const vague = /\b(thousands of|millions of|hundreds of thousands|countless|endless|infinite(ly)? many)\b/gi;
+  const hits = [];
+  for (const f of files) {
+    const text = readFileSync(f, "utf8");
+    for (const m of text.matchAll(vague)) hits.push(`${f.replace(/^src\//, "")}: ${m[0]}`);
+  }
+  ensure(!hits.length, `no vague quantity claims in ${files.length} shipped files`, `vague quantity claims: ${hits.join(", ")}`);
+}
+
 console.log("\nQuestions");
 {
   const mcqIds = Q.MCQS.map((m) => m.id);

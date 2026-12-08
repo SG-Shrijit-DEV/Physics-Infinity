@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { totalQuestionCapacity } from "@/lib/questions";
 import { PracticeBuilder } from "@/components/practice/PracticeBuilder";
 import { SectionLabel } from "@/components/ui/Primitives";
 
 export const metadata: Metadata = {
   title: "Practice Engine",
-  description: "Build a custom problem set by chapter, ladder stage, format and exam. Thousands of graded problems with worked solutions.",
+  description: `Build a custom problem set by chapter, ladder stage, format and exam. ${totalQuestionCapacity().toLocaleString("en")}+ graded problems with worked solutions.`,
 };
 
 export default async function PracticePage({ searchParams }: { searchParams: Promise<{ chapter?: string; stage?: string }> }) {
