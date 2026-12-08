@@ -386,7 +386,8 @@ export const GENERATORS_EXTRA: Record<string, Gen> = {
   waves_string_harmonic: (r) => {
     const L = r2(r(0.3, 2));
     const T = Math.round(r(10, 200));
-    const mu = r2(r(0.001, 0.05));
+    // RNG rounds to 3 decimals — draw in gram/metre and scale, or mu rounds to zero
+    const mu = Math.round(r(1, 50)) / 1000;
     const f1 = Math.sqrt(T / mu) / (2 * L);
     const n = Math.round(r(2, 5));
     return {

@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check": "tsx scripts/check-content.mjs",
+    "verify": "npm run check && tsc --noEmit && npm run lint && npm run build"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",

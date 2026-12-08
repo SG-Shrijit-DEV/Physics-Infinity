@@ -725,7 +725,8 @@ export const GENERATORS: Record<string, (r: Rng) => RawProblem> = {
   resistance: (r) => {
     const rho = [1.68e-8, 2.44e-8, 1.1e-6][Math.floor(r(0, 2.999))];
     const L = r(1, 100);
-    const A = Math.round(r(1e-6, 5e-6) * 1e7) / 1e7;
+    // the RNG rounds to 3 decimals, so draw micro-units and scale afterwards
+    const A = Math.round(r(1, 5) * 1e7) / 1e13;
     const R = Math.round(((rho * L) / A) * 1000) / 1000;
     return {
       stem: `A wire of length ${L} m and cross-sectional area ${A.toExponential(1)} m² has resistivity ${rho.toExponential(2)} Ω·m. Find its resistance.`,

@@ -562,12 +562,12 @@ export const ENTRIES: Entry[] = [
     ],
   },
   {
-    id: "uncertainty",
+    id: "error",
     term: "Uncertainty and error",
     short: "A measurement without an uncertainty is not a measurement, it is a number.",
     category: "Mathematics",
     chapterIds: ["error-analysis", "olympiad-lab-experiments", "graphs-data-analysis", "units-dimensions"],
-    related: ["dimension", "entropy", "chaos"],
+    related: ["dimension", "entropy", "uncertainty"],
     body: [
       "Every instrument has a least count, and every reading carries at least half of it. That is a floor, not the whole story: repeated readings scatter, and the scatter measures the random contribution.",
       "Systematic and random errors are different animals. Random errors shrink as you average more readings, by the square root of the number. Systematic errors do not shrink at all — they shift the answer, and only calibration or a different method can find them.",

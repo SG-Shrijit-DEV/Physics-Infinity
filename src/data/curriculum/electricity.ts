@@ -166,7 +166,7 @@ export const ELECTRICITY: Chapter[] = [
     history:
       "Ohm's 1827 law, Ampère's current-dynamics, and Kirchhoff's rules (1845) made networks solvable; the drift-velocity picture came with the electron in 1897.",
     realWorld: ["Wiring safety", "Battery management", "Strain gauges"],
-    prereqs: ["electric-potential", "ohms-law-circuits"],
+    prereqs: ["electric-potential", "math-calculus-2"],
     exams: ["board", "jee-main", "jee-adv", "nsep"],
     tags: ["drift velocity", "resistivity", "EMF", "power"],
     fpmWeek: 27,
