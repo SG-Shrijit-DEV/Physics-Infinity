@@ -14,14 +14,15 @@ npm run build   # 176 prerendered pages
 | --- | --- | --- |
 | Knowledge tree | `/learn`, `/learn/<chapter>?stage=1…12` | 61 chapters in 10 domains, each with a 12-stage ladder |
 | Dependency graph | `/graph` | Every prerequisite edge, traceable upstream and downstream |
-| Practice engine | `/practice`, `/practice/run?chapter=…&stage=…&n=…&seed=…` | Generated + curated problems, timed runner, XP, revision scheduling |
+| Practice engine | `/practice`, `/practice/run?chapter=…&stage=…&n=…&seed=…&mode=timed&limit=45` | Generated + curated problems; timed papers with a real countdown that closes the set at zero; XP and spaced-repetition scheduling |
 | Simulations | `/simulations`, `/simulations/<slug>` | 10 live canvas labs (projectile, SHM, YDSE, orbit, field, lens, gas, relativity…) |
 | AI tutor | `/tutor` | Socratic, hints-only coach with voice I/O, whiteboard and derivation lab |
 | Roadmaps | `/roadmaps`, `/roadmaps/<slug>` | Seven paths: boards → JEE Main → JEE Adv → NSEP → INPhO → IPhO → engineering |
 | Planner | `/planner` | 6-month / 1-year / 2-year plans from real hours; chapters that do not fit are listed, never silently dropped |
 | FPM Classes | `/fpm`, `/fpm/classrooms`, `/fpm/schedule`, `/fpm/homework`, `/fpm/enroll`, `/pricing` | Seven mentored batches, YouTube video tracks, daily assignments |
 | Library | `/library`, `/library/<id>` | 57 free books, courses and archives (NCERT, Irodov, Pathfinder, OCW, Feynman, IPhO/EuPhO/BPhO papers…) |
-| Formulas | `/formulas` | Every equation in the tree, with conditions and a copy-LaTeX button |
+| Formulas | `/formulas` | Every equation in the tree, with conditions, copy-LaTeX and a print-to-paper sheet |
+| Search | `/search` | One index across chapters, concepts, formulas, books, simulations and roadmaps; supports `/search?q=` |
 | Encyclopedia | `/encyclopedia` | 50 entries on the ideas underneath the syllabus, each cross-linked to the chapters it explains |
 | Olympiad lab | `/olympiad` | NSEP→IPhO pathway, experimental physics, error budgets |
 | Student | `/dashboard`, `/dashboard/mistakes`, `/dashboard/achievements`, `/arena` | Mastery, readiness, mistake notebook, ranks, weekly league |
@@ -32,6 +33,7 @@ npm run build   # 176 prerendered pages
 - **Nothing is behind a paywall.** All 61 chapters, all ladder stages, every problem, the simulations, the library and the planner are free with no account. Batches sell structure and feedback, never content.
 - **No public schedules.** FPM batch timings are members-only; non-members see the shape of the week (`BatchGate`, `SchedulePanel`) but never the clock. `/fpm/schedule` is `noindex`.
 - **The tutor never answers.** `src/lib/coach.ts` reads each chapter's ideas/pitfalls/tricks and returns one Socratic move at a time. It runs locally — no query leaves the device.
+- **Timed means timed.** A paper started with `mode=timed&limit=<minutes>` counts down, turns red under a minute and closes itself at zero, leaving the unattempted questions marked on the result screen.
 - **Progress is local-first.** `LearnerProvider` + `localStorage` (`physics-infinity:learner:v1`), so the whole platform works offline after first load with no sign-up.
 
 ## Architecture
