@@ -67,4 +67,16 @@ Design system lives in `src/app/globals.css` (`@theme inline`): ink-950 `#05060a
 
 - Curriculum data is hand-written per chapter: ideas, formulas with conditions, pitfalls, tricks, history, real-world uses, prerequisites, exam tags, FPM week, video ids (verified YouTube ids only), and a deep dive. All 61 chapters have a deep dive essay (roughly 200 words each, ~11,000 words total) and at least three pitfalls, two tricks and four formulas.
 - Numerical questions are generated parametrically with a seed, so `?seed=` reproduces a set exactly and every answer is computed rather than transcribed.
+- Every question count shown in the UI is measured, not estimated: `totalReachableQuestions()` builds a wide set for all 61 chapters × stages 4–12 and counts distinct stems (**29,574** reachable today), and stage labels quote the real per-stage pool.
+
 - Only free, legally linkable sources are listed in `/library`; the copyright note on the browser makes that explicit.
+
+## Known gaps
+
+Honest list of what is not finished; the content gate (`npm run check`) prints the ones it can detect.
+
+- **Thin or empty stages.** Stages 7 (conceptual depth) and 12 (challenge arena) have no dedicated pool in almost every chapter, 9 (PYQ archive) is thin, and 20 chapters have at least one empty stage between 4 and 12. Practice still works there because the runner falls back to neighbouring stages — and the session header now says so out loud. Closing this means writing more generators/MCQs, not more UI.
+- **Video coverage.** 5 chapters have no curated lecture: advanced-electrodynamics, tensor-basics, engineering-physics, lagrangian-mechanics, relativity. Only verified YouTube ids get added, so this waits for links that can be checked.
+- **Single seed per generator sample.** Set contents change with `?seed=`, but the pools above are measured with one seed; treat ~29.5k as a floor.
+- **No backend of any kind.** Progress, notes and enrolment live in `localStorage`; `/fpm/enroll` is a demo and takes no payment. The leaderboard's other 24 rows are deterministic training partners, labelled as such on `/arena`.
+- **No test suite.** Verification is `npm run verify` (content gate + typecheck + lint + build) plus an HTML route sweep; there are no unit or e2e tests, and Playwright could not be installed in this environment.
