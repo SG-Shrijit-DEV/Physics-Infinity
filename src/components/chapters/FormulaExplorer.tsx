@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Search, Copy, Check, Sigma, ArrowRight } from "lucide-react";
+import { Search, Copy, Check, Sigma, ArrowRight, Printer } from "lucide-react";
 import { ALL_FORMULAS, DOMAINS, type FormulaEntry } from "@/data/curriculum";
 import { Tex } from "@/components/ui/Tex";
 import { Chip, TONE_TEXT } from "@/components/ui/Primitives";
@@ -46,6 +46,15 @@ export function FormulaExplorer() {
             className="h-9 w-full rounded-full border border-white/10 bg-white/[0.03] pl-9 pr-4 text-[13px] text-white placeholder:text-ink-500 focus:border-white/25 focus:outline-none"
           />
         </div>
+        <div className="mt-2.5 flex items-center gap-2">
+          <button
+            onClick={() => window.print()}
+            className="no-print inline-flex items-center gap-1.5 rounded-full border border-white/12 px-2.5 py-1 text-[11px] text-ink-300 transition-colors hover:border-white/30 hover:text-white"
+          >
+            <Printer className="h-3 w-3" /> Print {domain === "all" ? "all" : "this domain"}
+          </button>
+          <span className="text-[10.5px] text-ink-600">{list.length} on the sheet</span>
+        </div>
         <div className="no-scrollbar mt-2.5 flex gap-1 overflow-x-auto">
           <button
             onClick={() => setDomain("all")}
@@ -65,9 +74,9 @@ export function FormulaExplorer() {
         </div>
       </div>
 
-      <div className="mt-4 text-[11.5px] text-ink-500">{list.length} formulas</div>
+      <div className="mt-4 text-[11.5px] text-ink-500 no-print">{list.length} formulas</div>
 
-      <div className="mt-5 space-y-10">
+      <div className="printable mt-5 space-y-10">
         {DOMAINS.filter((d) => grouped[d.id]?.length).map((d) => (
           <section key={d.id} id={d.id}>
             <div className="mb-3 flex items-center gap-2">

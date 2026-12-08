@@ -249,8 +249,27 @@ input[type="range"] { accent-color: var(--color-plasma-400); }
 .notes li { margin: .35rem 0; line-height: 1.65; }
 .notes strong { color: #fff; font-weight: 560; }
 
-/* Print */
+/* Print — the app is dark, so printing needs real overrides or the page comes out blank */
 @media print {
-  body { background: #fff; color: #000; }
-  .no-print { display: none !important; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .no-print, header, footer, nav { display: none !important; }
+
+  /* Force any printable region into ink-on-paper */
+  .printable, .printable * {
+    color: #111 !important;
+    background: transparent !important;
+    border-color: #cfcfcf !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .printable a { text-decoration: underline; }
+  .printable .katex, .printable .katex * { color: #111 !important; }
+  .printable .eyebrow { color: #555 !important; letter-spacing: .12em; }
+  .printable pre, .printable code { background: #f5f5f5 !important; }
+
+  /* Avoid splitting cards across pages */
+  .printable section, .printable li { break-inside: avoid; }
+  .printable h2, .printable h3 { break-after: avoid; }
+
+  @page { margin: 16mm 14mm; }
 }

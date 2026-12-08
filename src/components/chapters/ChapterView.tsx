@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   ArrowRight, ArrowLeft, BookOpen, Calculator, CheckCircle2, Circle, Clock, Compass, FlaskConical,
-  Lightbulb, Sparkles, TriangleAlert, History, Globe, Layers, Trophy, Sigma, GraduationCap, ChevronRight,
+  Lightbulb, Sparkles, TriangleAlert, History, Globe, Layers, Trophy, Sigma, GraduationCap, ChevronRight, Printer,
 } from "lucide-react";
 import type { Chapter } from "@/data/curriculum/types";
 import { chapter as getChapter, domainOf, dependents } from "@/data/curriculum";
@@ -337,6 +337,14 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
           {/* ── Stage 3 theory ── */}
           {stage === 3 && (
             <div className="space-y-5">
+              <div className="no-print flex justify-end">
+                <button
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-3 py-1 text-[11px] text-ink-300 transition-colors hover:border-white/30 hover:text-white"
+                >
+                  <Printer className="h-3 w-3" /> Print these notes
+                </button>
+              </div>
               <Panel title="Definitions & core ideas" icon={BookOpen}>
                 <ul className="space-y-2.5">
                   {ch.ideas.map((idea, i) => (
