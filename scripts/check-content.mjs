@@ -166,6 +166,20 @@ console.log("\nLibrary, encyclopedia, media");
   const uncovered = CHAPTERS.filter((c) => !E.ENTRIES.some((e) => e.chapterIds.includes(c.id)));
   uncovered.length ? soft(`chapters with no encyclopedia concept: ${uncovered.map((c) => c.id).join(", ")}`) : ok(`all ${CHAPTERS.length} chapters have at least one concept entry`);
 
+  // Stage coverage: report the pool honestly so thin stages cannot quietly disappear.
+  const emptyCells = [];
+  for (const c of CHAPTERS) {
+    for (let st = 4; st <= 12; st++) {
+      const hasGen = G.generatorsFor(c.id, st).length > 0;
+      const hasMcq = Q.mcqsFor(c.id, st).length > 0;
+      if (!hasGen && !hasMcq) emptyCells.push(`${c.id}@${st}`);
+    }
+  }
+  const cells = CHAPTERS.length * 9;
+  if (emptyCells.length) {
+    soft(`${cells - emptyCells.length}/${cells} chapter×stage quiz cells have a dedicated pool (${emptyCells.length} fall back to neighbouring stages)`);
+  } else ok(`every chapter×stage quiz cell has a dedicated pool (${cells})`);
+
   const noVideo = CHAPTERS.filter((c) => !(V.videosFor(c.id, c.videos) ?? []).length);
   noVideo.length ? soft(`chapters with no curated video: ${noVideo.map((c) => c.id).join(", ")}`) : ok("every chapter has at least one video or verified fallback");
 
