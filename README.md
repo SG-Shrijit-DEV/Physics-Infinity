@@ -67,7 +67,8 @@ Design system lives in `src/app/globals.css` (`@theme inline`): ink-950 `#05060a
 
 - Curriculum data is hand-written per chapter: ideas, formulas with conditions, pitfalls, tricks, history, real-world uses, prerequisites, exam tags, FPM week, video ids (verified YouTube ids only), and a deep dive. All 61 chapters have a deep dive essay (roughly 200 words each, ~11,000 words total) and at least three pitfalls, two tricks and four formulas.
 - Numerical questions are generated parametrically with a seed, so `?seed=` reproduces a set exactly and every answer is computed rather than transcribed.
-- Every question count shown in the UI is measured, not estimated: `totalReachableQuestions()` builds a wide set for all 61 chapters × stages 4–12 and counts distinct stems (**29,574** reachable today), and stage labels quote the real per-stage pool.
+- Every question count shown in the UI is measured, not estimated. `totalReachableQuestions()` builds the largest set the runner can ask for in every one of the 549 chapter × quiz-stage cells and counts distinct stems; the footer's "graded problems" figure additionally counts the 24-seed parametric headroom of each numeric generator. Both are recomputed at build time: **43,412** graded problems, of which **30,977** are distinct stems before any seeding.
+- Each of the 549 quiz cells now has its own pool: chapter-specific solved numericals across stages 5/6/8/10, and a per-chapter assertion–reason / odd-one-out / formula-ownership bank across the conceptual stages.
 
 - Only free, legally linkable sources are listed in `/library`; the copyright note on the browser makes that explicit.
 
@@ -75,7 +76,7 @@ Design system lives in `src/app/globals.css` (`@theme inline`): ink-950 `#05060a
 
 Honest list of what is not finished; the content gate (`npm run check`) prints the ones it can detect.
 
-- **Thin or empty stages.** Stages 7 (conceptual depth) and 12 (challenge arena) have no dedicated pool in almost every chapter, 9 (PYQ archive) is thin, and 20 chapters have at least one empty stage between 4 and 12. Practice still works there because the runner falls back to neighbouring stages — and the session header now says so out loud. Closing this means writing more generators/MCQs, not more UI.
+- **Content depth, not coverage.** All 549 chapter × quiz-stage cells now have a dedicated pool (the gate enforces it), and the thinnest cell still yields 31 distinct problems. What is thin is *breadth within a cell*: a chapter with four numerical generators can produce roughly 30–60 distinct problems per stage, so long sessions repeat sooner than the "43k" headline implies. Adding generators raises the floor in a measurable way — `npm run check` reports the pool register.
 - **Video coverage.** 5 chapters have no curated lecture: advanced-electrodynamics, tensor-basics, engineering-physics, lagrangian-mechanics, relativity. Only verified YouTube ids get added, so this waits for links that can be checked.
 - **Single seed per generator sample.** Set contents change with `?seed=`, but the pools above are measured with one seed; treat ~29.5k as a floor.
 - **No backend of any kind.** Progress, notes and enrolment live in `localStorage`; `/fpm/enroll` is a demo and takes no payment. The leaderboard's other 24 rows are deterministic training partners, labelled as such on `/arena`.

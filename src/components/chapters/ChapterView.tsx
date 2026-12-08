@@ -756,9 +756,7 @@ function PracticePanel({ ch, stage }: { ch: Chapter; stage: number }) {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] text-ink-500">
           <span>Concept tags: {ch.tags.join(" · ")}</span>
           <span className="ml-auto">
-            {gens.length > 0
-              ? `${gens.length} generator${gens.length > 1 ? "s" : ""} · ${totalCurated} curated MCQs in this chapter`
-              : `${totalCurated} curated MCQs in this chapter`}
+            {`${capacity.toLocaleString("en")} distinct problems in this stage · ${totalCurated} concept & reasoning items in this chapter`}
           </span>
         </div>
       </div>

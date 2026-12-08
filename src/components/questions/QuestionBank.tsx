@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Search, Filter, ChevronDown, ArrowRight, Shuffle, ExternalLink, Sigma } from "lucide-react";
 import { MCQS } from "@/data/questions/mcqs";
 import { CHAPTER_GENERATORS } from "@/data/questions/generators";
-import { totalQuestionCapacity } from "@/lib/questions";
+import { totalQuestionCapacity, totalReachableQuestions } from "@/lib/questions";
 import { CHAPTERS, DOMAINS, chapter as getChapter } from "@/data/curriculum";
 import { Card, Chip, TONE_TEXT } from "@/components/ui/Primitives";
 import { RichTex } from "@/components/ui/Tex";
@@ -64,7 +64,7 @@ export function QuestionBank() {
     });
   }, [q, chapter, domain, exam, diff]);
 
-  const generatedCapacity = useMemo(() => totalQuestionCapacity() - MCQS.length, []);
+  const generatedCapacity = useMemo(() => totalQuestionCapacity() - totalReachableQuestions(), []);
 
   const shown = filtered.slice(0, limit);
   const reset = () => {
@@ -130,13 +130,13 @@ export function QuestionBank() {
         <Card className="p-4">
           <div className="text-[10px] uppercase tracking-wider text-ink-500">Bank size</div>
           <div className="mt-2 space-y-1.5 text-[11px]">
-            <div className="flex justify-between"><span className="text-ink-400">Curated MCQs here</span><span className="font-mono text-ink-100">{MCQS.length}</span></div>
-            <div className="flex justify-between"><span className="text-ink-400">Generated variants</span><span className="font-mono text-ink-100">{generatedCapacity}</span></div>
+            <div className="flex justify-between"><span className="text-ink-400">Concept + reasoning items</span><span className="font-mono text-ink-100">{MCQS.length.toLocaleString("en")}</span></div>
+            <div className="flex justify-between"><span className="text-ink-400">Numerical variants</span><span className="font-mono text-ink-100">{generatedCapacity.toLocaleString("en")}</span></div>
             <div className="flex justify-between"><span className="text-ink-400">Chapters with generators</span><span className="font-mono text-ink-100">{Object.keys(CHAPTER_GENERATORS).length}</span></div>
           </div>
           <p className="mt-2.5 text-[10px] leading-relaxed text-ink-500">
-            Numerical problems are generated parametrically with a seed, so every chapter has a practically
-            unlimited supply at nine difficulty stages.
+            All nine quiz stages of all 61 chapters now have their own pool: solved numericals are recomputed with
+            every seed, and the conceptual stages carry an assertion–reason bank built from the chapter itself.
           </p>
         </Card>
 

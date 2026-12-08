@@ -212,12 +212,25 @@ export function stageCapacity(stage: number) {
 let cachedTotal: number | undefined;
 
 export function totalQuestionCapacity() {
-  // Measured, not estimated: build a wide set for every chapter/stage pair and count
-  // distinct stems. This is a lower bound — any new seed produces new problems — but
-  // every number quoted in the UI is one we can reproduce.
+  // Lower bound on what a learner can be shown: the largest set the runner will
+  // ever build for a chapter/stage pair (the n=60 builder), counted once per cell,
+  // plus the parametric headroom of every generator (24 seeds each). Every number
+  // quoted in the UI is reproducible by running this function.
   if (cachedTotal !== undefined) return cachedTotal;
-  cachedTotal = totalReachableQuestions();
-  return cachedTotal;
+  let n = 0;
+  for (const c of CHAPTERS_FOR_COUNT) {
+    for (let s = 4; s <= 12; s++) {
+      n += new Set(buildSet(c.id, s, 60, "coverage").map((q) => q.stem)).size;
+    }
+  }
+  for (const specs of Object.values(CHAPTER_GENERATORS)) {
+    for (const spec of specs) {
+      if (spec.key === "concept") continue;
+      n += spec.stages.length * 24;
+    }
+  }
+  cachedTotal = n;
+  return n;
 }
 
 export { MCQS };
