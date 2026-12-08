@@ -112,16 +112,27 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
-            <button
-              onClick={onOpenPalette}
-              className="group flex h-9 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] pl-3 pr-2 text-[12.5px] text-ink-400 transition-colors hover:border-white/20 hover:text-ink-200"
+            <form
+              action="/search"
+              role="search"
+              className="group flex h-9 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] pl-3 pr-1 text-[12.5px] text-ink-400 transition-colors focus-within:border-white/25 hover:border-white/20"
             >
-              <Search className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">Search everything</span>
-              <kbd className="ml-1 hidden items-center gap-0.5 rounded border border-white/10 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-ink-400 md:flex">
+              <Search className="h-3.5 w-3.5 shrink-0" />
+              <input
+                name="q"
+                aria-label="Search chapters, concepts, formulas and books"
+                placeholder="Search…"
+                autoComplete="off"
+                onFocus={(e) => {
+                  // A click on the field opens the palette; typing keeps working either way.
+                  if (e.currentTarget.value === "") onOpenPalette();
+                }}
+                className="h-8 w-[92px] bg-transparent text-[12.5px] text-ink-100 placeholder:text-ink-500 focus:outline-none md:w-[150px] focus:md:w-[220px] transition-[width]"
+              />
+              <kbd className="mr-1 hidden items-center gap-0.5 rounded border border-white/10 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-ink-400 md:flex">
                 <Command className="h-2.5 w-2.5" />K
               </kbd>
-            </button>
+            </form>
 
             <Link
               href="/dashboard"
