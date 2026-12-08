@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Clock, Users, CalendarDays, GraduationCap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { CLASSROOMS, classroom, DAILY_RHYTHM } from "@/data/fpm";
 import { chapter as getChapter, CHAPTERS } from "@/data/curriculum";
 import { Chip, SectionLabel, Card, TONE_TEXT } from "@/components/ui/Primitives";
@@ -108,14 +108,15 @@ export default async function ClassroomPage({ params }: { params: Promise<{ slug
 
           <div className="mt-9">
             <SectionLabel>Daily rhythm for this batch</SectionLabel>
-            <div className="mt-4 space-y-1.5">
-              {DAILY_RHYTHM.map((s) => (
-                <div key={s.time} className="flex items-center gap-3 rounded-lg border border-white/[0.05] bg-white/[0.02] px-3.5 py-2">
-                  <span className="w-10 font-mono text-[10.5px] text-ink-500 tabular">{s.time}</span>
-                  <span className="flex-1 text-[12px] text-ink-200">{s.title}</span>
-                  <span className="font-mono text-[10px] text-ink-500">{s.duration}</span>
-                </div>
-              ))}
+            <div className="mt-4 rounded-2xl border border-white/8 bg-white/[0.02] p-5">
+              <p className="text-[12.5px] leading-relaxed text-ink-300">
+                Every batch runs the same structure — a morning problem, a concept lecture, derivation notes, a timed
+                practice set, a doubt window and a night revision block — shifted to fit the batch&apos;s own hours.
+              </p>
+              <p className="mt-2 text-[11px] leading-relaxed text-ink-500">
+                The hour-by-hour clock is part of the batch, not the marketing page.
+              </p>
+              <BtnLink href="/fpm/schedule" variant="outline" size="sm" className="mt-3">See the rhythm after joining</BtnLink>
             </div>
           </div>
         </div>
@@ -135,10 +136,13 @@ export default async function ClassroomPage({ params }: { params: Promise<{ slug
                 {c.classDays.map((d) => (
                   <div key={d} className="flex items-center justify-between text-[11.5px]">
                     <span className="text-ink-300">{DAYS[d]}</span>
-                    <span className="font-mono text-ink-500">{c.startTime} IST</span>
+                    <span className="text-ink-600">members only</span>
                   </div>
                 ))}
               </div>
+              <p className="mt-2 text-[10px] leading-relaxed text-ink-600">
+                Session times are released inside the batch after enrollment. We do not publish them.
+              </p>
             </div>
             <BtnLink href="/fpm/enroll" className="mt-4 w-full" size="sm">Enroll in this batch</BtnLink>
           </Card>
@@ -171,5 +175,3 @@ export default async function ClassroomPage({ params }: { params: Promise<{ slug
   );
 }
 
-void Users;
-void GraduationCap;

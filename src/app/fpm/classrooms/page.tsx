@@ -70,7 +70,7 @@ export default function ClassroomsPage() {
                 <span key={d} className="rounded border border-white/8 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] text-ink-300">{DAYS[d]}</span>
               ))}
               <span className="ml-1 flex items-center gap-1 text-[10.5px] text-ink-500">
-                <Clock className="h-2.5 w-2.5" /> {c.startTime} IST
+                <Clock className="h-2.5 w-2.5" /> {c.classDays.length}× / week · times inside the batch
               </span>
             </div>
 
@@ -118,4 +118,3 @@ export default function ClassroomsPage() {
   );
 }
 
-void Users;

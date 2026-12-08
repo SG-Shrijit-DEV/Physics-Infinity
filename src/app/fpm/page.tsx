@@ -72,16 +72,17 @@ export default function FpmPage() {
                 <span className="font-mono text-[10.5px] text-plasma-300">week 1 · foundations</span>
               </div>
               <div className="mt-4 space-y-1.5">
-                {DAILY_RHYTHM.slice(0, 6).map((s) => (
-                  <div key={s.time} className="flex items-center gap-3 rounded-lg border border-white/[0.05] bg-white/[0.025] px-3 py-2">
-                    <span className="w-10 shrink-0 font-mono text-[10.5px] text-ink-500 tabular">{s.time}</span>
+                {DAILY_RHYTHM.slice(0, 6).map((s, i) => (
+                  <div key={s.title} className="flex items-center gap-3 rounded-lg border border-white/[0.05] bg-white/[0.025] px-3 py-2">
+                    <span className="w-6 shrink-0 font-mono text-[10px] text-ink-600 tabular">{String(i + 1).padStart(2, "0")}</span>
                     <span className="min-w-0 flex-1 truncate text-[12px] text-ink-100">{s.title}</span>
+                    <span className="shrink-0 font-mono text-[9.5px] text-ink-600">{s.duration}</span>
                     <span className={cn("shrink-0 text-[10px]", KIND_STYLE[s.kind].tone)}>{KIND_STYLE[s.kind].label}</span>
                   </div>
                 ))}
               </div>
               <div className="mt-3 flex items-center justify-between rounded-lg border border-plasma-400/20 bg-plasma-500/[0.07] px-3 py-2">
-                <span className="text-[11px] text-plasma-200">Homework is published every day at 05:00 IST</span>
+                <span className="text-[11px] text-plasma-200">Homework is published every morning, batch by batch</span>
                 <Link href="/fpm/homework" className="text-[10.5px] text-plasma-300 hover:text-white">Open →</Link>
               </div>
             </div>
@@ -196,6 +197,9 @@ export default function FpmPage() {
                 Nothing here is exotic. The difference between a top-1000 rank and a top-100 rank is almost never
                 a secret technique — it is the number of days on which a student did the boring parts properly.
               </p>
+              <p className="mt-3 text-[11px] leading-relaxed text-ink-500">
+                The order is fixed and public. The clock times belong to your batch and are released when you join.
+              </p>
               <div className="mt-6 space-y-2">
                 {[
                   ["Morning problem", "before anything else"],
@@ -212,15 +216,15 @@ export default function FpmPage() {
             </div>
             <div className="p-6 sm:p-8">
               <div className="space-y-1.5">
-                {DAILY_RHYTHM.map((s) => (
-                  <div key={s.time} className="group rounded-xl border border-white/[0.05] bg-white/[0.02] px-4 py-3 transition-colors hover:border-white/15">
+                {DAILY_RHYTHM.map((s, i) => (
+                  <div key={s.title} className="group rounded-xl border border-white/[0.05] bg-white/[0.02] px-4 py-3 transition-colors hover:border-white/15">
                     <div className="flex items-center gap-3">
-                      <span className="w-11 shrink-0 font-mono text-[11px] text-ink-400 tabular">{s.time}</span>
+                      <span className="w-6 shrink-0 font-mono text-[11px] text-ink-500 tabular">{String(i + 1).padStart(2, "0")}</span>
                       <span className="flex-1 text-[12.5px] font-medium text-ink-100">{s.title}</span>
                       <span className={cn("text-[10px]", KIND_STYLE[s.kind].tone)}>{KIND_STYLE[s.kind].label}</span>
                       <span className="w-14 shrink-0 text-right font-mono text-[10px] text-ink-500">{s.duration}</span>
                     </div>
-                    <p className="mt-1 pl-14 text-[11px] leading-relaxed text-ink-500">{s.detail}</p>
+                    <p className="mt-1 pl-9 text-[11px] leading-relaxed text-ink-500">{s.detail}</p>
                   </div>
                 ))}
               </div>
