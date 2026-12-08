@@ -181,6 +181,21 @@ console.log("\nLibrary, encyclopedia, media");
     soft(`${cells - emptyCells.length}/${cells} chapter×stage quiz cells have a dedicated pool (${emptyCells.length} fall back to neighbouring stages)`);
   } else ok(`every chapter×stage quiz cell has a dedicated pool (${cells})`);
 
+  // The stronger claim: each cell can fill a full 24-question paper from its own
+  // stage, without borrowing from its neighbours.
+  const SETS = await import("../src/lib/sets.ts");
+  const thin = [];
+  for (const c of CHAPTERS) {
+    for (let stage = 4; stage <= 12; stage++) {
+      const set = SETS.buildFromParams({ chapter: c.id, stage: String(stage), n: "24", seed: "gate" });
+      const own = set.questions.filter((q) => q.stage === stage).length;
+      if (own < 24) thin.push(`${c.id}@${stage}=${own}`);
+    }
+  }
+  thin.length
+    ? bad(`chapter×stage cells that cannot fill a 24-question paper from their own stage: ${thin.join(", ")}`)
+    : ok(`all ${cells} chapter×stage cells fill a full 24-question paper from their own stage`);
+
   const noVideo = CHAPTERS.filter((c) => !(V.videosFor(c.id, c.videos) ?? []).length);
   noVideo.length ? soft(`chapters with no curated video: ${noVideo.map((c) => c.id).join(", ")}`) : ok("every chapter has at least one video or verified fallback");
 

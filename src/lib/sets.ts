@@ -21,7 +21,9 @@ export function buildFromParams(p: SetRequest) {
     .filter((id) => Boolean(getChapter(id)));
   const requested = parseInt(p.stage ?? "6", 10) || 6;
   const stage = Math.min(12, Math.max(4, requested));
-  const n = Math.min(60, Math.max(1, parseInt(p.n ?? "10", 10) || 10));
+  // One session is at most 24 questions (~50 min) — and every chapter×stage cell can
+  // fill that from its own pool, which the content gate verifies.
+  const n = Math.min(24, Math.max(1, parseInt(p.n ?? "10", 10) || 10));
   const seed = p.seed ?? "pi";
   const list = ids.length ? ids : ["kinematics-1d"];
   const parsedLimit = parseInt(p.limit ?? "", 10);

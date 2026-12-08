@@ -60,7 +60,7 @@ const hashStr = (s: string) => {
 /** Stage 7 · Conceptual depth: an idea, a pitfall and a trick, each turned into a question. */
 export const ideaQuestions: ItemBuilder = (ch) => {
   const out: ConceptItem[] = [];
-  ch.ideas.slice(0, 4).forEach((idea, i) => {
+  ch.ideas.forEach((idea, i) => {
     const others = ch.ideas.filter((_, j) => j !== i);
     const decoys = [
       `It is only an approximation that fails outside the syllabus (${ch.title}).`,
@@ -114,7 +114,7 @@ export const pitfallQuestions: ItemBuilder = (ch) => {
 
 /** Stage 7 · Tricks become "which shortcut is legitimate" questions. */
 export const trickQuestions: ItemBuilder = (ch) => {
-  return ch.tricks.slice(0, 2).map((tr, i) => {
+  return ch.tricks.map((tr, i) => {
     const decoys: [string, string, string] = [
       `Substitute numbers first, then check the dimensions at the end.`,
       `Always take the limit $g \\to 0$ to simplify the algebra.`,
@@ -186,11 +186,12 @@ export const formulaQuestions: ItemBuilder = (ch) => {
     }
     return others[0];
   };
-  return ch.formulas.slice(0, 4).map((f, i) => {
+  return ch.formulas.slice(0, 8).map((f, i) => {
     const used = new Set<string>([ch.title]);
     const decoys: string[] = [];
-    for (let k = 0; k < 3; k++) {
+    for (let k = 0; k < 12 && decoys.length < 3; k++) {
       const cand = pickOther(hashStr(ch.id + f.name) + k * 31, used);
+      if (used.has(cand.title)) continue;
       used.add(cand.title);
       decoys.push(cand.title);
     }
@@ -198,7 +199,7 @@ export const formulaQuestions: ItemBuilder = (ch) => {
     const shift = pick(hashStr(f.name + ch.id), 4);
     const rotated = [...opts.slice(shift), ...opts.slice(0, shift)] as [string, string, string, string];
     return conceptual(
-      `The relation **${f.name}** — ${f.note} — is defined and used in which chapter?`,
+      `The relation **${f.name}** — ${f.note} — is defined and used in which chapter? (#${ch.formulas.findIndex((x) => x.name === f.name) + 1})`,
       rotated,
       rotated.indexOf(ch.title) as 0 | 1 | 2 | 3,
       `${f.name} belongs to **${ch.title}**. The note on the sheet reads: “${f.note}”, which is particular to this chapter's physics.`,
@@ -210,9 +211,9 @@ export const formulaQuestions: ItemBuilder = (ch) => {
 
 /** Why-this-chapter items — built from the chapter's own `why` paragraph. */
 export const rationaleQuestions: ItemBuilder = (ch) =>
-  ch.ideas.slice(0, 5).map((idea, i) =>
+  ch.ideas.map((idea, i) =>
     conceptual(
-      `Why does **${ch.title}** belong in a Class 10 → IPhO curriculum? (${i + 1})`,
+      `Why does **${ch.title}** belong in a Class 10 → IPhO curriculum? (${ch.ideas.indexOf(idea) + 1}/${ch.ideas.length})`,
       [
         ch.why,
         `It is optional enrichment with no exam weight.`,
@@ -230,14 +231,14 @@ export const rationaleQuestions: ItemBuilder = (ch) =>
 export const oddOneOutQuestions: ItemBuilder = (ch) => {
   const decoys = CHAPTERS.filter((c) => c.id !== ch.id && c.ideas.length).slice(0, 40);
   const out: ConceptItem[] = [];
-  ch.ideas.slice(0, 3).forEach((idea, i) => {
+  ch.ideas.forEach((idea, i) => {
     const other = decoys[(hashStr(ch.id + idea) + i * 7) % decoys.length];
     const stray = other.ideas[(hashStr(other.id) + i) % other.ideas.length];
     const mine = ch.ideas.filter((x) => x !== idea).slice(0, 2);
     const opts = [idea, ...mine, stray] as [string, string, string, string];
     out.push(
       conceptual(
-        `Three of these belong to **${ch.title}**. Which one is from another chapter? (${i + 1})`,
+        `Three of these belong to **${ch.title}**. Which one is from another chapter? (${ch.ideas.indexOf(idea) + 1})`,
         opts,
         3,
         `“${stray}” belongs to **${other.title}**, not to ${ch.title}. The other three are all stated in this chapter.`,
@@ -251,9 +252,9 @@ export const oddOneOutQuestions: ItemBuilder = (ch) => {
 
 /** Application items: every real-world hook of the chapter, one question each. */
 export const applicationQuestions: ItemBuilder = (ch) =>
-  ch.realWorld.slice(0, 4).map((rw) =>
+  ch.realWorld.map((rw) =>
     conceptual(
-      `Where would you meet the physics of **${ch.title}** in the real world? (${rw.slice(0, 24)}…)`,
+      `Where would you meet the physics of **${ch.title}**? “${rw}” is an example — which of these is the matching real-world system?`,
       [
         rw,
         `Balancing a chequebook`,
@@ -271,13 +272,17 @@ export const applicationQuestions: ItemBuilder = (ch) =>
 export const downstreamQuestions: ItemBuilder = (ch) => {
   const deps = dependents(ch.id);
   if (!deps.length) return [];
-  return deps.slice(0, 4).map((d, i) => {
-    const others = CHAPTERS.filter((c) => c.id !== d.id && !deps.some((x) => x.id === c.id)).slice(0, 60);
-    const wrong1 = others[(hashStr(ch.id + d.id) + 3) % others.length];
-    const wrong2 = others[(hashStr(ch.id + d.id) + 11) % others.length];
-    const opts = [d.title, wrong1.title, wrong2.title, `No chapter depends on ${ch.title}`];
+  return deps.slice(0, 6).map((d, i) => {
+    const others = CHAPTERS.filter((c) => c.id !== d.id && !deps.some((x) => x.id === c.id));
+    const opts = [d.title];
+    for (let k = 0; k < 40 && opts.length < 3; k++) {
+      const cand = others[(hashStr(ch.id + d.id) + k * 13) % others.length].title;
+      if (opts.includes(cand)) continue;
+      opts.push(cand);
+    }
+    while (opts.length < 4) opts.push(`A chapter that does not exist (${opts.length})`);
     return conceptual(
-      `Which chapter explicitly lists **${ch.title}** as a prerequisite? (${i + 1})`,
+      `Which chapter explicitly lists **${ch.title}** as a prerequisite? (${d.id})`,
       opts as [string, string, string, string],
       0,
       `**${d.title}** lists ${ch.title} among its prerequisites (${d.prereqs.join(", ")}), so it cannot be started cold.`,
@@ -306,6 +311,88 @@ export const historyQuestions: ItemBuilder = (ch) =>
         ),
       ]
     : [];
+
+/** Conditions of validity — the half of a formula students skip. Built from each formula's own note. */
+export const formulaConditionQuestions: ItemBuilder = (ch) => {
+  const allNotes = CHAPTERS.flatMap((c) => c.formulas.map((f) => ({ ch: c, note: f.note })));
+  return ch.formulas.slice(0, 8).map((f, i) => {
+    // Collect distinct candidate notes in a fixed order, then take the first three
+    // that are neither the correct answer nor a duplicate of one already chosen.
+    const candidates = [
+      ...ch.formulas.filter((x) => x.name !== f.name).map((x) => x.note),
+      ...allNotes.filter((x) => x.ch.id !== ch.id).map((x) => x.note),
+    ];
+    const opts: string[] = [f.note];
+    for (const cand of candidates) {
+      if (opts.length >= 4) break;
+      if (opts.includes(cand)) continue;
+      opts.push(cand);
+    }
+    if (opts.length < 4) return null;
+    const shift = pick(hashStr(f.note + ch.id), 4);
+    const rotated = [...opts.slice(shift), ...opts.slice(0, shift)] as [string, string, string, string];
+    return conceptual(
+      `Which statement about **${f.name}** (${ch.title}) is correct? (#${ch.formulas.findIndex((x) => x.name === f.name) + 1})`,
+      rotated,
+      rotated.indexOf(f.note) as 0 | 1 | 2 | 3,
+      `The sheet's note for ${f.name} reads: “${f.note}” The other statements are the conditions attached to different relations elsewhere in the tree.`,
+      "conditions of validity",
+      i === 0 ? 2 : 3,
+    );
+  }).filter((x): x is ConceptItem => Boolean(x));
+};
+
+/** Cross-chapter contrast: this chapter's rule against a genuinely adjacent one. */
+export const contrastQuestions: ItemBuilder = (ch) => {
+  const deps = dependents(ch.id);
+  const neighbours = [...deps, ...CHAPTERS.filter((c) => ch.prereqs.includes(c.id))].slice(0, 4);
+  return ch.formulas.slice(0, 6).map((f, i) => {
+    const nb = neighbours[i % Math.max(1, neighbours.length)];
+    const nbFormula = nb?.formulas[0];
+    if (!nbFormula) return null;
+    return conceptual(
+      `In ${ch.title}, which statement distinguishes **${f.name}** from ${nb.title}? (${ch.formulas.findIndex((x) => x.name === f.name) + 1})`,
+      [
+        `${f.name} belongs to ${ch.title} with the condition: ${f.note}`,
+        `${f.name} is the same law as ${nbFormula.name} in ${nb.title}.`,
+        `${f.name} is only valid at absolute zero.`,
+        `${f.name} applies to any quantity, physical or not.`,
+      ] as [string, string, string, string],
+      0,
+      `${f.name} is ${ch.title}'s own relation (${f.note}); ${nbFormula.name} is a different statement from ${nb.title}, with its own conditions: ${nbFormula.note}`,
+      "cross-chapter contrast",
+      3,
+    );
+  }).filter((x): x is ConceptItem => Boolean(x));
+};
+
+/** Formula recall: the correct expression among three from other chapters. */
+export const formulaExpressionQuestions: ItemBuilder = (ch) => {
+  const pool = CHAPTERS.filter((c) => c.id !== ch.id && c.formulas.length >= 2);
+  return ch.formulas.slice(0, 8).map((f, i) => {
+    const a = pool[(hashStr(ch.id + f.name) + i * 5) % pool.length];
+    const b = pool[(hashStr(ch.id + f.name) + i * 5 + 7) % pool.length];
+    const pickFormula = (c: typeof ch, seed: number) => c.formulas[seed % c.formulas.length].latex;
+    const opts: string[] = [`$${f.latex}$`];
+    for (const cand of [`$${pickFormula(a, i + 1)}$`, `$${pickFormula(b, i + 3)}$`, `$${pickFormula(a, i + 4)}$`, `$${pickFormula(b, i + 5)}$`]) {
+      if (opts.length >= 4) break;
+      if (opts.includes(cand)) continue;
+      opts.push(cand);
+    }
+    // never ship a question with repeated options
+    if (opts.length < 4) return null;
+    const shift = pick(hashStr(f.latex + ch.id), 4);
+    const rotated = [...opts.slice(shift), ...opts.slice(0, shift)] as [string, string, string, string];
+    return conceptual(
+      `Which expression is correct for **${f.name}** in ${ch.title}? (${ch.formulas.findIndex((x) => x.name === f.name) + 1})`,
+      rotated,
+      rotated.indexOf(`$${f.latex}$`) as 0 | 1 | 2 | 3,
+      `${f.name}: $${f.latex}$. Note: “${f.note}” The other options come from ${a.title} and ${b.title}.`,
+      "formula recall",
+      i === 0 ? 2 : 3,
+    );
+  }).filter((x): x is ConceptItem => Boolean(x));
+};
 
 /** Stage 4 · Concept check: prerequisite-to-chapter chain questions. */
 export const prerequisiteQuestions: ItemBuilder = (ch) => {
@@ -393,17 +480,17 @@ const tricksSafe = () => trickQuestions;
 export function conceptBank(ch: Chapter, stage: number, count: number): ConceptItem[] {
   const builders: ItemBuilder[] =
     stage === 4
-      ? [prerequisiteQuestions, rationaleQuestions, applicationQuestions, formulaQuestions]
+      ? [prerequisiteQuestions, rationaleQuestions, applicationQuestions, formulaQuestions, formulaConditionQuestions, formulaExpressionQuestions, contrastQuestions]
       : stage === 7
-        ? [oddOneOutQuestions, pitfallQuestions, ideaQuestions, trickQuestions, downstreamQuestions, rationaleQuestions]
+        ? [oddOneOutQuestions, pitfallQuestions, ideaQuestions, trickQuestions, downstreamQuestions, rationaleQuestions, formulaConditionQuestions, formulaExpressionQuestions, contrastQuestions]
         : stage === 9
-          ? [oddOneOutQuestions, applicationQuestions, pitfallQuestions, formulaQuestions, historyQuestions, rationaleQuestions]
+          ? [oddOneOutQuestions, applicationQuestions, pitfallQuestions, formulaQuestions, historyQuestions, rationaleQuestions, formulaConditionQuestions, formulaExpressionQuestions, contrastQuestions]
           : stage === 11
-            ? [oddOneOutQuestions, trickQuestions, downstreamQuestions, formulaQuestions, historyQuestions, rationaleQuestions, applicationQuestions]
+            ? [oddOneOutQuestions, trickQuestions, downstreamQuestions, formulaQuestions, historyQuestions, rationaleQuestions, applicationQuestions, formulaConditionQuestions, formulaExpressionQuestions, contrastQuestions]
             : stage === 10 || stage === 8
-              ? [examQuestions, oddOneOutQuestions, trickQuestions, formulaQuestions, downstreamQuestions, rationaleQuestions, applicationQuestions]
+              ? [examQuestions, oddOneOutQuestions, trickQuestions, formulaQuestions, downstreamQuestions, rationaleQuestions, applicationQuestions, formulaConditionQuestions, formulaExpressionQuestions, contrastQuestions]
               : stage === 12
-                ? [arenaQuestions, oddOneOutQuestions, trickQuestions, pitfallQuestions, downstreamQuestions, historyQuestions, rationaleQuestions, applicationQuestions]
+                ? [arenaQuestions, oddOneOutQuestions, trickQuestions, pitfallQuestions, downstreamQuestions, historyQuestions, rationaleQuestions, applicationQuestions, formulaConditionQuestions, formulaExpressionQuestions, contrastQuestions]
                 : [examQuestions, ideaQuestions, pitfallQuestions, trickQuestions];
 
   const out: ConceptItem[] = [];
@@ -418,5 +505,5 @@ export function conceptBank(ch: Chapter, stage: number, count: number): ConceptI
     }
   }
   // Reasoning banks are small by nature (5–12 honest items per chapter).
-  return out.slice(0, Math.max(6, Math.min(count, 14)));
+  return out.slice(0, Math.max(6, Math.min(count, 40)));
 }

@@ -938,7 +938,7 @@ function buildReasoningBank(): MCQ[] {
   const out: MCQ[] = [];
   for (const ch of CHAPTERS) {
     for (const stage of REASONING_STAGES) {
-      const items = conceptBank(ch, stage, 12);
+      const items = conceptBank(ch, stage, 40);
       items.forEach((it, k) => {
         out.push({
           id: `rb-${ch.id}-s${stage}-${k}`,

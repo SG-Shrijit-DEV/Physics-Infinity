@@ -18,6 +18,10 @@ const S = (...stages: number[]) => stages;
 export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
   /* ── Foundations ── */
   "units-dimensions": [
+    { key: "vec_dot", stages: S(5, 6) },
+    { key: "binomial_approx", stages: S(5, 6, 8, 10) },
+    { key: "graph_slope", stages: S(6, 8) },
+    { key: "calc_velocity_from_s", stages: S(8, 10) },
     { key: "dimensional_check", stages: S(4, 5, 8) },
     { key: "percentage_error", stages: S(5, 6, 8) },
     { key: "sci_order_of_magnitude", stages: S(5, 6, 8) },
@@ -25,6 +29,9 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "error-analysis": [
+    { key: "exp_decay_fraction", stages: S(5, 6) },
+    { key: "graph_slope", stages: S(5, 6, 8) },
+    { key: "binomial_approx", stages: S(6, 8) },
     { key: "percentage_error", stages: S(5, 6, 8, 10) },
     { key: "vernier_lc", stages: S(5, 8, 11) },
     { key: "least_squares_slope", stages: S(9, 10, 12) },
@@ -32,6 +39,9 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "math-trigonometry": [
+    { key: "vec_dot", stages: S(5, 6) },
+    { key: "vec_cross_magnitude", stages: S(6, 8) },
+    { key: "calc_definite_integral", stages: S(8, 10) },
     { key: "trig_resultant", stages: S(5, 6, 8) },
     { key: "trig_max_sin", stages: S(6, 8, 10) },
     { key: "trig_height_small_angle", stages: S(5, 6) },
@@ -40,6 +50,9 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "math-coordinate-geometry": [
+    { key: "vec_dot", stages: S(5, 6) },
+    { key: "trig_max_sin", stages: S(6, 8) },
+    { key: "calc_velocity_from_s", stages: S(8, 10) },
     { key: "coord_line_distance", stages: S(5, 6, 8) },
     { key: "coord_slope_perp", stages: S(5, 6, 8) },
     { key: "cg_distance", stages: S(4, 5, 6) },
@@ -47,6 +60,8 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "math-calculus-1": [
+    { key: "calc_definite_integral", stages: S(5, 6, 8) },
+    { key: "vec_dot", stages: S(6) },
     { key: "calc_derivative_velocity", stages: S(5, 6, 8) },
     { key: "calc_velocity_from_s", stages: S(5, 6, 8, 10) },
     { key: "binomial_approx", stages: S(6, 8) },
@@ -54,6 +69,8 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "math-calculus-2": [
+    { key: "exp_decay_fraction", stages: S(6, 8) },
+    { key: "vec_cross_magnitude", stages: S(5, 6) },
     { key: "calc_work_variable", stages: S(5, 6, 8) },
     { key: "calc_integral_area", stages: S(5, 6, 8) },
     { key: "calc_definite_integral", stages: S(5, 6, 8, 10) },
@@ -61,6 +78,8 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   vectors: [
+    { key: "vec_dot", stages: S(4, 5, 6, 8, 10) },
+    { key: "calc_velocity_from_s", stages: S(6, 8) },
     { key: "trig_resultant", stages: S(4, 5, 6, 8) },
     { key: "vec_dot", stages: S(5, 6, 8) },
     { key: "vec_cross_magnitude", stages: S(6, 8, 10) },
@@ -68,6 +87,8 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "graphs-data-analysis": [
+    { key: "linear_expansion", stages: S(5, 6) },
+    { key: "sci_percentage_change", stages: S(4, 5, 6) },
     { key: "graph_slope_value", stages: S(4, 5, 6) },
     { key: "graph_log_slope", stages: S(8, 10) },
     { key: "graph_slope", stages: S(4, 5, 6, 8) },
@@ -75,6 +96,8 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "scientific-notation-approximation": [
+    { key: "exp_decay_fraction", stages: S(4, 5, 6) },
+    { key: "calc_definite_integral", stages: S(6, 8) },
     { key: "sci_order_of_magnitude", stages: S(4, 5, 6) },
     { key: "sci_percentage_change", stages: S(5, 6, 8) },
     { key: "binomial_approx", stages: S(4, 5, 6, 8) },
@@ -82,6 +105,8 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "math-differential-equations": [
+    { key: "calc_definite_integral", stages: S(4, 5, 6) },
+    { key: "shm_velocity_at_x", stages: S(6, 8) },
     { key: "ode_terminal_velocity", stages: S(6, 8, 10) },
     { key: "ode_damped_frequency", stages: S(8, 10, 11) },
     { key: "exp_decay_fraction", stages: S(5, 6, 8) },
@@ -159,6 +184,9 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "orbital_speed", stages: S(5, 6, 8) },
     { key: "escape_velocity", stages: S(4, 5, 6) },
     { key: "satellite_period", stages: S(8, 10, 11) },
+    { key: "gravitation_orbital_period", stages: S(5, 6, 8) },
+    { key: "com_two_particles", stages: S(6) },
+    { key: "power_force_velocity", stages: S(5) },
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   shm: [
@@ -206,6 +234,8 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "surface-tension": [
+    { key: "venturi_drop", stages: S(5) },
+    { key: "pressure_depth", stages: S(5) },
     { key: "capillary_rise", stages: S(4, 5, 6, 8) },
     { key: "excess_pressure_bubble", stages: S(5, 6, 8, 10) },
     { key: "pressure_depth", stages: S(4, 6) },
@@ -271,6 +301,7 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "ohms-law-circuits": [
+    { key: "resistivity_wire", stages: S(4) },
     { key: "emf_internal", stages: S(5, 6, 8) },
     { key: "kirchhoff_parallel_currents", stages: S(5, 6, 8) },
     { key: "power_dissipated", stages: S(6, 8) },
@@ -295,6 +326,7 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "magnetic-materials": [
+    { key: "mutual_inductance", stages: S(5) },
     { key: "solenoid_field", stages: S(4, 5, 6) },
     { key: "biot_savart_wire", stages: S(5, 6, 8) },
     { key: "force_on_wire", stages: S(6, 8, 10) },
@@ -317,6 +349,9 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "em-waves": [
+    { key: "snell_angle", stages: S(6, 8) },
+    { key: "ac_impedance_rl", stages: S(6, 8) },
+    { key: "em_wave_relation", stages: S(8) },
     { key: "em_wave_relation", stages: S(4, 5, 6, 8) },
     { key: "wave_speed", stages: S(4, 5) },
     { key: "lc_resonance", stages: S(6, 8) },
@@ -326,6 +361,8 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
 
   /* ── Optics ── */
   "ray-optics": [
+    { key: "mirror_image_distance", stages: S(8) },
+    { key: "lens_power", stages: S(8) },
     { key: "lens_focal", stages: S(4, 5, 6) },
     { key: "snell_angle", stages: S(4, 5, 6) },
     { key: "critical_angle", stages: S(5, 6, 8) },
@@ -348,6 +385,9 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   polarisation: [
+    { key: "ydse_fringe_width", stages: S(8) },
+    { key: "malus_intensity", stages: S(8) },
+    { key: "snell_angle", stages: S(8) },
     { key: "polarisation_malus", stages: S(4, 5, 6) },
     { key: "malus_intensity", stages: S(5, 6, 8) },
     { key: "critical_angle", stages: S(5, 6) },
@@ -357,6 +397,10 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
 
   /* ── Modern ── */
   photoelectric: [
+    { key: "half_life_fraction", stages: S(8) },
+    { key: "photoelectric_stopping", stages: S(5, 6, 8) },
+    { key: "photon_energy", stages: S(5, 6, 8) },
+    { key: "de_broglie", stages: S(8) },
     { key: "photoelectric", stages: S(4, 5, 6) },
     { key: "photon_energy", stages: S(4, 5, 6) },
     { key: "photoelectric_stopping", stages: S(5, 6, 8) },
@@ -364,7 +408,14 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   atoms: [
+    { key: "photoelectric_stopping", stages: S(8) },
+    { key: "de_broglie", stages: S(5, 6, 8) },
+    { key: "half_life_fraction", stages: S(5, 6) },
+    { key: "hydrogen_photon", stages: S(5, 6, 8) },
+    { key: "bohr_energy_level", stages: S(5, 6) },
+    { key: "photon_energy", stages: S(6, 8) },
     { key: "bohr_energy", stages: S(4, 5, 6) },
+    { key: "atoms_bohr_energy", stages: S(8) },
     { key: "bohr_energy_level", stages: S(5, 6, 8) },
     { key: "hydrogen_photon", stages: S(6, 8, 10) },
     { key: "photoelectric", stages: S(5) },
@@ -395,6 +446,10 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "advanced-electrodynamics": [
+    { key: "ac_impedance_rl", stages: S(8) },
+    { key: "lc_resonance", stages: S(8) },
+    { key: "em_wave_relation", stages: S(8) },
+    { key: "field_between_plates", stages: S(8) },
     { key: "field_between_plates", stages: S(5, 6, 8) },
     { key: "coulomb_force", stages: S(5, 6) },
     { key: "em_wave_relation", stages: S(8, 10, 11) },
@@ -409,6 +464,7 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "problem-solving-masterclass": [
+    { key: "virial_estimate", stages: S(4) },
     { key: "atwood", stages: S(5, 6, 8) },
     { key: "momentum_inelastic", stages: S(6, 8) },
     { key: "virial_estimate", stages: S(8, 10, 11) },
@@ -419,11 +475,16 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
   "olympiad-lab-experiments": [
     { key: "percentage_error", stages: S(4, 5, 6) },
     { key: "vernier_lc", stages: S(4, 5, 6) },
+    { key: "graph_slope", stages: S(8) },
+    { key: "binomial_approx", stages: S(8) },
+    { key: "calc_definite_integral", stages: S(8) },
     { key: "least_squares_slope", stages: S(6, 8, 10, 11) },
     { key: "sci_percentage_change", stages: S(5, 6) },
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "engineering-physics": [
+    { key: "rlc_damping", stages: S(4, 5) },
+    { key: "quality_factor", stages: S(5) },
     { key: "roll_incline", stages: S(5, 6) },
     { key: "rlc_damping", stages: S(5, 6, 8) },
     { key: "quality_factor", stages: S(6, 8, 10) },
@@ -432,6 +493,7 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "lagrangian-mechanics": [
+    { key: "conjugate_momentum", stages: S(4) },
     { key: "lagrangian_energy", stages: S(5, 6, 8) },
     { key: "conjugate_momentum", stages: S(5, 6, 8) },
     { key: "shm_total_energy", stages: S(6, 8) },
@@ -461,7 +523,12 @@ export const CHAPTER_POOLS: Record<string, ChapterGeneratorSpec[]> = {
     { key: "concept", stages: S(4, 7, 9, 11, 12) },
   ],
   "quantum-intro": [
+    { key: "partition_two_level", stages: S(5) },
+    { key: "bohr_energy_level", stages: S(5) },
+    { key: "de_broglie", stages: S(5) },
+    { key: "photon_energy", stages: S(5) },
     { key: "de_broglie", stages: S(4, 5, 6) },
+    { key: "atoms_photon_wavelength", stages: S(5) },
     { key: "photon_energy", stages: S(4, 5, 6) },
     { key: "quantum_well", stages: S(6, 8, 10) },
     { key: "partition_two_level", stages: S(8, 10) },

@@ -109,12 +109,32 @@ function mcqToQuestion(m: MCQ): Question {
 
 /** Build a practice set for a chapter + stage. Deterministic for a given seed. */
 export function buildSet(chapterId: string, stage: number, count = 10, seedStr = "default"): Question[] {
+  const own = ownPool(chapterId, stage, count, seedStr);
+  if (own.length >= count) return own.slice(0, count);
+  // Top up with neighbouring stages, but only when this stage's own pool is
+  // exhausted — and keep the stage's own questions first.
+  const out = [...own];
+  for (const s of [4, 5, 6, 8, 9, 10, 11, 12].filter((x) => x !== stage)) {
+    if (out.length >= count) break;
+    for (const q of ownPool(chapterId, s, count, seedStr + s)) {
+      if (out.length >= count) break;
+      if (out.some((x) => x.stem === q.stem)) continue;
+      out.push(q);
+    }
+  }
+  return out.slice(0, count);
+}
+
+function ownPool(chapterId: string, stage: number, count = 10, seedStr = "default"): Question[] {
   const out: Question[] = [];
   const curated = mcqsFor(chapterId, stage).map(mcqToQuestion);
   // curated first, then generated
   const gens = generatorsFor(chapterId, stage);
   // When a stage has no numeric generators at all (the reasoning stages), the
   // concept bank *is* the pool, so take all of it instead of a 40% slice.
+  // No numeric generators (the reasoning stages) → the concept bank is the whole
+  // pool, so take as much of it as the request needs. With generators, a 40% slice
+  // keeps the mix roughly 60/40 numerical-to-conceptual.
   const curatedQuota = gens.length ? Math.ceil(count * 0.4) : count;
   // Reasoning-bank items can share a stem with different options; a set must never
   // show the same wording twice, so dedupe on the stem as we go.
@@ -138,9 +158,13 @@ export function buildSet(chapterId: string, stage: number, count = 10, seedStr =
     guard++;
   }
 
-  // top up with curated from any stage of this chapter
+  // Top up with curated items from the closest neighbouring stages first, so a
+  // stage-7 session falls back to stages 6 and 8 before it reaches stage 4.
   if (out.length < count) {
-    for (const m of mcqsFor(chapterId)) {
+    const byCloseness = [...mcqsFor(chapterId)].sort(
+      (a, b) => Math.abs(a.stage - stage) - Math.abs(b.stage - stage) || a.stage - b.stage,
+    );
+    for (const m of byCloseness) {
       if (out.length >= count) break;
       const q = mcqToQuestion(m);
       if (!out.some((x) => x.stem === q.stem)) out.push(q);
