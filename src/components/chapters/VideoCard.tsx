@@ -44,7 +44,7 @@ export function VideoCard({ v, chapterId, index }: { v: ChapterVideo; chapterId:
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
-              alt=""
+              alt={`${v.title} — ${v.channel}`}
               loading="lazy"
               className="h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100"
             />

@@ -5,7 +5,9 @@ A complete physics learning universe — Class 10 through IPhO — built as one 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm run build   # 176 prerendered pages
+npm run build   # 177 prerendered pages
+npm run check   # content + planner integrity gate
+npm run verify  # check + typecheck + lint + build
 ```
 
 ## The map
@@ -25,6 +27,7 @@ npm run build   # 176 prerendered pages
 | Search | `/search` | One index across chapters, concepts, formulas, books, simulations and roadmaps; supports `/search?q=` |
 | Encyclopedia | `/encyclopedia` | 50 entries on the ideas underneath the syllabus, each cross-linked to the chapters it explains |
 | Olympiad lab | `/olympiad` | NSEP→IPhO pathway, experimental physics, error budgets |
+| Offline | `/offline`, `/sw.js` | Runtime cache: pages you have opened stay readable with no network; a quiet banner says so |
 | Student | `/dashboard`, `/dashboard/mistakes`, `/dashboard/achievements`, `/arena` | Mastery, readiness, mistake notebook, ranks, weekly league |
 | Admin | `/admin` | Content coverage matrix and inventory (noindex) |
 
@@ -34,6 +37,7 @@ npm run build   # 176 prerendered pages
 - **No public schedules.** FPM batch timings are members-only; non-members see the shape of the week (`BatchGate`, `SchedulePanel`) but never the clock. `/fpm/schedule` is `noindex`.
 - **The tutor never answers.** `src/lib/coach.ts` reads each chapter's ideas/pitfalls/tricks and returns one Socratic move at a time. It runs locally — no query leaves the device.
 - **Timed means timed.** A paper started with `mode=timed&limit=<minutes>` counts down, turns red under a minute and closes itself at zero, leaving the unattempted questions marked on the result screen.
+- **Offline is a first-class state.** A service worker caches visited pages and hashed assets; `/offline` explains what still works, and the app never pretends a failed request is a broken page.
 - **Progress is local-first.** `LearnerProvider` + `localStorage` (`physics-infinity:learner:v1`), so the whole platform works offline after first load with no sign-up.
 
 ## Architecture
