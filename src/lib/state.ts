@@ -44,6 +44,8 @@ export interface LearnerState {
   revision: Record<string, number>; // chapterId -> next due timestamp
   /** how many times a chapter has been through the revision ladder */
   reps: Record<string, number>;
+  /** ISO week key (e.g. "2026-W49") -> XP earned in that week */
+  weeklyXp: Record<string, number>;
   examDate?: string;
   classroom?: string;
   hoursPerWeek?: number;
@@ -67,6 +69,7 @@ export const DEFAULT_STATE: LearnerState = {
   notes: {},
   revision: {},
   reps: {},
+  weeklyXp: {},
 };
 
 export function loadState(): LearnerState {
@@ -89,6 +92,56 @@ export function saveState(s: LearnerState) {
   } catch {
     /* quota — ignore */
   }
+}
+
+/** XP for a single attempt — later stages are worth more, as the arena promises. */
+export function xpForAttempt(stage: number, correct: boolean) {
+  const base = Math.round(6 + Math.min(12, Math.max(4, stage)) * 1.4);
+  return correct ? base : Math.max(2, Math.round(base * 0.25));
+}
+
+/** Completion bonus for a finished set, scaled by the stage it was drawn from. */
+export function xpForSet(stage: number, correct: number, answered: number) {
+  const stageBonus = Math.round(Math.min(12, Math.max(4, stage)) * 1.5);
+  return 20 + correct * 5 + Math.max(0, answered - correct) * 1 + stageBonus;
+}
+
+/** Monday-anchored ISO week key, matching the arena's Monday reset. */
+export function weekKey(d = new Date()) {
+  const t = new Date(d.getTime());
+  const day = (t.getDay() + 6) % 7; // Monday = 0
+  t.setDate(t.getDate() - day);
+  t.setHours(0, 0, 0, 0);
+  // ISO-8601 week number
+  const start = new Date(t.getFullYear(), 0, 4);
+  const startDay = (start.getDay() + 6) % 7;
+  start.setDate(start.getDate() - startDay);
+  const wk = 1 + Math.round((t.getTime() - start.getTime()) / (7 * 864e5));
+  return `${t.getFullYear()}-W${String(wk).padStart(2, "0")}`;
+}
+
+/** Award XP and record it against the current week for the league. */
+export function addXp(s: LearnerState, amount: number) {
+  s.xp = Math.max(0, s.xp + amount);
+  if (amount <= 0) return;
+  s.weeklyXp ??= {};
+  const k = weekKey();
+  s.weeklyXp[k] = (s.weeklyXp[k] ?? 0) + amount;
+  // keep eight weeks of history, no more
+  const keys = Object.keys(s.weeklyXp).sort();
+  while (keys.length > 8) {
+    const old = keys.shift();
+    if (old) delete s.weeklyXp[old];
+  }
+}
+
+export function xpThisWeek(s: LearnerState) {
+  return s.weeklyXp?.[weekKey()] ?? 0;
+}
+
+export function weeklyHistory(s: LearnerState) {
+  const keys = Object.keys(s.weeklyXp ?? {}).sort();
+  return keys.map((k) => ({ key: k, xp: s.weeklyXp[k] }));
 }
 
 export function xpForLevel(level: number) {

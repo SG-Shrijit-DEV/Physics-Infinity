@@ -9,7 +9,7 @@ import { Chip, Progress } from "@/components/ui/Primitives";
 import { Btn, BtnLink } from "@/components/ui/Button";
 import { useLearner } from "@/components/providers/LearnerProvider";
 import { cn } from "@/lib/cn";
-import { scheduleRevision } from "@/lib/state";
+import { scheduleRevision, xpForAttempt, xpForSet } from "@/lib/state";
 
 interface Props {
   title: string;
@@ -74,7 +74,7 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
         source: q.source,
       });
       if (s.attempts.length > 1200) s.attempts = s.attempts.slice(-900);
-      s.xp += correct ? 12 : 3;
+      s.xp += xpForAttempt(q.stage, correct);
       const ch = (s.chapters[q.chapterId] ??= { stagesDone: [], videoWatched: 0, confidence: 0 });
       if (correct && !ch.stagesDone.includes(q.stage)) {
         const stageSeen = s.attempts.filter((a) => a.chapterId === q.chapterId && a.stage === q.stage);
@@ -94,7 +94,7 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
     // when at least three questions in it were answered correctly.
     const ok = answers.filter((a) => a.correct).length;
     update((s) => {
-      s.xp += 40;
+      s.xp += xpForSet(stage ?? q.stage, ok, answers.length);
       if (chapterId) {
         const p = (s.chapters[chapterId] ??= { stagesDone: [], videoWatched: 0, confidence: 0 });
         if (stage && ok >= 3 && !p.stagesDone.includes(stage)) p.stagesDone.push(stage);
@@ -181,7 +181,7 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
 
           <div className="mt-8 grid gap-3 text-left sm:grid-cols-3">
             {[
-              ["XP earned", `+${correctCount * 12 + (answers.length - correctCount) * 3 + 40}`],
+              ["XP earned", `+${answers.reduce((sum, a) => sum + xpForAttempt(a.q.stage, a.correct), 0) + xpForSet(stage ?? 6, correctCount, answers.length)}`],
               ["Accuracy", `${accuracy}%`],
               ["Time per question", `${answers.length ? Math.round(elapsed / answers.length) : 0}s`],
             ].map(([k, v]) => (

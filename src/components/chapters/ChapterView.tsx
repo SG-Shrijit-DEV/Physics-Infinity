@@ -19,7 +19,7 @@ import { Tex, RichTex } from "@/components/ui/Tex";
 import { VideoCard } from "./VideoCard";
 import { ChapterNotes } from "./ChapterNotes";
 import { useLearner } from "@/components/providers/LearnerProvider";
-import { chapterPct } from "@/lib/state";
+import { chapterPct, addXp } from "@/lib/state";
 import { cn, fmtMinutes } from "@/lib/cn";
 import { generatorsFor } from "@/data/questions/generators";
 import { mcqsFor } from "@/data/questions/mcqs";
@@ -72,7 +72,7 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
       const p = (st.chapters[ch.id] ??= { stagesDone: [], videoWatched: 0, confidence: 0, lastVisit: Date.now() });
       if (!p.stagesDone.includes(n)) {
         p.stagesDone.push(n);
-        st.xp += 25;
+        addXp(st, 25);
       }
       p.lastVisit = Date.now();
     });

@@ -10,6 +10,7 @@ import { getHomework, recentDays, KIND_META, type HomeworkTask } from "@/data/ho
 import { chapter as getChapter } from "@/data/curriculum";
 import { Chip, Progress, Card } from "@/components/ui/Primitives";
 import { useLearner } from "@/components/providers/LearnerProvider";
+import { addXp } from "@/lib/state";
 import { cn, dayKey } from "@/lib/cn";
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -31,10 +32,10 @@ export function HomeworkBoard() {
       const cur = s.homework[t.id];
       if (cur?.done) {
         s.homework[t.id] = { done: false };
-        s.xp = Math.max(0, s.xp - t.xp);
+        addXp(s, -t.xp);
       } else {
         s.homework[t.id] = { done: true, submittedAt: Date.now() };
-        s.xp += t.xp;
+        addXp(s, t.xp);
       }
     });
   }

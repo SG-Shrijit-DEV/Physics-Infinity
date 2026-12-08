@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { NotebookPen, Check, Trash2, Download } from "lucide-react";
 import { useLearner } from "@/components/providers/LearnerProvider";
 import { cn } from "@/lib/cn";
+import { addXp } from "@/lib/state";
 
 const PROMPTS = [
   "In one sentence, what is this chapter actually about?",
@@ -29,7 +30,7 @@ export function ChapterNotes({ chapterId, title }: { chapterId: string; title: s
     update((s) => {
       if (text.trim()) s.notes[chapterId] = text;
       else delete s.notes[chapterId];
-      if (text.trim()) s.xp += 5;
+      if (text.trim()) addXp(s, 5);
     });
     setSaved(true);
     setTimeout(() => setSaved(false), 1800);

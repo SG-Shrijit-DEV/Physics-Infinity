@@ -209,7 +209,7 @@ export function PracticeBuilder({ initialChapter, initialStage }: { initialChapt
 
         <div className="grid grid-cols-3 gap-2">
           {[
-            { icon: Trophy, k: "XP", v: "+12 / correct" },
+            { icon: Trophy, k: "XP", v: "stage-scaled" },
             { icon: Shuffle, k: "Variants", v: "fresh each run" },
             { icon: ArrowRight, k: "Feedback", v: "instant" },
           ].map(({ icon: Icon, k, v }) => (

@@ -3,19 +3,23 @@
 import { useMemo } from "react";
 import { Flame, Trophy, TrendingUp, TrendingDown, Minus, Crown } from "lucide-react";
 import { useLearner } from "@/components/providers/LearnerProvider";
-import { RIVALS, leagueFor, TIER_STYLE } from "@/data/rivals";
-import { levelOf, rankOf } from "@/lib/state";
+import { RIVALS, leagueFor, TIER_STYLE, weeklyXpFor } from "@/data/rivals";
+import { levelOf, rankOf, weekKey, xpThisWeek, weeklyHistory } from "@/lib/state";
 import { Card, Chip, Progress } from "@/components/ui/Primitives";
 import { cn } from "@/lib/cn";
 
 export function ArenaBoard() {
   const { state, ready } = useLearner();
 
+  const wk = weekKey();
+  const weekXp = xpThisWeek(state);
+  const history = weeklyHistory(state);
+
   const rows = useMemo(() => {
     const me = {
       name: state.name || "You",
       city: "—",
-      xp: state.xp,
+      xp: weekXp,
       streak: state.streak,
       accuracy: state.attempts.length
         ? Math.round((state.attempts.filter((a) => a.correct).length / state.attempts.length) * 100)
@@ -24,8 +28,8 @@ export function ArenaBoard() {
       badge: rankOf(levelOf(state.xp).level).name,
       me: true,
     };
-    return [...RIVALS.map((r) => ({ ...r, me: false })), me].sort((a, b) => b.xp - a.xp);
-  }, [state.name, state.xp, state.streak, state.attempts, state.track]);
+    return [...RIVALS.map((r) => ({ ...r, xp: weeklyXpFor(r, wk), me: false })), me].sort((a, b) => b.xp - a.xp);
+  }, [state.name, weekXp, state.streak, state.attempts, state.track, state.xp, wk]);
 
   const myIndex = rows.findIndex((r) => r.me);
   const tier = leagueFor(state.xp);
@@ -94,7 +98,7 @@ export function ArenaBoard() {
 
       <div className="space-y-3">
         <Card className={cn("p-5", tierStyle.ring)}>
-          <div className="text-[10px] uppercase tracking-wider text-ink-500">Your standing</div>
+          <div className="text-[10px] uppercase tracking-wider text-ink-500">Your standing this week</div>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="display text-3xl text-white">#{myIndex + 1}</span>
             <span className="text-[11px] text-ink-500">of {rows.length} shown</span>
@@ -114,8 +118,8 @@ export function ArenaBoard() {
 
           <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/[0.06] pt-3 text-center">
             {[
-              [state.xp.toLocaleString(), "XP"],
-              [String(state.streak), "streak"],
+              [weekXp.toLocaleString(), "week XP"],
+              [state.xp.toLocaleString(), "total XP"],
               [`${rows[myIndex]?.accuracy ?? 0}%`, "accuracy"],
             ].map(([v, k]) => (
               <div key={k}>
@@ -135,6 +139,34 @@ export function ArenaBoard() {
             <li>• Five consecutive active days protects your week from relegation.</li>
             <li>• Streak freezes cannot be bought — they are earned at 30-day milestones.</li>
           </ul>
+        </Card>
+
+        <Card className="p-5">
+          <div className="flex items-center justify-between">
+            <div className="text-[11px] font-medium text-ink-200">Weekly XP</div>
+            <span className="font-mono text-[10px] text-ink-500">{history.length ? `${history.length} wk` : "no history"}</span>
+          </div>
+          {history.length === 0 ? (
+            <p className="mt-2 text-[10.5px] leading-relaxed text-ink-500">
+              Solve anything this week and the last eight weeks will be charted here.
+            </p>
+          ) : (
+            <div className="mt-3 flex h-16 items-end gap-1.5">
+              {history.map((h) => {
+                const max = Math.max(...history.map((x) => x.xp), 1);
+                return (
+                  <div key={h.key} className="flex flex-1 flex-col items-center gap-1">
+                    <div
+                      className={cn("w-full rounded-t bg-plasma-400/70", h.key === wk && "bg-photon-400/80")}
+                      style={{ height: `${Math.max(3, (h.xp / max) * 52)}px` }}
+                      title={`${h.key}: ${h.xp} XP`}
+                    />
+                    <span className="font-mono text-[8px] text-ink-600">{h.key.slice(5)}</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </Card>
 
         <Card className="p-5">

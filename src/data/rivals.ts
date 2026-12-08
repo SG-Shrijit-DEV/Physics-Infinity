@@ -37,6 +37,21 @@ export const RIVALS: Rival[] = [
   { name: "Shaurya Jain", city: "Jodhpur", xp: 1840, streak: 8, accuracy: 58, batch: "Class 10", badge: "Apprentice" },
 ];
 
+/** A deterministic weekly XP total for each rival, so the league board resets on Mondays
+    while staying identical for every render inside the same week. */
+export function weeklyXpFor(rival: Rival, weekKey: string) {
+  let h = 2166136261;
+  const k = rival.name + weekKey;
+  for (let i = 0; i < k.length; i++) {
+    h ^= k.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  const spread = (h >>> 0) % 1000;
+  // Rivals at the top of the all-time board stay strong, but nobody is unreachable in a week.
+  const skill = 320 + (rival.accuracy - 55) * 14;
+  return Math.round(skill + spread * 0.9);
+}
+
 /** Weekly league: eight competitors including the learner, promoted/relegated each week. */
 export function leagueFor(xp: number) {
   const tier =

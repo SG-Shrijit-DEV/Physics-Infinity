@@ -7,6 +7,7 @@ import { CLASSROOMS } from "@/data/fpm";
 import { Btn } from "@/components/ui/Button";
 import { Chip, TONE_TEXT, Card } from "@/components/ui/Primitives";
 import { useLearner } from "@/components/providers/LearnerProvider";
+import { addXp } from "@/lib/state";
 import { cn } from "@/lib/cn";
 
 const GOALS = [
@@ -42,7 +43,7 @@ export function EnrollWizard() {
       s.joinedAt = Date.now();
       s.classroom = classroom?.slug;
       s.hoursPerWeek = hours === "full" ? 6 : hours === "serious" ? 4 : 2;
-      s.xp = Math.max(s.xp, 25);
+      if (s.xp < 25) addXp(s, 25 - s.xp);
     });
     setDone(true);
   }

@@ -5,6 +5,7 @@ import { Play, ExternalLink } from "lucide-react";
 import type { ChapterVideo } from "@/data/curriculum/types";
 import { Chip } from "@/components/ui/Primitives";
 import { useLearner } from "@/components/providers/LearnerProvider";
+import { addXp } from "@/lib/state";
 import { cn } from "@/lib/cn";
 
 const KIND_TONE = { beginner: "gluon", jee: "plasma", olympiad: "tachyon", university: "quark" } as const;
@@ -22,7 +23,7 @@ export function VideoCard({ v, chapterId, index }: { v: ChapterVideo; chapterId:
         s.videosSeen.push(v.id);
         const p = (s.chapters[chapterId] ??= { stagesDone: [], videoWatched: 0, confidence: 0 });
         p.videoWatched = Math.min(4, p.videoWatched + 1);
-        s.xp += 15;
+        addXp(s, 15);
       });
     }
   }
