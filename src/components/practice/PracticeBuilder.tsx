@@ -9,7 +9,7 @@ import { Chip, Card } from "@/components/ui/Primitives";
 import { Btn } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
-const LENGTHS = [5, 10, 15, 25, 40];
+const LENGTHS = [5, 10, 15, 24];
 
 export function PracticeBuilder({ initialChapter, initialStage }: { initialChapter?: string; initialStage?: number }) {
   const router = useRouter();

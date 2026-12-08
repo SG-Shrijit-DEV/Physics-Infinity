@@ -730,14 +730,14 @@ function PracticePanel({ ch, stage }: { ch: Chapter; stage: number }) {
             <div className="mt-0.5 text-[10.5px] text-ink-500">10 questions · ~15 min</div>
           </Link>
           <Link
-            href={`/practice/run?chapter=${ch.id}&stage=${stage}&n=25&seed=deep`}
+            href={`/practice/run?chapter=${ch.id}&stage=${stage}&n=24&seed=deep`}
             className="group rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 transition-colors hover:border-white/25 hover:bg-white/[0.07]"
           >
             <div className="flex items-center justify-between">
               <span className="text-[12px] font-medium text-white">Full session</span>
               <ArrowRight className="h-3 w-3 text-ink-400 transition-transform group-hover:translate-x-0.5" />
             </div>
-            <div className="mt-0.5 text-[10.5px] text-ink-500">25 questions · ~45 min</div>
+            <div className="mt-0.5 text-[10.5px] text-ink-500">24 questions · ~45 min</div>
           </Link>
           <Link
             href={`/practice/run?chapter=${ch.id}&stage=${stage}&n=15&mode=timed&limit=30&seed=exam`}

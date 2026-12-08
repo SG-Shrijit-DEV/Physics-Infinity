@@ -126,7 +126,7 @@ export function getHomework(dateStr = dayKey()): DailyHomework {
         title: `Weekly test — ${ch1.title} + ${partner.title}`,
         detail: "Timed, closed-book, 90 minutes. Submit before checking any solution.",
         chapterId: ch1.id,
-        href: `/practice/run?chapters=${ch1.id},${partner.id}&stage=10&n=25&mode=timed&limit=90&seed=${dateStr}`,
+        href: `/practice/run?chapters=${ch1.id},${partner.id}&stage=10&n=24&mode=timed&limit=90&seed=${dateStr}`,
         estimate: 90,
         xp: 120,
       },
