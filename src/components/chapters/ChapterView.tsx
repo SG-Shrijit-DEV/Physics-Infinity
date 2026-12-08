@@ -119,7 +119,7 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
             <Progress value={pct} className="mt-3" height={6} />
             <div className="mt-3 flex items-center justify-between text-[11px] text-ink-400">
               <span>{done.length} / 12 stages</span>
-              <span>{prog?.videoWatched ?? 0} / {ch.videos?.length ?? 4} lectures</span>
+              <span>{Math.min(prog?.videoWatched ?? 0, vids.length)} / {vids.length} lectures</span>
             </div>
             <div className="mt-4 grid grid-cols-6 gap-1">
               {Array.from({ length: 12 }).map((_, i) => (
@@ -547,7 +547,7 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
               <Row k="Formulas" v={String(ch.formulas.length)} />
               <Row k="Pitfalls" v={String(ch.pitfalls.length)} />
               <Row k="Tricks" v={String(ch.tricks.length)} />
-              <Row k="Lectures" v={String(ch.videos?.length ?? 0)} />
+              <Row k="Lectures" v={String(vids.length)} />
               <Row k="Question stages" v="9" />
             </div>
           </Card>
