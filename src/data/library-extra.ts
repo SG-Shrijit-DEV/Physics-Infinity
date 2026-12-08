@@ -141,7 +141,7 @@ export const BOOKS_EXTRA: Book[] = [
     source: "Physics Galaxy (free resources)",
     url: "https://www.physicsgalaxy.com/",
     blurb:
-      "Free chapter-wise concept maps, revision checklists and illustrated solution playlists for JEE Advanced, used by hundreds of thousands of students.",
+      "Free chapter-wise concept maps, revision checklists and illustrated solution playlists for JEE Advanced.",
     tags: ["revision", "jee advanced", "concept maps"],
     pdf: false,
     free: true,
