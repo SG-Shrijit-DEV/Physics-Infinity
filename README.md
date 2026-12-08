@@ -6,7 +6,7 @@ A complete physics learning universe — Class 10 through IPhO — built as one 
 npm install
 npm run dev     # http://localhost:3000
 npm run build   # 177 prerendered pages
-npm test        # 27-assertion test suite (determinism, answer keys, coverage, planner, tutor)
+npm test        # 31-assertion test suite (determinism, answer keys, coverage, planner, tutor)
 npm run check   # content + planner integrity gate (44 checks)
 npm run verify  # check + test + typecheck + lint + build
 ```
@@ -70,7 +70,7 @@ Design system lives in `src/app/globals.css` (`@theme inline`): ink-950 `#05060a
 - Numerical questions are generated parametrically with a seed, so `?seed=` reproduces a set exactly and every answer is computed rather than transcribed.
 - Every question count shown in the UI is measured, not estimated. `totalReachableQuestions()` builds the largest set the runner can ask for (24) in every one of the 549 chapter × quiz-stage cells and counts distinct stems; the footer's "graded problems" figure adds the 24-seed parametric headroom of each numeric generator. Both are recomputed at build time: **52,956** graded problems, of which **39,415** are distinct stems before seeding.
 - All 549 quiz cells have their own pool and can fill a full 24-question paper from their own stage — the content gate fails the build if any cell cannot. Pools are built from **163 distinct generator keys**: a new batch of ~60 physics-specific generators (`numericals-a/b/c.ts`) covering everything from capillary rise to cyclotron radii, wired per chapter by what the chapter actually teaches.
-- All nine quiz stages carry a reasoning bank generated from the chapter itself — assertion–reason pairs, odd-one-out across chapters, formula ownership, formula recall and expression recall, conditions of validity, dependency chains, applications and history — **13,411 items**, each with a written explanation, no repeated wording inside a bank, and answer positions decorrelated so position 1 is not a shortcut (checked: 0 = 24.2%, 1 = 25.7%, 2 = 25.1%, 3 = 25.0%).
+- All nine quiz stages carry a reasoning bank generated from the chapter itself — assertion–reason pairs, odd-one-out across chapters, formula ownership, formula recall and expression recall, conditions of validity, dependency chains, applications and history — **13,236 items**, each with a written explanation, no repeated wording inside a bank, and answer positions decorrelated so position 1 is not a shortcut (checked across all 13,510 curated items: 0 = 24.9%, 1 = 26.3%, 2 = 24.1%, 3 = 24.7%).
 
 - Only free, legally linkable sources are listed in `/library`; the copyright note on the browser makes that explicit.
 
@@ -82,6 +82,6 @@ Honest list of what is not finished; the content gate (`npm run check`) prints t
 - **Question counts are lower bounds.** The footer figure (52,956) counts the largest set the runner can build per cell plus parametric headroom; it is a floor, not a total, because seeds are unbounded. Per-stage labels on chapter pages quote the measured distinct stems for that stage across the tree.
 - **Most reasoning items are templated, not hand-authored.** They are true by construction (quoted from each chapter's own ideas, pitfalls, tricks, formulas or dependency edges), but the phrasing comes from a handful of stems per builder: 13,236 of the 13,510 curated questions come from the bank, against **274 written by hand**. The bespoke set covers all 61 chapters: 84 stage-7 depth items, 16 quantitative stage-8 items for the chapters that needed them, and the original items spread over stages 4–12. Hand-written items always sort first in a set.
 - **Video coverage.** All 61 chapters now map to at least one lecture, including MIT OpenCourseWare / Stanford recordings for the five advanced chapters that previously had none. Each of those five currently has one to two verified lectures rather than the usual four tracks, so the "4 lectures" expectation only holds for the introductory chapters.
-- **Single seed per generator sample.** Set contents change with `?seed=`, but the pools above are measured with one seed; treat ~29.5k as a floor.
+- **Single seed per generator sample.** Set contents change with `?seed=`, but the pools above are measured with one seed; treat ~39.4k measured stems as a floor.
 - **No backend of any kind.** Progress, notes and enrolment live in `localStorage`; `/fpm/enroll` is a demo and takes no payment. The leaderboard's other 24 rows are deterministic training partners, labelled as such on `/arena`.
-- **Browser tests are absent.** `npm test` covers the model deterministically (27 assertions: seed reproducibility, answer keys, distractor quality, cell coverage, URL clamping, learner maths, curriculum acyclicity, planner budgets, tutor behaviour). There is no DOM/e2e layer because Playwright cannot be installed in this environment, so rendering is checked with an HTML route sweep instead.
+- **Browser tests are absent.** `npm test` covers the model deterministically (31 assertions: seed reproducibility, answer keys, solution-statement integrity, odd-one-out and assertion–reason integrity, cell coverage, URL clamping, learner maths, curriculum acyclicity, planner budgets, tutor behaviour). There is no DOM/e2e layer because Playwright cannot be installed in this environment, so rendering is checked with an HTML route sweep instead.
