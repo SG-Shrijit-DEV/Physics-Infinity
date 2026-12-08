@@ -183,6 +183,16 @@ console.log("\nLibrary, encyclopedia, media");
   const dupR = roadmapSlugs.filter((v, i) => roadmapSlugs.indexOf(v) !== i);
   dupR.length ? bad(`duplicate roadmap slugs: ${[...new Set(dupR)].join(", ")}`) : ok(`${roadmapSlugs.length} roadmaps, slugs unique`);
 
+  const roadmapChapters = new Set(R.ROADMAPS.flatMap((r) => r.milestones.flatMap((m) => m.chapterIds)));
+  const noRoadmap = CHAPTERS.filter((c) => !roadmapChapters.has(c.id));
+  noRoadmap.length ? bad(`chapters on no roadmap: ${noRoadmap.map((c) => c.id).join(", ")}`) : ok("every chapter appears on at least one roadmap");
+
+  const badRoadmapCh = R.ROADMAPS.flatMap((r) => r.milestones.flatMap((m) => m.chapterIds.filter((id) => !CHAPTER_MAP[id]).map((id) => `${r.slug}→${id}`)));
+  badRoadmapCh.length ? bad(`roadmap milestones referencing unknown chapters: ${badRoadmapCh.join(", ")}`) : ok("all roadmap milestones resolve");
+
+  const emptyMilestone = R.ROADMAPS.flatMap((r) => r.milestones.filter((m) => m.chapterIds.length === 0).map((m) => `${r.slug}:${m.label}`));
+  emptyMilestone.length ? soft(`empty roadmap milestones: ${emptyMilestone.join(", ")}`) : ok("no empty milestones");
+
   const badRival = RI.RIVALS.filter((r) => !(r.xp > 0 && r.accuracy > 0 && r.accuracy <= 100));
   badRival.length ? bad(`implausible rival rows: ${badRival.map((r) => r.name).join(", ")}`) : ok(`${RI.RIVALS.length} league rivals look sane`);
 }
