@@ -27,6 +27,27 @@ export default function AdminPage() {
   const generatorKeys = Object.values(CHAPTER_GENERATORS).reduce((s, v) => s + v.length, 0);
   const totalFormulas = CHAPTERS.reduce((s, c) => s + c.formulas.length, 0);
   const withDeepDive = CHAPTERS.filter((c) => c.deepDive).length;
+  const withConcept = CHAPTERS.filter((c) => ENTRIES.some((e) => e.chapterIds.includes(c.id)));
+  const withGenerators = CHAPTERS.filter((c) => (CHAPTER_GENERATORS[c.id]?.length ?? 0) > 0);
+  // mirror of the CI gate in scripts/check-content.mjs
+  const cycles: string[][] = [];
+  {
+    const state = new Map<string, number>();
+    const stack: string[] = [];
+    const visit = (id: string) => {
+      if (state.get(id) === 2) return;
+      if (state.get(id) === 1) {
+        cycles.push([...stack.slice(stack.indexOf(id)), id]);
+        return;
+      }
+      state.set(id, 1);
+      stack.push(id);
+      for (const p of CHAPTERS.find((c) => c.id === id)?.prereqs ?? []) if (CHAPTERS.some((c) => c.id === p)) visit(p);
+      stack.pop();
+      state.set(id, 2);
+    };
+    CHAPTERS.forEach((c) => visit(c.id));
+  }
 
   const coverage = DOMAINS.map((d) => {
     const chs = CHAPTERS.filter((c) => c.domain === d.id);
@@ -108,9 +129,10 @@ export default function AdminPage() {
               {[
                 ["Chapters with video", `${withVideos.length}/${CHAPTERS.length}`, withVideos.length === CHAPTERS.length],
                 ["Chapters with deep dive", `${withDeepDive}/${CHAPTERS.length}`, withDeepDive === CHAPTERS.length],
-                ["Chapters with pitfalls", `${CHAPTERS.filter((c) => c.pitfalls.length > 0).length}/${CHAPTERS.length}`, CHAPTERS.every((c) => c.pitfalls.length > 0)],
-                ["Chapters with tricks", `${CHAPTERS.filter((c) => c.tricks.length > 0).length}/${CHAPTERS.length}`, CHAPTERS.every((c) => c.tricks.length > 0)],
                 ["Prerequisite edges", String(CHAPTERS.reduce((s, c) => s + c.prereqs.length, 0)), true],
+                ["Prerequisite cycles", String(cycles.length), cycles.length === 0],
+                ["Chapters with concept entry", `${withConcept.length}/${CHAPTERS.length}`, withConcept.length === CHAPTERS.length],
+                ["Chapters with generators", `${withGenerators.length}/${CHAPTERS.length}`, withGenerators.length === CHAPTERS.length],
                 ["Chapters with ≥3 pitfalls", `${CHAPTERS.filter((c) => c.pitfalls.length >= 3).length}/${CHAPTERS.length}`, CHAPTERS.every((c) => c.pitfalls.length >= 3)],
                 ["Chapters with ≥4 formulas", `${CHAPTERS.filter((c) => c.formulas.length >= 4).length}/${CHAPTERS.length}`, CHAPTERS.every((c) => c.formulas.length >= 4)],
                 ["Curated MCQs", String(MCQS.length), true],
