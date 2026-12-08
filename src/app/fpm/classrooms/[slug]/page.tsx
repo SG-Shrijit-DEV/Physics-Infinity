@@ -15,7 +15,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const c = classroom(slug);
-  return { title: c?.name ?? "Classroom", description: c?.blurb };
+  if (!c) return { title: "Classroom" };
+  return { title: c.name, description: c.blurb, alternates: { canonical: `/fpm/classrooms/${c.slug}` } };
 }
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];

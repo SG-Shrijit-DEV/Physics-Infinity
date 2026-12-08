@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight, Compass, Orbit, Waves, Flame, Zap, Magnet, Aperture, Atom, Sigma, FlaskConical,
@@ -13,6 +14,8 @@ import { BOOKS } from "@/data/library";
 import { TOTAL_SEATS, CLASSROOMS } from "@/data/fpm";
 import { TONE_TEXT } from "@/components/ui/Primitives";
 import { cn } from "@/lib/cn";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const DOMAIN_ICONS: Record<string, LucideIcon> = {
   Compass, Orbit, Waves, Flame, Zap, Magnet, Aperture, Atom, Sigma, FlaskConical,

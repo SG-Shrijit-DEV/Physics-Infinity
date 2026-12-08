@@ -30,7 +30,6 @@ export const metadata: Metadata = {
     title: "Physics Infinity — From Class 10 to IPhO",
     description: "61 chapters, twelve stages each, from first principles to olympiad mastery.",
   },
-  alternates: { canonical: "/" },
   metadataBase: new URL("https://physicsinfinity.app"),
 };
 

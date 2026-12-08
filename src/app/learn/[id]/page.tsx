@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: ch.title,
     description: `${ch.blurb} Learn ${ch.title} from fundamentals to JEE Advanced and olympiad level.`,
+    alternates: { canonical: `/learn/${ch.id}` },
   };
 }
 

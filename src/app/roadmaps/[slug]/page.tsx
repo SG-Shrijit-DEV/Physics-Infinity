@@ -14,7 +14,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const r = roadmap(slug);
-  return { title: r?.title ?? "Roadmap", description: r?.subtitle };
+  if (!r) return { title: "Roadmap" };
+  return { title: r.title, description: r.subtitle, alternates: { canonical: `/roadmaps/${r.slug}` } };
 }
 
 export default async function RoadmapPage({ params }: { params: Promise<{ slug: string }> }) {

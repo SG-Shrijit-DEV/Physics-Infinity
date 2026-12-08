@@ -13,7 +13,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const b = book(id);
-  return { title: b?.title ?? "Book", description: b?.blurb };
+  if (!b) return { title: "Book" };
+  return { title: b.title, description: b.blurb, alternates: { canonical: `/library/${b.id}` } };
 }
 
 export default async function BookPage({ params }: { params: Promise<{ id: string }> }) {

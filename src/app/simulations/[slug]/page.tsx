@@ -14,7 +14,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const s = sim(slug);
-  return { title: s?.title ?? "Simulation", description: s?.blurb };
+  if (!s) return { title: "Simulation" };
+  return { title: s.title, description: s.blurb, alternates: { canonical: `/simulations/${s.slug}` } };
 }
 
 const PROMPTS: Record<string, string[]> = {
