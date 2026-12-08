@@ -35,7 +35,7 @@ export function PracticeBuilder({ initialChapter, initialStage }: { initialChapt
     { label: "Olympiad", stages: [11, 12], tone: "tachyon" },
   ] as const;
 
-  function start(timed = false) {
+  function start(timed = false, limitMinutes?: number) {
     const chs = selected.length ? selected : ["kinematics-1d"];
     const params = new URLSearchParams({
       chapters: chs.join(","),
@@ -43,7 +43,10 @@ export function PracticeBuilder({ initialChapter, initialStage }: { initialChapt
       n: String(count),
       seed: Math.random().toString(36).slice(2, 8),
     });
-    if (timed) params.set("mode", "timed");
+    if (timed) {
+      params.set("mode", "timed");
+      if (limitMinutes) params.set("limit", String(limitMinutes));
+    }
     router.push(`/practice/run?${params.toString()}`);
   }
 
@@ -181,8 +184,19 @@ export function PracticeBuilder({ initialChapter, initialStage }: { initialChapt
             <Calculator className="h-4 w-4" /> Start practice
           </Btn>
           <Btn onClick={() => start(true)} variant="outline" className="w-full">
-            <Clock className="h-4 w-4" /> Timed mode
+            <Clock className="h-4 w-4" /> Timed, untimed clock
           </Btn>
+          <div className="grid grid-cols-3 gap-1.5">
+            {[15, 30, 60].map((m) => (
+              <button
+                key={m}
+                onClick={() => start(true, m)}
+                className="inline-flex h-8 items-center justify-center gap-1 rounded-lg border border-white/10 text-[11px] text-ink-300 transition-colors hover:border-white/30 hover:text-white"
+              >
+                <Clock className="h-2.5 w-2.5" /> {m} min
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="rounded-2xl border border-white/8 bg-white/[0.02] p-4 text-[11px] leading-relaxed text-ink-500">
