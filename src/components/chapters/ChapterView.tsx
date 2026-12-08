@@ -495,7 +495,7 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
                 <BtnLink href={`/questions?chapter=${ch.id}`} variant="outline" size="sm">
                   Browse {ch.title} questions with solutions
                 </BtnLink>
-                <BtnLink href={`/practice/run?chapter=${ch.id}&stage=1&n=10`} variant="ghost" size="sm">
+                <BtnLink href={`/practice/run?chapter=${ch.id}&stage=${stage}&n=10`} variant="ghost" size="sm">
                   Mixed-length set
                 </BtnLink>
               </div>
@@ -576,6 +576,12 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
               </Link>
               <Link href={`/formulas#${ch.id}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12px] text-ink-200 hover:bg-white/[0.05]">
                 <Sigma className="h-3 w-3" /> Formula universe
+              </Link>
+              <Link href={`/questions?chapter=${ch.id}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12px] text-ink-200 hover:bg-white/[0.05]">
+                <BookOpen className="h-3 w-3" /> Question bank · solutions
+              </Link>
+              <Link href={`/search?q=${encodeURIComponent(ch.title.split(" ")[0])}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12px] text-ink-200 hover:bg-white/[0.05]">
+                <Globe className="h-3 w-3" /> Search the whole site
               </Link>
               <Link href="/fpm/schedule" className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12px] text-ink-200 hover:bg-white/[0.05]">
                 <Clock className="h-3 w-3" /> FPM timetable

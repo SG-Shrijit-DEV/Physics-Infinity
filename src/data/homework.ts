@@ -76,6 +76,8 @@ export function getHomework(dateStr = dayKey()): DailyHomework {
   const pool = CHAPTERS.filter((c) => c.level >= 2);
   const ch1 = pool[Math.floor(hash(dateStr + "c1") * pool.length)];
   const ch2 = pool[Math.floor(hash(dateStr + "c2") * pool.length)];
+  // a two-chapter paper with the same chapter twice is not a mixed paper
+  const partner = ch2.id === ch1.id ? pool[(pool.indexOf(ch1) + 7) % pool.length] : ch2;
   const revision = pickN(CHAPTERS, 2, dateStr + "rev");
 
   const theme = THEMES[Math.floor(hash(dateStr + "theme") * THEMES.length)];
@@ -121,10 +123,10 @@ export function getHomework(dateStr = dayKey()): DailyHomework {
       {
         id: `${dateStr}-test`,
         kind: "solve",
-        title: `Weekly test — ${ch1.title} + ${ch2.title}`,
+        title: `Weekly test — ${ch1.title} + ${partner.title}`,
         detail: "Timed, closed-book, 90 minutes. Submit before checking any solution.",
         chapterId: ch1.id,
-        href: `/practice/run?chapters=${ch1.id},${ch2.id}&n=25&mode=test&seed=${dateStr}`,
+        href: `/practice/run?chapters=${ch1.id},${partner.id}&stage=10&n=25&mode=timed&limit=90&seed=${dateStr}`,
         estimate: 90,
         xp: 120,
       },
