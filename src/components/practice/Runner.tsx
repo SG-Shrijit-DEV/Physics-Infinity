@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, X, Lightbulb, RotateCcw, Trophy, Clock, Flag, BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, X, Lightbulb, RotateCcw, Trophy, Clock, Flag, BookOpen, Info } from "lucide-react";
 import type { Question } from "@/lib/questions";
 import { RichTex } from "@/components/ui/Tex";
 import { Chip, Progress } from "@/components/ui/Primitives";
@@ -22,9 +22,11 @@ interface Props {
   timed?: boolean;
   /** hard time limit in minutes when timed; omitted means count up with no limit */
   limitMinutes?: number;
+  /** shown when the questions delivered are not from the stage in the URL */
+  note?: string;
 }
 
-export function Runner({ title, subtitle, questions, backHref, backLabel, chapterId, stage, timed, limitMinutes }: Props) {
+export function Runner({ title, subtitle, questions, backHref, backLabel, chapterId, stage, timed, limitMinutes, note }: Props) {
   const { update } = useLearner();
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -290,6 +292,11 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
           </span>
         </div>
         {subtitle && <p className="mt-1 text-[12px] text-ink-400">{subtitle}</p>}
+        {note && (
+          <p className="mt-2 flex items-start gap-1.5 rounded-lg border border-photon-400/25 bg-photon-400/[0.07] px-3 py-2 text-[11px] leading-relaxed text-photon-200/90">
+            <Info className="mt-px h-3 w-3 shrink-0 text-photon-400" /> {note}
+          </p>
+        )}
         <Progress value={(idx / active.length) * 100} className="mt-3" height={3} />
       </div>
 

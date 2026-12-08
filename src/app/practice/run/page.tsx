@@ -39,6 +39,7 @@ export default async function RunPage({
       stage={set.stage}
       timed={set.timed}
       limitMinutes={set.limitMinutes}
+      note={set.note}
     />
   );
 }
