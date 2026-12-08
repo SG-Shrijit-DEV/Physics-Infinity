@@ -77,11 +77,14 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
   function next() {
     if (idx + 1 >= questions.length) {
       setDone(true);
+      // completing a set is not the same as passing it: the stage only closes
+      // when at least three questions in it were answered correctly.
+      const ok = answers.filter((a) => a.correct).length;
       update((s) => {
         s.xp += 40;
         if (chapterId) {
           const p = (s.chapters[chapterId] ??= { stagesDone: [], videoWatched: 0, confidence: 0 });
-          if (stage && !p.stagesDone.includes(stage)) p.stagesDone.push(stage);
+          if (stage && ok >= 3 && !p.stagesDone.includes(stage)) p.stagesDone.push(stage);
         }
       });
       return;

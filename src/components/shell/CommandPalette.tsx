@@ -8,13 +8,15 @@ import { NAV } from "@/lib/nav";
 import { cn } from "@/lib/cn";
 import { BOOKS } from "@/data/library";
 import { SIMS } from "@/data/sims";
+import { ENTRIES } from "@/data/encyclopedia";
+import { ROADMAPS } from "@/data/roadmaps";
 
 interface Result {
   id: string;
   title: string;
   sub: string;
   href: string;
-  kind: "Chapter" | "Formula" | "Page" | "Book" | "Simulation";
+  kind: "Chapter" | "Formula" | "Page" | "Book" | "Simulation" | "Concept" | "Roadmap";
 }
 
 const KIND_ICON = {
@@ -23,6 +25,8 @@ const KIND_ICON = {
   Page: Hash,
   Book: BookOpen,
   Simulation: FlaskConical,
+  Concept: Sparkles,
+  Roadmap: Hash,
 };
 
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -75,7 +79,21 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       href: `/simulations/${s.slug}`,
       kind: "Simulation",
     }));
-    return [...chapters, ...pages, ...formulas, ...books, ...sims];
+    const concepts: Result[] = ENTRIES.map((e) => ({
+      id: `c-${e.id}`,
+      title: e.term,
+      sub: `Concept · ${e.short.slice(0, 58)}`,
+      href: `/encyclopedia#${e.id}`,
+      kind: "Concept",
+    }));
+    const roadmaps: Result[] = ROADMAPS.map((r) => ({
+      id: `r-${r.slug}`,
+      title: r.title,
+      sub: `Roadmap · ${r.duration} · ${r.weeklyLoad}/week`,
+      href: `/roadmaps/${r.slug}`,
+      kind: "Roadmap",
+    }));
+    return [...pages, ...chapters, ...roadmaps, ...concepts, ...formulas, ...books, ...sims];
   }, []);
 
   const results = useMemo(() => {
