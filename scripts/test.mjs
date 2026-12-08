@@ -183,6 +183,36 @@ test("every chapter owns at least one hand-written depth item", () => {
   assert.ok(hand.length >= 250, `only ${hand.length} hand-written items`);
 });
 
+test("assertion–reason options keep the standard JEE label order", () => {
+  const labels = [
+    "Both statements are true, and the reason is the correct explanation.",
+    "Both statements are true, but the reason is not the explanation.",
+    "The assertion is true; the reason is false.",
+    "The assertion is false; the reason is true.",
+  ];
+  let checked = 0;
+  for (const m of MCQ.MCQS) {
+    if (!m.q.startsWith("**Assertion:**")) continue;
+    assert.deepEqual(m.options, labels, `${m.id}: assertion–reason labels out of order`);
+    checked++;
+  }
+  assert.ok(checked > 20, `only ${checked} assertion–reason items`);
+});
+
+test("'which is from another chapter' items have exactly one foreign option", () => {
+  const ideas = new Map(CHAPTERS.map((c) => [c.id, new Set(c.ideas.map((x) => x.trim()))]));
+  const own = (chapterId, text) => ideas.get(chapterId)?.has(text.trim()) ?? false;
+  let checked = 0;
+  for (const m of MCQ.MCQS) {
+    if (!m.id.startsWith("rb-") || !m.q.startsWith("Three statements below")) continue;
+    const mine = m.options.filter((o) => own(m.chapterId, o)).length;
+    assert.equal(mine, 3, `${m.id}: ${mine} of 4 options belong to ${m.chapterId}`);
+    assert.ok(!own(m.chapterId, m.options[m.answer]), `${m.id}: the keyed "foreign" option is from this chapter`);
+    checked++;
+  }
+  assert.ok(checked > 100, `only ${checked} odd-one-out items checked`);
+});
+
 /* ── 6. URL contract ────────────────────────────────────────────── */
 group("url-contract");
 test("n is clamped to 1..24 and stage to 4..12", () => {

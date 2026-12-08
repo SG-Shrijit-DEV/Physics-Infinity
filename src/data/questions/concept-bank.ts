@@ -46,6 +46,38 @@ export function conceptual(q: string, options: [string, string, string, string],
 }
 
 const pick = (seed: number, n: number) => Math.abs(Math.floor(seed)) % n;
+
+/**
+ * Real distractors from the rest of the tree.
+ *
+ * A decoy like "balancing a chequebook" is answered without reading any physics.
+ * These pick genuinely physical alternatives from other chapters, so the learner has
+ * to know *which* physics the question belongs to.
+ */
+function foreignHooks(ch: Chapter, seed: string | number, n: number): string[] {
+  const out: string[] = [];
+  const pool = CHAPTERS.filter((c) => c.id !== ch.id && c.realWorld.length);
+  for (let k = 0; k < pool.length && out.length < n; k++) {
+    const cand = pool[(hashStr(ch.id + seed) + k * 23) % pool.length];
+    const hook = cand.realWorld[(hashStr(cand.id) + k) % cand.realWorld.length];
+    if (hook && !out.includes(hook) && !ch.realWorld.includes(hook)) out.push(hook);
+  }
+  return out;
+}
+
+/** Statements that do belong to other chapters — used as "which is not from here" decoys. */
+function foreignIdeas(ch: Chapter, seed: string | number, n: number): string[] {
+  const out: string[] = [];
+  const pool = CHAPTERS.filter((c) => c.id !== ch.id && c.ideas.length);
+  for (let k = 0; k < pool.length && out.length < n; k++) {
+    const cand = pool[(hashStr(ch.id + "i" + seed) + k * 17) % pool.length];
+    const idea = cand.ideas[(hashStr(cand.id) + k * 3) % cand.ideas.length];
+    if (idea && !out.includes(idea) && !ch.ideas.includes(idea)) out.push(idea);
+  }
+  return out;
+}
+
+
 const hashStr = (s: string) => {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) {
@@ -62,11 +94,10 @@ export const ideaQuestions: ItemBuilder = (ch) => {
   const out: ConceptItem[] = [];
   ch.ideas.forEach((idea, i) => {
     const others = ch.ideas.filter((_, j) => j !== i);
-    const decoys = [
-      `It is only an approximation that fails outside the syllabus (${ch.title}).`,
-      `It holds only for objects at rest.`,
-      `It is a consequence of energy conservation alone.`,
-    ];
+    // Decoys are real ideas from other chapters, so the item tests ownership of the
+    // idea rather than the ability to spot an absurd statement.
+    const decoys = foreignIdeas(ch, i, 3);
+    while (decoys.length < 3) decoys.push(`A claim that belongs to another chapter entirely (${decoys.length + 1}).`);
     const opts = [idea, ...decoys] as [string, string, string, string];
     const shift = pick(hashStr(ch.id + i), 4);
     const rotated = [...opts.slice(shift), ...opts.slice(0, shift)];
@@ -75,7 +106,7 @@ export const ideaQuestions: ItemBuilder = (ch) => {
         `Which of these is one of the core claims of **${ch.title}**? (${i + 1} of ${ch.ideas.length})`,
         rotated as [string, string, string, string],
         rotated.indexOf(idea) as 0 | 1 | 2 | 3,
-        `The chapter's core claim is: “${idea}”. ${others.length ? `The other listed ideas (${others.map((o) => `“${o}”`).join("; ")}) belong to related but different claims.` : ""}`,
+        `The chapter's core claim is: “${idea}”. The other options are real claims from other chapters — ${others.length ? `this chapter's remaining ideas are ${others.map((o) => `“${o}”`).join("; ")}` : "none of them are stated here"}.`,
         "core idea",
         3,
       ),
@@ -211,17 +242,24 @@ export const formulaQuestions: ItemBuilder = (ch) => {
 
 /** Why-this-chapter items — built from the chapter's own `why` paragraph. */
 export const rationaleQuestions: ItemBuilder = (ch) =>
-  ch.ideas.map((idea) =>
+  ch.ideas.map((idea, i) =>
     conceptual(
       `Why does **${ch.title}** belong in a Class 10 → IPhO curriculum? (${ch.ideas.indexOf(idea) + 1}/${ch.ideas.length})`,
       [
         ch.why,
-        `It is optional enrichment with no exam weight.`,
-        `It exists only to preview a university course.`,
-        `It repeats material already covered earlier in the ladder.`,
+        ...(() => {
+          const pool = CHAPTERS.filter((c) => c.id !== ch.id && c.why);
+          const out: string[] = [];
+          for (let k = 0; k < pool.length && out.length < 3; k++) {
+            const cand = pool[(hashStr(ch.id + "w" + i) + k * 19) % pool.length];
+            if (cand.why && !out.includes(cand.why) && cand.why !== ch.why) out.push(cand.why);
+          }
+          while (out.length < 3) out.push(`It is optional enrichment with no exam weight (${out.length + 1}).`);
+          return out;
+        })(),
       ] as [string, string, string, string],
       0,
-      `The stated reason is: “${ch.why}” The idea “${idea}” is one of the things it buys you.`,
+      `The stated reason is: “${ch.why}” The idea “${idea}” is one of the things it buys you. The other statements are the stated rationales of *other* chapters, so they read as true and answer the wrong question.`,
       "purpose of the chapter",
       2,
     ),
@@ -229,19 +267,28 @@ export const rationaleQuestions: ItemBuilder = (ch) =>
 
 /** Which idea does NOT belong to this chapter — every option is verbatim from the data. */
 export const oddOneOutQuestions: ItemBuilder = (ch) => {
-  const decoys = CHAPTERS.filter((c) => c.id !== ch.id && c.ideas.length).slice(0, 40);
+  const decoys = CHAPTERS.filter((c) => c.id !== ch.id && c.ideas.length);
   const out: ConceptItem[] = [];
   ch.ideas.forEach((idea, i) => {
     const other = decoys[(hashStr(ch.id + idea) + i * 7) % decoys.length];
-    const stray = other.ideas[(hashStr(other.id) + i) % other.ideas.length];
+    // The stray must be a statement this chapter does not also make, and the other
+    // two options must come from this chapter — otherwise "three of these belong"
+    // is false and the item has two correct answers.
     const mine = ch.ideas.filter((x) => x !== idea).slice(0, 2);
+    if (mine.length < 2 || ch.ideas.length < 3) return;
+    const stray =
+      other.ideas.find((x) => !ch.ideas.includes(x) && !mine.includes(x)) ??
+      other.ideas[(hashStr(other.id) + i) % other.ideas.length];
+    if (!stray || ch.ideas.includes(stray)) return;
     const opts = [idea, ...mine, stray] as [string, string, string, string];
+    const shift = pick(hashStr(idea + ch.id), 4);
+    const rotated = [...opts.slice(shift), ...opts.slice(0, shift)] as [string, string, string, string];
     out.push(
       conceptual(
-        `Three of these belong to **${ch.title}**. Which one is from another chapter? (${ch.ideas.indexOf(idea) + 1})`,
-        opts,
-        3,
-        `“${stray}” belongs to **${other.title}**, not to ${ch.title}. The other three are all stated in this chapter.`,
+        `Three statements below are about **${ch.title}** itself. Which one belongs to **${other.title}** instead? (${ch.ideas.indexOf(idea) + 1})`,
+        rotated,
+        rotated.indexOf(stray) as 0 | 1 | 2 | 3,
+        `“${stray}” is a claim of **${other.title}**, not ${ch.title}. The other three are all stated in this chapter, which is why they feel equally plausible.`,
         "distinguishing ideas",
         3,
       ),
@@ -252,28 +299,28 @@ export const oddOneOutQuestions: ItemBuilder = (ch) => {
 
 /** Application items: every real-world hook of the chapter, one question each. */
 export const applicationQuestions: ItemBuilder = (ch) =>
-  ch.realWorld.map((rw) =>
-    conceptual(
+  ch.realWorld.map((rw, i) => {
+    const decoys = foreignHooks(ch, "app" + i, 3);
+    while (decoys.length < 3) decoys.push(`${ch.title} appears in no real system (${decoys.length + 1})`);
+    return conceptual(
       `Where would you meet the physics of **${ch.title}**? “${rw}” is an example — which of these is the matching real-world system?`,
-      [
-        rw,
-        `Balancing a chequebook`,
-        `Classifying a plant by its leaves`,
-        `Tuning a poem's metre`,
-      ] as [string, string, string, string],
+      [rw, ...decoys] as [string, string, string, string],
       0,
-      `“${rw}” is exactly where ${ch.title} is used; the other options are not physical systems at all.`,
+      `“${rw}” is exactly where ${ch.title} is used. The other options are real applications of other chapters — they are physical, but they are not ${ch.title}.`,
       "application",
       2,
-    ),
-  );
+    );
+  });
 
 /** Downstream chapters: what cannot be studied until this one is done. */
 export const downstreamQuestions: ItemBuilder = (ch) => {
   const deps = dependents(ch.id);
   if (!deps.length) return [];
   return deps.slice(0, 6).map((d) => {
-    const others = CHAPTERS.filter((c) => c.id !== d.id && !deps.some((x) => x.id === c.id));
+    // Decoys must be chapters that do *not* list this one, otherwise a second option
+    // is also true. They are real chapter titles, so the item cannot be beaten by
+    // spotting a nonsense option.
+    const others = CHAPTERS.filter((c) => c.id !== ch.id && c.id !== d.id && !deps.some((x) => x.id === c.id));
     const opts = [d.title];
     for (let k = 0; k < 40 && opts.length < 3; k++) {
       const cand = others[(hashStr(ch.id + d.id) + k * 13) % others.length].title;
@@ -442,12 +489,14 @@ export const examQuestions: ItemBuilder = (ch) => {
         `Which real-world system is a direct application of **${ch.title}**?`,
         [
           real,
-          `Chemical buffering in the blood`,
-          `Protein folding in a cell`,
-          `Musical counterpoint in Baroque harmony`,
+          ...(() => {
+            const d = foreignHooks(ch, "exam", 3);
+            while (d.length < 3) d.push(`An application of a different chapter (${d.length + 1})`);
+            return d;
+          })(),
         ] as [string, string, string, string],
         0,
-        `“${real}” is one of the applications of ${ch.title}; the other options belong to chemistry, biology and music respectively.`,
+        `“${real}” is one of the applications of ${ch.title}; the other options are real applications of other chapters, which makes them the trap.`,
         "application",
         3,
       ),
@@ -460,9 +509,17 @@ export const examQuestions: ItemBuilder = (ch) => {
         `In **${ch.title}**, which relation is the one that everything else is built from?`,
         [
           f.name,
-          `The ideal-gas law`,
-          `The Lorentz force`,
-          `Newton's third law alone`,
+          ...(() => {
+            const pool = CHAPTERS.filter((c) => c.id !== ch.id && c.formulas.length);
+            const names: string[] = [];
+            for (let k = 0; k < pool.length && names.length < 3; k++) {
+              const cand = pool[(hashStr(ch.id + "f" + f.name) + k * 29) % pool.length];
+              const name = cand.formulas[0]?.name;
+              if (name && !names.includes(name) && name !== f.name) names.push(name);
+            }
+            while (names.length < 3) names.push(`A relation from a different chapter (${names.length + 1})`);
+            return names;
+          })(),
         ] as [string, string, string, string],
         0,
         `${f.name} is the defining relation for this chapter: ${f.note} The other options are relations from other chapters, not the core of ${ch.title}.`,
@@ -479,15 +536,24 @@ export const examQuestions: ItemBuilder = (ch) => {
  *
  * Without this, every builder that knew its answer was "statement A" would ship
  * that answer as option 1, and a learner could beat the bank by always picking
- * position 1. Assertion–reason items rotate too — their options are labelled, so
- * the rotation only changes where each label sits.
+ * position 1.
+ *
+ * Assertion–reason items are exempt: their four options are the fixed JEE labels
+ * (A/R true–true, true–false, …), so rotating the array would silently change what
+ * "option B" means. The key moves with the text — at (i + shift) mod n — which is
+ * asserted by the test suite.
  */
 function decorrelate(item: ConceptItem): ConceptItem {
-  const shift = pick(hashStr(item.q + item.options[item.answer]), 4);
+  // Assertion–reason items have a fixed, labelled option set; rotating it would move
+  // "the assertion is true, the reason is false" to position B and destroy the format.
+  if (item.q.startsWith("**Assertion:**")) return item;
+  const n = item.options.length;
+  const shift = pick(hashStr(item.q + item.options[item.answer]), n);
   if (shift === 0) return item;
   const opts = [...item.options];
-  const rotated = [...opts.slice(opts.length - shift), ...opts.slice(0, opts.length - shift)];
-  return { ...item, options: rotated as [string, string, string, string], answer: (opts.length - shift + item.answer) % opts.length };
+  // Right rotation by `shift`: old index i lands at (i + shift) % n.
+  const rotated = [...opts.slice(n - shift), ...opts.slice(0, n - shift)];
+  return { ...item, options: rotated as [string, string, string, string], answer: (item.answer + shift) % n };
 }
 
 /** Builds a deterministic, deduplicated bank of *N* items for one chapter + stage. */
