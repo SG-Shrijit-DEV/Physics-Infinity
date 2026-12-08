@@ -21,7 +21,16 @@ export const metadata: Metadata = {
     title: "Physics Infinity — From Class 10 to IPhO",
     description: "A complete physics learning universe. One chapter at a time, from first principles to olympiad mastery.",
     type: "website",
+    siteName: "Physics Infinity",
+    locale: "en_IN",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Physics Infinity — From Class 10 to IPhO",
+    description: "62 chapters, twelve stages each, from first principles to olympiad mastery.",
+  },
+  alternates: { canonical: "/" },
+  metadataBase: new URL("https://physicsinfinity.app"),
 };
 
 export const viewport: Viewport = {
