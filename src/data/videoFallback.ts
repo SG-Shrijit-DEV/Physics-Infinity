@@ -99,6 +99,26 @@ export const VIDEO_FALLBACK: Record<string, ChapterVideo[]> = {
   "polarisation": [
     { id: "3h3OexznsA0", title: "WAVE OPTICS in One Shot — Malus's law, Brewster angle and polarisation", channel: "JEE Wallah", length: "4h 58m", kind: "jee" },
   ],
+  /* Verified against live YouTube result pages — all MIT OpenCourseWare / Open Yale / Stanford (free, CC or public lecture). */
+  relativity: [
+    { id: "uMc-j5aQTH8", title: "MIT 8.20 Introduction to Special Relativity — Lecture 1", channel: "MIT OpenCourseWare", length: "19m", kind: "university" },
+    { id: "LnsZaOcF1Bo", title: "Special Relativity | Lecture 8", channel: "Stanford", length: "1h 46m", kind: "university" },
+  ],
+  "lagrangian-mechanics": [
+    { id: "zhk9xLjrmi4", title: "15. Introduction to Lagrange With Examples", channel: "MIT OpenCourseWare", length: "1h 21m", kind: "university" },
+    { id: "NYU64U8iJ2g", title: "Worked examples in classical Lagrangian mechanics", channel: "Dr Mitchell's physics channel", length: "1h 44m", kind: "university" },
+  ],
+  "tensor-basics": [
+    { id: "TiHHz3sKDbY", title: "2. Introduction to tensors", channel: "MIT OpenCourseWare", length: "1h 19m", kind: "university" },
+  ],
+  "advanced-electrodynamics": [
+    { id: "8kcvyoHsXrw", title: "12. Maxwell's Equations, Electromagnetic Waves", channel: "MIT OpenCourseWare", length: "1h 15m", kind: "university" },
+    { id: "I7YFhZdi6L0", title: "Maxwell's Stress Tensor (Griffiths 7.5.3)", channel: "Real Physics", length: "12m", kind: "university" },
+  ],
+  "engineering-physics": [
+    { id: "VuX_UExHa0M", title: "8.03 Lecture 1 — Periodic phenomena, SHO, physical pendulum", channel: "Lectures by Walter Lewin", length: "1h 17m", kind: "university" },
+    { id: "pnfZjGIyKVw", title: "8.03 Lecture 2 — Beats, damped free oscillations, quality Q", channel: "Lectures by Walter Lewin", length: "1h 20m", kind: "university" },
+  ],
 };
 
 export function videosFor(chapterId: string, curated?: ChapterVideo[]) {
