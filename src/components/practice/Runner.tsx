@@ -33,10 +33,13 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
   const [answers, setAnswers] = useState<Array<{ q: Question; choice: number; correct: boolean }>>([]);
   const [done, setDone] = useState(false);
   const [flagged, setFlagged] = useState<Set<string>>(new Set());
+  /** when set, the runner is replaying a subset (e.g. only the flagged questions) */
+  const [order, setOrder] = useState<Question[] | null>(null);
   const [elapsed, setElapsed] = useState(0);
   const [expired, setExpired] = useState(false);
 
-  const q = questions[idx];
+  const active = order ?? questions;
+  const q = active[idx];
   const limitSeconds = limitMinutes ? limitMinutes * 60 : 0;
   const remaining = limitSeconds ? Math.max(0, limitSeconds - elapsed) : 0;
 
@@ -110,7 +113,7 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
   }
 
   function next() {
-    if (idx + 1 >= questions.length) {
+    if (idx + 1 >= active.length) {
       finish();
       return;
     }
@@ -118,6 +121,21 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
     setPicked(null);
     setRevealed(false);
     setShowHint(false);
+  }
+
+  function rerunFlagged() {
+    const subset = questions.filter((x) => flagged.has(x.id));
+    if (!subset.length) return;
+    setOrder(subset);
+    setIdx(0);
+    setPicked(null);
+    setRevealed(false);
+    setAnswers([]);
+    setDone(false);
+    setExpired(false);
+    setElapsed(0);
+    setShowHint(false);
+    setFlagged(new Set());
   }
 
   function restart() {
@@ -130,6 +148,7 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
     setElapsed(0);
     setShowHint(false);
     setFlagged(new Set());
+    setOrder(null);
   }
 
   const accuracy = answers.length ? Math.round((correctCount / answers.length) * 100) : 0;
@@ -171,8 +190,8 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
           </p>
           {expired && (
             <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-tachyon-400/30 bg-tachyon-400/[0.08] px-3 py-1 text-[11px] text-tachyon-300">
-              <Clock className="h-3 w-3" /> Time up — the paper closed itself. {questions.length - answers.length} question
-              {questions.length - answers.length === 1 ? "" : "s"} left unattempted.
+              <Clock className="h-3 w-3" /> Time up — the paper closed itself. {active.length - answers.length} question
+              {active.length - answers.length === 1 ? "" : "s"} left unattempted.
             </p>
           )}
           <div className="mx-auto mt-6 max-w-sm">
@@ -208,6 +227,24 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
               <p className="mt-3 text-[11.5px] leading-relaxed text-ink-500">
                 These were logged automatically in your Mistake Notebook with a spaced-repetition due date.
               </p>
+            </div>
+          )}
+
+          {flagged.size > 0 && (
+            <div className="mt-6 rounded-2xl border border-photon-400/20 bg-photon-400/[0.05] px-4 py-3 text-left">
+              <div className="flex items-center gap-1.5 text-[11px] font-medium text-photon-300">
+                <Flag className="h-3 w-3" /> {flagged.size} flagged for review
+              </div>
+              <p className="mt-1 text-[11px] leading-relaxed text-photon-200/80">
+                Flagged questions are the ones you were unsure about even if you got them right. Rerun just those
+                before you trust the score.
+              </p>
+              <button
+                onClick={rerunFlagged}
+                className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-photon-400/40 px-3 py-1 text-[11px] text-photon-200 hover:bg-photon-400/10"
+              >
+                Re-run the flagged {flagged.size} <ArrowRight className="h-2.5 w-2.5" />
+              </button>
             </div>
           )}
 
@@ -249,11 +286,11 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
         <div className="flex items-center justify-between">
           <h1 className="text-[15px] font-medium text-white">{title}</h1>
           <span className="font-mono text-[11.5px] text-ink-400 tabular">
-            {idx + 1} / {questions.length}
+            {idx + 1} / {active.length}
           </span>
         </div>
         {subtitle && <p className="mt-1 text-[12px] text-ink-400">{subtitle}</p>}
-        <Progress value={(idx / questions.length) * 100} className="mt-3" height={3} />
+        <Progress value={(idx / active.length) * 100} className="mt-3" height={3} />
       </div>
 
       {/* question */}
@@ -361,7 +398,7 @@ export function Runner({ title, subtitle, questions, backHref, backLabel, chapte
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
               <Btn onClick={next} size="sm">
-                {idx + 1 >= questions.length ? "See results" : "Next question"} <ArrowRight className="h-3.5 w-3.5" />
+                {idx + 1 >= active.length ? "See results" : "Next question"} <ArrowRight className="h-3.5 w-3.5" />
               </Btn>
               <Link
                 href={`/learn/${q.chapterId}`}
