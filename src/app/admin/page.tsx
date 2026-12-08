@@ -11,6 +11,7 @@ import { ENTRIES } from "@/data/encyclopedia";
 import { CLASSROOMS, TOTAL_SEATS } from "@/data/fpm";
 import { videosFor } from "@/data/videoFallback";
 import { MCQS } from "@/data/questions/mcqs";
+import { totalQuestionCapacity, totalReachableQuestions } from "@/lib/questions";
 import { CHAPTER_GENERATORS } from "@/data/questions/generators";
 
 export const metadata: Metadata = {
@@ -136,6 +137,9 @@ export default function AdminPage() {
                 ["Chapters with ≥3 pitfalls", `${CHAPTERS.filter((c) => c.pitfalls.length >= 3).length}/${CHAPTERS.length}`, CHAPTERS.every((c) => c.pitfalls.length >= 3)],
                 ["Chapters with ≥4 formulas", `${CHAPTERS.filter((c) => c.formulas.length >= 4).length}/${CHAPTERS.length}`, CHAPTERS.every((c) => c.formulas.length >= 4)],
                 ["Curated MCQs", String(MCQS.length), true],
+                ["Hand-written MCQs", String(MCQS.filter((m) => !m.id.startsWith("rb-")).length), true],
+                ["Distinct stems (measured)", totalReachableQuestions().toLocaleString("en"), true],
+                ["Graded problems (floor)", totalQuestionCapacity().toLocaleString("en"), true],
                 ["Generator families", String(generatorKeys), true],
               ].map(([k, v, ok]) => (
                 <div key={String(k)} className="flex items-center justify-between text-[10.5px]">
