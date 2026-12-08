@@ -2,6 +2,7 @@ import { GENERATORS, makeRng, RawProblem, generatorsFor, CHAPTER_GENERATORS } fr
 import { MCQS, MCQ, mcqsFor } from "@/data/questions/mcqs";
 import { chapter as getChapter } from "@/data/curriculum";
 import { hashRand } from "@/lib/cn";
+import { CHAPTERS as CHAPTERS_FOR_COUNT } from "@/data/curriculum";
 
 export type QKind = "mcq" | "numeric";
 
@@ -164,6 +165,40 @@ export function questionsForCategory(kind: "concept" | "numeric" | "mixed" | "ar
     i++;
   }
   return out.slice(0, count);
+}
+
+/**
+ * How many separate problems a learner can actually pull for one chapter/stage.
+ * Counts distinct stems, because generators are parametric — the same generator
+ * with a new seed is a new problem, but a top-up from another stage is not.
+ */
+export function distinctFor(chapterId: string, stage: number): number {
+  const seen = new Set<string>();
+  for (const q of buildSet(chapterId, stage, 120, "coverage")) {
+    if (q.stage === stage) seen.add(q.stem);
+  }
+  return seen.size;
+}
+
+/** Distinct problems reachable across the whole tree (stages 4–12). */
+export function totalReachableQuestions() {
+  let n = 0;
+  for (const c of CHAPTERS_FOR_COUNT) {
+    for (let s = 4; s <= 12; s++) n += distinctFor(c.id, s);
+  }
+  return n;
+}
+
+const stageCapCache = new Map<number, number>();
+
+/** Distinct problems across all 61 chapters for one ladder stage (memoised). */
+export function stageCapacity(stage: number) {
+  const hit = stageCapCache.get(stage);
+  if (hit !== undefined) return hit;
+  let n = 0;
+  for (const c of CHAPTERS_FOR_COUNT) n += distinctFor(c.id, stage);
+  stageCapCache.set(stage, n);
+  return n;
 }
 
 export function totalQuestionCapacity() {

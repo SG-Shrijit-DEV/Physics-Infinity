@@ -9,6 +9,7 @@ import {
 import type { Chapter } from "@/data/curriculum/types";
 import { chapter as getChapter, domainOf, dependents } from "@/data/curriculum";
 import { STAGES } from "@/data/questions/stages";
+import { distinctFor, stageCapacity } from "@/lib/questions";
 import { approachesFor } from "@/data/approaches";
 import { videosFor } from "@/data/videoFallback";
 import { SIMS } from "@/data/sims";
@@ -236,7 +237,7 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
             <div className="flex items-center gap-2">
               <span className={cn("font-mono text-[11px]", TONE_TEXT[s.hue])}>STAGE {String(s.n).padStart(2, "0")}</span>
               <span className="text-ink-600">·</span>
-              <span className="text-[11px] text-ink-400">{s.count}</span>
+              <span className="text-[11px] text-ink-400">{stageLabel(s.n, s.count)}</span>
             </div>
             <h2 className="display mt-2 text-3xl text-white">{s.name}</h2>
             <p className="mt-2 text-[13.5px] leading-relaxed text-ink-400">{s.goal}</p>
@@ -522,7 +523,7 @@ export function ChapterView({ ch, initialStage }: { ch: Chapter; initialStage?: 
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-[12px] font-medium text-ink-100">{st.name}</span>
-                        <span className={cn("font-mono text-[10px]", TONE_TEXT[st.hue])}>{st.count}</span>
+                        <span className={cn("font-mono text-[10px]", TONE_TEXT[st.hue])}>{stageLabel(st.n, st.count)}</span>
                       </div>
                       <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-ink-400">{st.goal}</p>
                     </button>
@@ -682,11 +683,20 @@ function ConceptMap({ ch }: { ch: Chapter }) {
   );
 }
 
+/** Honest labels: reading/video stages keep their descriptive count, quiz stages show the real pool. */
+function stageLabel(n: number, fallback: string) {
+  if (n <= 3) return fallback;
+  const total = stageCapacity(n);
+  // Stages whose pool is still thin say so, instead of quoting a ladder-wide number.
+  if (total < 50) return `${total.toLocaleString("en")} · mixed fallback`;
+  return `${total.toLocaleString("en")} across the tree`;
+}
+
 function PracticePanel({ ch, stage }: { ch: Chapter; stage: number }) {
   const gens = generatorsFor(ch.id, stage);
   const curated = mcqsFor(ch.id, stage).length;
   const totalCurated = mcqsFor(ch.id).length;
-  const capacity = gens.length * 7 * 12 + curated + 3;
+  const capacity = distinctFor(ch.id, stage);
   const isArena = stage >= 11;
 
   return (
@@ -696,7 +706,7 @@ function PracticePanel({ ch, stage }: { ch: Chapter; stage: number }) {
           <div>
             <div className="flex items-center gap-2">
               <Chip tone={isArena ? "tachyon" : "plasma"}>Stage {stage}</Chip>
-              <Chip tone="neutral">{STAGES[stage - 1].count} problems</Chip>
+              <Chip tone="neutral">{stageLabel(stage, STAGES[stage - 1].count)} · this chapter</Chip>
               {curated > 0 && <Chip tone="gluon">{curated} curated</Chip>}
             </div>
             <h3 className="display mt-4 text-2xl text-white">{STAGES[stage - 1].name}</h3>
