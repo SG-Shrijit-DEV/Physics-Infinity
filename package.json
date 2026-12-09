@@ -11,7 +11,8 @@
     "verify": "npm run check && npm test && tsc --noEmit && npm run lint && npm run build",
     "test": "tsx scripts/test.mjs",
     "build:pages": "next build",
-    "serve": "node scripts/serve-out.mjs"
+    "serve": "node scripts/serve-out.mjs",
+    "export:docs": "NEXT_PUBLIC_BASE_PATH=/Physics-Infinity next build && rm -rf docs && cp -r out docs && touch docs/.nojekyll"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",

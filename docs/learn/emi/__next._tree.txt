@@ -1,0 +1,6 @@
+:HL["/Physics-Infinity/_next/static/chunks/2uwchspd_545x.css","style"]
+:HC["/",""]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"id","t":"d","k":"emi","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"learn","h":96,"c":"$Q2"}]]
+0:{"b":"uoH4Eyk_IWNwMOo3LLG77","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

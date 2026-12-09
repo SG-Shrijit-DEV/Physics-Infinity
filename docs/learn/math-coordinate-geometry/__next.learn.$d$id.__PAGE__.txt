@@ -1,0 +1,68 @@
+1:"$Sreact.fragment"
+2:"/Physics-Infinity/_next/static/chunks/2sv1-y-ytxlqm.js"
+3:"/Physics-Infinity/_next/static/chunks/2l24usugcg1xe.js"
+4:"/Physics-Infinity/_next/static/chunks/2fp0xognrtk2n.js"
+5:"/Physics-Infinity/_next/static/chunks/0bt6p0_fkgtc7.js"
+6:"/Physics-Infinity/_next/static/chunks/0_cbxkom777sb.js"
+7:I[23429,["$2","$3","$4","$5","$6"],"AppShell"]
+8:"/Physics-Infinity/_next/static/chunks/12zzghlqdi8c5.js"
+9:I[39756,["$8"],"default"]
+a:I[37457,["$8"],"default"]
+b:I[5014,["$2","$3","$4","$5","$6"],"default"]
+c:I[22016,["$2","$3","$4","$5","$6"],""]
+d:I[99209,["$2","$3","$4","$5","$6"],"ServiceWorker"]
+1d:"ViewportBoundary"
+1e:I[97367,["$8"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$8"],"$1f"]
+21:"$Sreact.suspense"
+:HL["/Physics-Infinity/_next/static/chunks/2uwchspd_545x.css","style"]
+f:X
+12:X
+12:C
+16:T438,{"@context":"https://schema.org","@type":["LearningResource","Course"],"name":"Coordinate Geometry & Conics","description":"Lines, circles, parabolas and ellipses as the natural language of trajectories and orbits.","educationalLevel":"10","learningResourceType":"12-stage chapter ladder","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT60M","url":"https://sg-shrijit-dev.github.io/Physics-Infinity/learn/math-coordinate-geometry","keywords":"lines, circles, parabola, ellipse, board, jee-main","teaches":["A straight line is y = mx + c; m is the rate of change, c the intercept.","A circle is the set of points at fixed distance — the seed of circular motion.","A projectile traces a parabola; a planet traces an ellipse with the Sun at one focus.","Distance and perpendicular distance formulas appear constantly in field and optics problems."],"provider":{"@type":"Organization","name":"Physics Infinity","sameAs":"https://sg-shrijit-dev.github.io/Physics-Infinity"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT60M"}}15:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$16"}}],"$L17"],["$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$f"}}]]
+13:[["children",{"s":{"n":"id","t":"d","k":"math-coordinate-geometry","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@14","v":"$12","s":"$f"},"c":"$Q15"}]]
+10:[["children",{"s":"learn","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@11","v":"$12","s":"$f"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Physics-Infinity/_next/static/chunks/2uwchspd_545x.css","precedence":"next"}],["$","script","script-0",{"src":"/Physics-Infinity/_next/static/chunks/2sv1-y-ytxlqm.js","async":true}],["$","script","script-1",{"src":"/Physics-Infinity/_next/static/chunks/2l24usugcg1xe.js","async":true}],["$","script","script-2",{"src":"/Physics-Infinity/_next/static/chunks/2fp0xognrtk2n.js","async":true}],["$","script","script-3",{"src":"/Physics-Infinity/_next/static/chunks/0bt6p0_fkgtc7.js","async":true}],["$","script","script-4",{"src":"/Physics-Infinity/_next/static/chunks/0_cbxkom777sb.js","async":true}]],["$","html",null,{"lang":"en","className":"h-full antialiased","suppressHydrationWarning":true,"children":["$","body",null,{"className":"min-h-full grain","children":[["$","$L7",null,{"children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}],"notFound":[["$","div",null,{"className":"mx-auto flex min-h-[70vh] max-w-[700px] flex-col items-center justify-center px-6 text-center","children":[["$","span",null,{"className":"grid h-14 w-14 place-items-center rounded-2xl border border-white/12 bg-white/[0.03]","children":["$","$Lb",null,{"icon":{"name":"compass","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z","key":"9ktpf1"}]]},"className":"h-5 w-5 text-ink-300"}]}],["$","div",null,{"className":"mt-6 font-mono text-[11px] uppercase tracking-[0.3em] text-ink-500","children":"404 · off the manifold"}],["$","h1",null,{"className":"display mt-4 text-[clamp(2rem,5vw,3.2rem)] text-white","children":"This coordinate does not exist."}],["$","p",null,{"className":"mt-4 max-w-md text-[14px] leading-relaxed text-ink-400","children":"The page you asked for is not in this universe. It may have been a chapter id that changed, or a link that escaped."}],["$","div",null,{"className":"mt-8 flex flex-wrap justify-center gap-2","children":[["$","$Lc",null,{"href":"/learn","className":"inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-[13px] font-semibold text-ink-950","children":"Open the knowledge tree"}],["$","$Lc",null,{"href":"/","className":"inline-flex h-11 items-center gap-2 rounded-full border border-white/12 px-6 text-[13px] text-ink-200 hover:border-white/25","children":[["$","$Lb",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"className":"h-3.5 w-3.5"}]," Home"]}]]}]]}],[]]}]}],["$","$Ld",null,{}]]}]}]]}],"p":"$@e","v":null,"s":"$f"},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5"}],["$","meta","2",{"name":"theme-color","content":"#05060a"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Coordinate Geometry & Conics · Physics Infinity"}],["$","meta","1",{"name":"description","content":"Lines, circles, parabolas and ellipses as the natural language of trajectories and orbits. Learn Coordinate Geometry & Conics from fundamentals to JEE Advanced and olympiad level."}],["$","meta","2",{"name":"application-name","content":"Physics Infinity"}],["$","meta","3",{"name":"author","content":"Physics Infinity"}],["$","meta","4",{"name":"keywords","content":"physics,JEE Advanced,JEE Main,NSEP,INPhO,APhO,IPhO,olympiad physics,class 10 physics,class 11 physics,class 12 physics,Pathfinder,Irodov,FPM classes"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://sg-shrijit-dev.github.io/Physics-Infinity/learn/math-coordinate-geometry/"}],["$","meta","7",{"property":"og:title","content":"Physics Infinity — From Class 10 to IPhO"}],["$","meta","8",{"property":"og:description","content":"A complete physics learning universe. One chapter at a time, from first principles to olympiad mastery."}],["$","meta","9",{"property":"og:site_name","content":"Physics Infinity"}],"$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32"]}]}],null]}],"$L33"]}],"p":"$@34","v":null,"s":"$f"}},"u":"$@35","b":"uoH4Eyk_IWNwMOo3LLG77"}
+36:"/Physics-Infinity/_next/static/chunks/1-zswxv-qt3y8.js"
+37:"/Physics-Infinity/_next/static/chunks/08f0ug0m_6gsp.js"
+38:"/Physics-Infinity/_next/static/chunks/1tik91w13xr_e.js"
+39:I[53140,["$2","$3","$4","$5","$6","$36","$37","$38"],"ChapterRoute"]
+3b:I[97367,["$8"],"OutletBoundary"]
+3d:I[27201,["$8"],"IconMark"]
+3a:T40d,Coordinate geometry is the bridge between a picture and an equation, and physics lives on that bridge. A trajectory is a parabola; a circular orbit is x² + y² = R²; a field line is a curve whose tangent is the field vector. Every time you draw a diagram you are doing geometry, and every time you compute you are doing algebra — coordinate geometry is what lets you move between the two without losing information.
+
+The practical payoff is that geometry can eliminate algebra. If a problem has a symmetry, the equation must respect it, which usually kills half the terms before you write them. If a point lies on a circle, its coordinates are (R cos θ, R sin θ) and the constraint is automatic — you have traded two unknowns for one angle. This is the single most common transformation in olympiad mechanics.
+
+The deeper idea is that coordinates are a choice, not a fact. The physics is coordinate-free; the equations are not. Choosing well is a skill, and it is the skill that separates a two-line solution from a two-page one.17:["$","$21",null,{"fallback":["$","div",null,{"className":"mx-auto max-w-3xl px-4 py-24 text-center text-[13px] text-ink-500","children":"Opening the ladder…"}],"children":["$","$L39",null,{"ch":{"id":"math-coordinate-geometry","title":"Coordinate Geometry & Conics","domain":"foundations","classTag":"10","level":1,"minutes":60,"blurb":"Lines, circles, parabolas and ellipses as the natural language of trajectories and orbits.","why":"Projectile paths are parabolas, orbits are ellipses, and optics uses straight lines with slopes. Coordinates turn pictures into equations you can differentiate.","ideas":["A straight line is y = mx + c; m is the rate of change, c the intercept.","A circle is the set of points at fixed distance — the seed of circular motion.","A projectile traces a parabola; a planet traces an ellipse with the Sun at one focus.","Distance and perpendicular distance formulas appear constantly in field and optics problems."],"formulas":[{"name":"Distance","latex":"d = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}","note":"Magnitude of a displacement vector."},{"name":"Parabola","latex":"y = ax^2 + bx + c","note":"Projectile trajectory with a = −g/(2u²cos²θ)."},{"name":"Circle","latex":"(x-h)^2+(y-k)^2=r^2","note":"Circular motion, field of a charged ring."},{"name":"Ellipse","latex":"\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1","note":"Orbits; a is the semi-major axis."},{"name":"Point–line distance","latex":"d = \\frac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}","note":"Distance of a charge from a line of charge."}],"pitfalls":["Confusing slope with angle — m = tanθ only for the standard axis orientation.","Using the ellipse's semi-minor axis where the semi-major axis belongs in Kepler's law.","Using the angle with the x-axis as θ in the projection of a 3D vector — the direction cosines are what project, and they must satisfy cos²α + cos²β + cos²γ = 1.","Forgetting that the distance formula comes from a perpendicular, not from a straight line to any point on the line."],"tricks":["For a projectile, the trajectory y = x tanθ − gx²/(2u²cos²θ) gives range, height and angle in one equation.","Any point on a circle of radius R is (R cos θ, R sin θ) — that substitution converts a two-unknown constraint into one angle, which is the single most common olympiad simplification."],"history":"Apollonius catalogued conics in 200 BC; Kepler needed 1800 more years to discover that planets obey them.","realWorld":["Satellite ground tracks","Reflector antenna shape","CAD geometry"],"prereqs":[],"exams":["board","jee-main"],"tags":["lines","circles","parabola","ellipse"],"fpmWeek":2,"deepDive":"$3a"}}]}]
+18:["$","script","script-0",{"src":"/Physics-Infinity/_next/static/chunks/1-zswxv-qt3y8.js","async":true}]
+19:["$","script","script-1",{"src":"/Physics-Infinity/_next/static/chunks/08f0ug0m_6gsp.js","async":true}]
+1a:["$","script","script-2",{"src":"/Physics-Infinity/_next/static/chunks/1tik91w13xr_e.js","async":true}]
+1b:["$","$L3b",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@3c"}]}]
+22:["$","meta","10",{"property":"og:locale","content":"en_IN"}]
+23:["$","meta","11",{"property":"og:image","content":"https://sg-shrijit-dev.github.io/Physics-Infinity/opengraph-image?9fad5af8a06c9f72"}]
+24:["$","meta","12",{"property":"og:image:type","content":"image/png"}]
+25:["$","meta","13",{"property":"og:image:width","content":"1200"}]
+26:["$","meta","14",{"property":"og:image:height","content":"630"}]
+27:["$","meta","15",{"property":"og:image:alt","content":"Physics Infinity — from Class 10 to IPhO"}]
+28:["$","meta","16",{"property":"og:type","content":"website"}]
+29:["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}]
+2a:["$","meta","18",{"name":"twitter:title","content":"Physics Infinity — From Class 10 to IPhO"}]
+2b:["$","meta","19",{"name":"twitter:description","content":"61 chapters, twelve stages each, from first principles to olympiad mastery."}]
+2c:["$","meta","20",{"name":"twitter:image","content":"https://sg-shrijit-dev.github.io/Physics-Infinity/opengraph-image?9fad5af8a06c9f72"}]
+2d:["$","meta","21",{"name":"twitter:image:alt","content":"Physics Infinity — from Class 10 to IPhO"}]
+2e:["$","meta","22",{"name":"twitter:image:type","content":"image/png"}]
+2f:["$","meta","23",{"name":"twitter:image:width","content":"1200"}]
+30:["$","meta","24",{"name":"twitter:image:height","content":"630"}]
+31:["$","link","25",{"rel":"icon","href":"/Physics-Infinity/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}]
+32:["$","$L3d","26",{}]
+33:["$","meta",null,{"name":"next-size-adjust","content":""}]
+f:300
+3c:null
+35:true
+f:C
+14:"$undefined"
+11:"$undefined"
+e:"$undefined"
+34:"$undefined"
+1c:"$undefined"

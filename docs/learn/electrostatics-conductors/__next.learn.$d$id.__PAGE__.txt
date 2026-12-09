@@ -1,0 +1,69 @@
+1:"$Sreact.fragment"
+2:"/Physics-Infinity/_next/static/chunks/2sv1-y-ytxlqm.js"
+3:"/Physics-Infinity/_next/static/chunks/2l24usugcg1xe.js"
+4:"/Physics-Infinity/_next/static/chunks/2fp0xognrtk2n.js"
+5:"/Physics-Infinity/_next/static/chunks/0bt6p0_fkgtc7.js"
+6:"/Physics-Infinity/_next/static/chunks/0_cbxkom777sb.js"
+7:I[23429,["$2","$3","$4","$5","$6"],"AppShell"]
+8:"/Physics-Infinity/_next/static/chunks/12zzghlqdi8c5.js"
+9:I[39756,["$8"],"default"]
+a:I[37457,["$8"],"default"]
+b:I[5014,["$2","$3","$4","$5","$6"],"default"]
+c:I[22016,["$2","$3","$4","$5","$6"],""]
+d:I[99209,["$2","$3","$4","$5","$6"],"ServiceWorker"]
+1d:"ViewportBoundary"
+1e:I[97367,["$8"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$8"],"$1f"]
+21:"$Sreact.suspense"
+:HL["/Physics-Infinity/_next/static/chunks/2uwchspd_545x.css","style"]
+f:X
+12:X
+12:C
+16:T412,{"@context":"https://schema.org","@type":["LearningResource","Course"],"name":"Conductors & Electrostatic Shielding","description":"Charge distribution on conductors, induced charges, cavities, shielding and the electrostatic pressure.","educationalLevel":"12","learningResourceType":"12-stage chapter ladder","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT70M","url":"https://sg-shrijit-dev.github.io/Physics-Infinity/learn/electrostatics-conductors","keywords":"conductors, shielding, induced charge, pressure, jee-main, jee-adv, nsep","teaches":["The field inside a conductor in equilibrium is zero.","Charge resides on the outer surface; sharper curvature means higher charge density.","A cavity is shielded from external fields.","The field just outside a conductor is σ/ε₀, normal to the surface."],"provider":{"@type":"Organization","name":"Physics Infinity","sameAs":"https://sg-shrijit-dev.github.io/Physics-Infinity"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT70M"}}15:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$16"}}],"$L17"],["$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$f"}}]]
+13:[["children",{"s":{"n":"id","t":"d","k":"electrostatics-conductors","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@14","v":"$12","s":"$f"},"c":"$Q15"}]]
+10:[["children",{"s":"learn","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@11","v":"$12","s":"$f"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Physics-Infinity/_next/static/chunks/2uwchspd_545x.css","precedence":"next"}],["$","script","script-0",{"src":"/Physics-Infinity/_next/static/chunks/2sv1-y-ytxlqm.js","async":true}],["$","script","script-1",{"src":"/Physics-Infinity/_next/static/chunks/2l24usugcg1xe.js","async":true}],["$","script","script-2",{"src":"/Physics-Infinity/_next/static/chunks/2fp0xognrtk2n.js","async":true}],["$","script","script-3",{"src":"/Physics-Infinity/_next/static/chunks/0bt6p0_fkgtc7.js","async":true}],["$","script","script-4",{"src":"/Physics-Infinity/_next/static/chunks/0_cbxkom777sb.js","async":true}]],["$","html",null,{"lang":"en","className":"h-full antialiased","suppressHydrationWarning":true,"children":["$","body",null,{"className":"min-h-full grain","children":[["$","$L7",null,{"children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}],"notFound":[["$","div",null,{"className":"mx-auto flex min-h-[70vh] max-w-[700px] flex-col items-center justify-center px-6 text-center","children":[["$","span",null,{"className":"grid h-14 w-14 place-items-center rounded-2xl border border-white/12 bg-white/[0.03]","children":["$","$Lb",null,{"icon":{"name":"compass","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z","key":"9ktpf1"}]]},"className":"h-5 w-5 text-ink-300"}]}],["$","div",null,{"className":"mt-6 font-mono text-[11px] uppercase tracking-[0.3em] text-ink-500","children":"404 · off the manifold"}],["$","h1",null,{"className":"display mt-4 text-[clamp(2rem,5vw,3.2rem)] text-white","children":"This coordinate does not exist."}],["$","p",null,{"className":"mt-4 max-w-md text-[14px] leading-relaxed text-ink-400","children":"The page you asked for is not in this universe. It may have been a chapter id that changed, or a link that escaped."}],["$","div",null,{"className":"mt-8 flex flex-wrap justify-center gap-2","children":[["$","$Lc",null,{"href":"/learn","className":"inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-[13px] font-semibold text-ink-950","children":"Open the knowledge tree"}],["$","$Lc",null,{"href":"/","className":"inline-flex h-11 items-center gap-2 rounded-full border border-white/12 px-6 text-[13px] text-ink-200 hover:border-white/25","children":[["$","$Lb",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"className":"h-3.5 w-3.5"}]," Home"]}]]}]]}],[]]}]}],["$","$Ld",null,{}]]}]}]]}],"p":"$@e","v":null,"s":"$f"},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5"}],["$","meta","2",{"name":"theme-color","content":"#05060a"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Conductors & Electrostatic Shielding · Physics Infinity"}],["$","meta","1",{"name":"description","content":"Charge distribution on conductors, induced charges, cavities, shielding and the electrostatic pressure. Learn Conductors & Electrostatic Shielding from fundamentals to JEE Advanced and olympiad level."}],["$","meta","2",{"name":"application-name","content":"Physics Infinity"}],["$","meta","3",{"name":"author","content":"Physics Infinity"}],["$","meta","4",{"name":"keywords","content":"physics,JEE Advanced,JEE Main,NSEP,INPhO,APhO,IPhO,olympiad physics,class 10 physics,class 11 physics,class 12 physics,Pathfinder,Irodov,FPM classes"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://sg-shrijit-dev.github.io/Physics-Infinity/learn/electrostatics-conductors/"}],["$","meta","7",{"property":"og:title","content":"Physics Infinity — From Class 10 to IPhO"}],["$","meta","8",{"property":"og:description","content":"A complete physics learning universe. One chapter at a time, from first principles to olympiad mastery."}],"$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33"]}]}],null]}],"$L34"]}],"p":"$@35","v":null,"s":"$f"}},"u":"$@36","b":"uoH4Eyk_IWNwMOo3LLG77"}
+37:"/Physics-Infinity/_next/static/chunks/1-zswxv-qt3y8.js"
+38:"/Physics-Infinity/_next/static/chunks/08f0ug0m_6gsp.js"
+39:"/Physics-Infinity/_next/static/chunks/1tik91w13xr_e.js"
+3a:I[53140,["$2","$3","$4","$5","$6","$37","$38","$39"],"ChapterRoute"]
+3c:I[97367,["$8"],"OutletBoundary"]
+3e:I[27201,["$8"],"IconMark"]
+3b:T40f,A conductor in electrostatics is defined by one property: charges are free to move, so the field inside must be zero in equilibrium. Everything else follows, and it follows quickly.
+
+The field is zero inside, so the potential is constant throughout the volume, so the surface is an equipotential. The field just outside must be perpendicular to that surface — any tangential component would push charges along it. The field just outside is σ/ε₀, and this is where the factor of two differs from a thin sheet: a conductor has no field behind the surface, so all the flux exits one face.
+
+Shielding follows. A hollow conductor with no charge inside has zero field in the cavity regardless of what is happening outside, which is why a car protects you from lightning and a Faraday cage protects a sensitive amplifier. The converse — a charge inside a hollow conductor — is what makes the field outside independent of its position inside, and that is the reason the inside of a conductor can be a perfect screening room for a source.17:["$","$21",null,{"fallback":["$","div",null,{"className":"mx-auto max-w-3xl px-4 py-24 text-center text-[13px] text-ink-500","children":"Opening the ladder…"}],"children":["$","$L3a",null,{"ch":{"id":"electrostatics-conductors","title":"Conductors & Electrostatic Shielding","domain":"electricity","classTag":"12","level":4,"minutes":70,"blurb":"Charge distribution on conductors, induced charges, cavities, shielding and the electrostatic pressure.","why":"Conductor problems test whether you can apply Gauss's law qualitatively. They are among the most elegant questions in JEE Advanced.","ideas":["The field inside a conductor in equilibrium is zero.","Charge resides on the outer surface; sharper curvature means higher charge density.","A cavity is shielded from external fields.","The field just outside a conductor is σ/ε₀, normal to the surface."],"formulas":[{"name":"Field just outside","latex":"E = \\frac{\\sigma}{\\epsilon_0}","note":"Normal to the surface."},{"name":"Electrostatic pressure","latex":"P = \\frac{\\sigma^2}{2\\epsilon_0}","note":"Outward on the surface."},{"name":"Spherical shell","latex":"V_{inside} = \\frac{kQ}{R}","note":"Constant inside."},{"name":"Field near a curved conductor","latex":"E \\propto \\frac{1}{r}","note":"Charge density rises as the radius of curvature falls."},{"name":"Capacitance of an isolated sphere","latex":"C = 4\\pi\\epsilon_0 R","note":"The reference case for capacitance."},{"name":"Potential of a charged shell (inside)","latex":"V = \\frac{kQ}{R}","note":"Constant inside, so the field is zero there."},{"name":"Force between capacitor plates","latex":"F = \\frac{\\sigma^2 A}{2\\epsilon_0}","note":"Half the field acts on the other plate."},{"name":"Boundary condition","latex":"E_{1n} = E_{2n}\\cdot\\frac{\\epsilon_2}{\\epsilon_1}","note":"D is continuous across an interface, E is not."}],"pitfalls":["Placing net charge inside a conductor rather than on its surface.","Ignoring the charge that appears on cavity walls.","Using σ/2ε₀ for the field just outside a conductor — there is no field behind the surface, so all the flux exits one face and the factor of 2 disappears.","Believing the field inside a hollow conductor is zero when a charge is inside it — the cavity field is not zero, only the field in the metal is."],"tricks":["For a conductor with a cavity holding charge q, the outer surface must carry the total charge.","Two connected spheres share charge in proportion to their radii, not surface areas.","Charge concentrates where the surface curves most sharply — that is why lightning rods are pointed and why a sphere's charge is uniform."],"history":"Faraday's ice-pail experiment (1836) proved charge resides on the outside; the shielding principle now protects every electronic device.","realWorld":["Faraday cages","Coaxial cable shielding","Lightning rods"],"prereqs":["electrostatics","electric-potential"],"exams":["jee-main","jee-adv","nsep"],"tags":["conductors","shielding","induced charge","pressure"],"fpmWeek":29,"deepDive":"$3b"}}]}]
+18:["$","script","script-0",{"src":"/Physics-Infinity/_next/static/chunks/1-zswxv-qt3y8.js","async":true}]
+19:["$","script","script-1",{"src":"/Physics-Infinity/_next/static/chunks/08f0ug0m_6gsp.js","async":true}]
+1a:["$","script","script-2",{"src":"/Physics-Infinity/_next/static/chunks/1tik91w13xr_e.js","async":true}]
+1b:["$","$L3c",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@3d"}]}]
+22:["$","meta","9",{"property":"og:site_name","content":"Physics Infinity"}]
+23:["$","meta","10",{"property":"og:locale","content":"en_IN"}]
+24:["$","meta","11",{"property":"og:image","content":"https://sg-shrijit-dev.github.io/Physics-Infinity/opengraph-image?9fad5af8a06c9f72"}]
+25:["$","meta","12",{"property":"og:image:type","content":"image/png"}]
+26:["$","meta","13",{"property":"og:image:width","content":"1200"}]
+27:["$","meta","14",{"property":"og:image:height","content":"630"}]
+28:["$","meta","15",{"property":"og:image:alt","content":"Physics Infinity — from Class 10 to IPhO"}]
+29:["$","meta","16",{"property":"og:type","content":"website"}]
+2a:["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}]
+2b:["$","meta","18",{"name":"twitter:title","content":"Physics Infinity — From Class 10 to IPhO"}]
+2c:["$","meta","19",{"name":"twitter:description","content":"61 chapters, twelve stages each, from first principles to olympiad mastery."}]
+2d:["$","meta","20",{"name":"twitter:image","content":"https://sg-shrijit-dev.github.io/Physics-Infinity/opengraph-image?9fad5af8a06c9f72"}]
+2e:["$","meta","21",{"name":"twitter:image:alt","content":"Physics Infinity — from Class 10 to IPhO"}]
+2f:["$","meta","22",{"name":"twitter:image:type","content":"image/png"}]
+30:["$","meta","23",{"name":"twitter:image:width","content":"1200"}]
+31:["$","meta","24",{"name":"twitter:image:height","content":"630"}]
+32:["$","link","25",{"rel":"icon","href":"/Physics-Infinity/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}]
+33:["$","$L3e","26",{}]
+34:["$","meta",null,{"name":"next-size-adjust","content":""}]
+f:300
+3d:null
+36:true
+f:C
+14:"$undefined"
+11:"$undefined"
+e:"$undefined"
+35:"$undefined"
+1c:"$undefined"

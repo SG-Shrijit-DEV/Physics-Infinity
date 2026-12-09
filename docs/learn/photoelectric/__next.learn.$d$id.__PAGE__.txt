@@ -1,0 +1,68 @@
+1:"$Sreact.fragment"
+2:"/Physics-Infinity/_next/static/chunks/2sv1-y-ytxlqm.js"
+3:"/Physics-Infinity/_next/static/chunks/2l24usugcg1xe.js"
+4:"/Physics-Infinity/_next/static/chunks/2fp0xognrtk2n.js"
+5:"/Physics-Infinity/_next/static/chunks/0bt6p0_fkgtc7.js"
+6:"/Physics-Infinity/_next/static/chunks/0_cbxkom777sb.js"
+7:I[23429,["$2","$3","$4","$5","$6"],"AppShell"]
+8:"/Physics-Infinity/_next/static/chunks/12zzghlqdi8c5.js"
+9:I[39756,["$8"],"default"]
+a:I[37457,["$8"],"default"]
+b:I[5014,["$2","$3","$4","$5","$6"],"default"]
+c:I[22016,["$2","$3","$4","$5","$6"],""]
+d:I[99209,["$2","$3","$4","$5","$6"],"ServiceWorker"]
+1d:"ViewportBoundary"
+1e:I[97367,["$8"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$8"],"$1f"]
+21:"$Sreact.suspense"
+:HL["/Physics-Infinity/_next/static/chunks/2uwchspd_545x.css","style"]
+f:X
+12:X
+12:C
+16:T412,{"@context":"https://schema.org","@type":["LearningResource","Course"],"name":"Quantum Concepts & Photoelectric Effect","description":"Quantisation of energy, photons, work function, stopping potential and the Compton effect.","educationalLevel":"12","learningResourceType":"12-stage chapter ladder","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT90M","url":"https://sg-shrijit-dev.github.io/Physics-Infinity/learn/photoelectric","keywords":"photons, work function, de Broglie, Compton, board, jee-main, jee-adv, nsep","teaches":["Light delivers energy in packets of energy hf.","Below the threshold frequency, no electrons are emitted regardless of intensity.","Kinetic energy of photoelectrons depends on frequency, not intensity.","Compton scattering shows a photon behaving as a particle with momentum."],"provider":{"@type":"Organization","name":"Physics Infinity","sameAs":"https://sg-shrijit-dev.github.io/Physics-Infinity"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT90M"}}15:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$16"}}],"$L17"],["$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$f"}}]]
+13:[["children",{"s":{"n":"id","t":"d","k":"photoelectric","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@14","v":"$12","s":"$f"},"c":"$Q15"}]]
+10:[["children",{"s":"learn","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@11","v":"$12","s":"$f"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Physics-Infinity/_next/static/chunks/2uwchspd_545x.css","precedence":"next"}],["$","script","script-0",{"src":"/Physics-Infinity/_next/static/chunks/2sv1-y-ytxlqm.js","async":true}],["$","script","script-1",{"src":"/Physics-Infinity/_next/static/chunks/2l24usugcg1xe.js","async":true}],["$","script","script-2",{"src":"/Physics-Infinity/_next/static/chunks/2fp0xognrtk2n.js","async":true}],["$","script","script-3",{"src":"/Physics-Infinity/_next/static/chunks/0bt6p0_fkgtc7.js","async":true}],["$","script","script-4",{"src":"/Physics-Infinity/_next/static/chunks/0_cbxkom777sb.js","async":true}]],["$","html",null,{"lang":"en","className":"h-full antialiased","suppressHydrationWarning":true,"children":["$","body",null,{"className":"min-h-full grain","children":[["$","$L7",null,{"children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}],"notFound":[["$","div",null,{"className":"mx-auto flex min-h-[70vh] max-w-[700px] flex-col items-center justify-center px-6 text-center","children":[["$","span",null,{"className":"grid h-14 w-14 place-items-center rounded-2xl border border-white/12 bg-white/[0.03]","children":["$","$Lb",null,{"icon":{"name":"compass","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z","key":"9ktpf1"}]]},"className":"h-5 w-5 text-ink-300"}]}],["$","div",null,{"className":"mt-6 font-mono text-[11px] uppercase tracking-[0.3em] text-ink-500","children":"404 · off the manifold"}],["$","h1",null,{"className":"display mt-4 text-[clamp(2rem,5vw,3.2rem)] text-white","children":"This coordinate does not exist."}],["$","p",null,{"className":"mt-4 max-w-md text-[14px] leading-relaxed text-ink-400","children":"The page you asked for is not in this universe. It may have been a chapter id that changed, or a link that escaped."}],["$","div",null,{"className":"mt-8 flex flex-wrap justify-center gap-2","children":[["$","$Lc",null,{"href":"/learn","className":"inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-[13px] font-semibold text-ink-950","children":"Open the knowledge tree"}],["$","$Lc",null,{"href":"/","className":"inline-flex h-11 items-center gap-2 rounded-full border border-white/12 px-6 text-[13px] text-ink-200 hover:border-white/25","children":[["$","$Lb",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"className":"h-3.5 w-3.5"}]," Home"]}]]}]]}],[]]}]}],["$","$Ld",null,{}]]}]}]]}],"p":"$@e","v":null,"s":"$f"},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5"}],["$","meta","2",{"name":"theme-color","content":"#05060a"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Quantum Concepts & Photoelectric Effect · Physics Infinity"}],["$","meta","1",{"name":"description","content":"Quantisation of energy, photons, work function, stopping potential and the Compton effect. Learn Quantum Concepts & Photoelectric Effect from fundamentals to JEE Advanced and olympiad level."}],["$","meta","2",{"name":"application-name","content":"Physics Infinity"}],["$","meta","3",{"name":"author","content":"Physics Infinity"}],["$","meta","4",{"name":"keywords","content":"physics,JEE Advanced,JEE Main,NSEP,INPhO,APhO,IPhO,olympiad physics,class 10 physics,class 11 physics,class 12 physics,Pathfinder,Irodov,FPM classes"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://sg-shrijit-dev.github.io/Physics-Infinity/learn/photoelectric/"}],["$","meta","7",{"property":"og:title","content":"Physics Infinity — From Class 10 to IPhO"}],["$","meta","8",{"property":"og:description","content":"A complete physics learning universe. One chapter at a time, from first principles to olympiad mastery."}],["$","meta","9",{"property":"og:site_name","content":"Physics Infinity"}],"$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32"]}]}],null]}],"$L33"]}],"p":"$@34","v":null,"s":"$f"}},"u":"$@35","b":"uoH4Eyk_IWNwMOo3LLG77"}
+36:"/Physics-Infinity/_next/static/chunks/1-zswxv-qt3y8.js"
+37:"/Physics-Infinity/_next/static/chunks/08f0ug0m_6gsp.js"
+38:"/Physics-Infinity/_next/static/chunks/1tik91w13xr_e.js"
+39:I[53140,["$2","$3","$4","$5","$6","$36","$37","$38"],"ChapterRoute"]
+3b:I[97367,["$8"],"OutletBoundary"]
+3d:I[27201,["$8"],"IconMark"]
+3a:T450,The photoelectric effect is the cleanest evidence for photons, because it breaks a wave theory that can be refuted in three measurements. Intensity does not raise the maximum energy, frequency does. The threshold frequency is instantaneous, not a gradual build-up. The stopping potential is linear in frequency with slope h/e — for every metal.
+
+Einstein's explanation is almost embarrassingly simple: light arrives in quanta of energy hν, one quantum ejects one electron, and the electron's maximum kinetic energy is the quantum energy minus the work function. That single equation won him the Nobel Prize, and it introduced the photon as a real object rather than a bookkeeping device.
+
+The wider significance is the collapse of the classical picture. A wave's energy is spread continuously over its front; a quantum's is concentrated. Millikan verified the equation precisely, and in doing so hardened the evidence that light is genuinely quantised — including the fact that the electrons are emitted with no delay, and that a photon with slightly less than the work function does nothing at all.17:["$","$21",null,{"fallback":["$","div",null,{"className":"mx-auto max-w-3xl px-4 py-24 text-center text-[13px] text-ink-500","children":"Opening the ladder…"}],"children":["$","$L39",null,{"ch":{"id":"photoelectric","title":"Quantum Concepts & Photoelectric Effect","domain":"modern","classTag":"12","level":3,"minutes":90,"blurb":"Quantisation of energy, photons, work function, stopping potential and the Compton effect.","why":"This is where classical physics breaks. The observation that light behaves as a stream of particles is the birth of quantum mechanics.","ideas":["Light delivers energy in packets of energy hf.","Below the threshold frequency, no electrons are emitted regardless of intensity.","Kinetic energy of photoelectrons depends on frequency, not intensity.","Compton scattering shows a photon behaving as a particle with momentum."],"formulas":[{"name":"Photon energy","latex":"E = hf = \\frac{hc}{\\lambda}","note":"hc ≈ 1240 eV·nm."},{"name":"Einstein equation","latex":"K_{max} = hf - \\phi","note":"φ is the work function."},{"name":"Stopping potential","latex":"eV_0 = K_{max}","note":"Retarding potential that stops emission."},{"name":"Threshold frequency","latex":"f_0 = \\frac{\\phi}{h}","note":"No emission below f₀."},{"name":"de Broglie","latex":"\\lambda = \\frac{h}{p}","note":"Matter has wavelength."},{"name":"Compton shift","latex":"\\Delta\\lambda = \\frac{h}{m_ec}(1-\\cos\\theta)","note":"≈ 2.43 pm at 180°."}],"pitfalls":["Thinking brighter light gives faster electrons — it gives more electrons.","Forgetting to convert eV to joules when using SI values.","Using kinetic energy of the emitted electron at the surface rather than inside the metal."],"tricks":["A graph of K_max vs f is a straight line with slope h and intercept −φ.","hc = 1240 eV·nm is the most useful constant in this chapter."],"history":"Planck quantised energy in 1900 for blackbody radiation; Einstein took the next step in 1905 and won the Nobel for it.","realWorld":["Solar cells","Photomultipliers","Digital cameras"],"prereqs":["em-waves","work-energy-power"],"exams":["board","jee-main","jee-adv","nsep"],"tags":["photons","work function","de Broglie","Compton"],"fpmWeek":39,"videos":[{"id":"ebOF14qP21k","title":"MODERN PHYSICS in One Shot — All Concepts & PYQs","channel":"JEE Wallah","length":"5h 58m","kind":"jee"}],"deepDive":"$3a"}}]}]
+18:["$","script","script-0",{"src":"/Physics-Infinity/_next/static/chunks/1-zswxv-qt3y8.js","async":true}]
+19:["$","script","script-1",{"src":"/Physics-Infinity/_next/static/chunks/08f0ug0m_6gsp.js","async":true}]
+1a:["$","script","script-2",{"src":"/Physics-Infinity/_next/static/chunks/1tik91w13xr_e.js","async":true}]
+1b:["$","$L3b",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@3c"}]}]
+22:["$","meta","10",{"property":"og:locale","content":"en_IN"}]
+23:["$","meta","11",{"property":"og:image","content":"https://sg-shrijit-dev.github.io/Physics-Infinity/opengraph-image?9fad5af8a06c9f72"}]
+24:["$","meta","12",{"property":"og:image:type","content":"image/png"}]
+25:["$","meta","13",{"property":"og:image:width","content":"1200"}]
+26:["$","meta","14",{"property":"og:image:height","content":"630"}]
+27:["$","meta","15",{"property":"og:image:alt","content":"Physics Infinity — from Class 10 to IPhO"}]
+28:["$","meta","16",{"property":"og:type","content":"website"}]
+29:["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}]
+2a:["$","meta","18",{"name":"twitter:title","content":"Physics Infinity — From Class 10 to IPhO"}]
+2b:["$","meta","19",{"name":"twitter:description","content":"61 chapters, twelve stages each, from first principles to olympiad mastery."}]
+2c:["$","meta","20",{"name":"twitter:image","content":"https://sg-shrijit-dev.github.io/Physics-Infinity/opengraph-image?9fad5af8a06c9f72"}]
+2d:["$","meta","21",{"name":"twitter:image:alt","content":"Physics Infinity — from Class 10 to IPhO"}]
+2e:["$","meta","22",{"name":"twitter:image:type","content":"image/png"}]
+2f:["$","meta","23",{"name":"twitter:image:width","content":"1200"}]
+30:["$","meta","24",{"name":"twitter:image:height","content":"630"}]
+31:["$","link","25",{"rel":"icon","href":"/Physics-Infinity/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}]
+32:["$","$L3d","26",{}]
+33:["$","meta",null,{"name":"next-size-adjust","content":""}]
+f:300
+3c:null
+35:true
+f:C
+14:"$undefined"
+11:"$undefined"
+e:"$undefined"
+34:"$undefined"
+1c:"$undefined"

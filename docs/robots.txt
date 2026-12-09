@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /fpm/schedule
+Disallow: /dashboard
+Disallow: /practice/run
+
+Sitemap: https://sg-shrijit-dev.github.io/Physics-Infinity/sitemap.xml
