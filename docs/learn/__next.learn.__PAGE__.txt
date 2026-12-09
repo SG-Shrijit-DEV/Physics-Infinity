@@ -1,0 +1,53 @@
+1:"$Sreact.fragment"
+2:"/Physics-Infinity/_next/static/chunks/2sv1-y-ytxlqm.js"
+3:"/Physics-Infinity/_next/static/chunks/2l24usugcg1xe.js"
+4:"/Physics-Infinity/_next/static/chunks/2fp0xognrtk2n.js"
+5:"/Physics-Infinity/_next/static/chunks/0bt6p0_fkgtc7.js"
+6:"/Physics-Infinity/_next/static/chunks/0_cbxkom777sb.js"
+7:I[23429,["$2","$3","$4","$5","$6"],"AppShell"]
+8:"/Physics-Infinity/_next/static/chunks/12zzghlqdi8c5.js"
+9:I[39756,["$8"],"default"]
+a:I[37457,["$8"],"default"]
+b:I[5014,["$2","$3","$4","$5","$6"],"default"]
+c:I[22016,["$2","$3","$4","$5","$6"],""]
+d:I[99209,["$2","$3","$4","$5","$6"],"ServiceWorker"]
+14:"/Physics-Infinity/_next/static/chunks/3qm46j96uvhj3.js"
+15:I[95667,["$2","$3","$4","$5","$6","$14"],"ChapterBrowser"]
+16:I[97367,["$8"],"OutletBoundary"]
+17:"$Sreact.suspense"
+1a:"ViewportBoundary"
+1b:I[97367,["$8"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[97367,["$8"],"$1c"]
+:HL["/Physics-Infinity/_next/static/chunks/2uwchspd_545x.css","style"]
+f:X
+12:X
+12:C
+13:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-8","children":[["$","div",null,{"className":"flex items-center gap-3","children":[["$","span",null,{"className":"h-1 w-1 rounded-full bg-plasma-400 shadow-[0_0_12px_2px_rgba(91,141,255,0.8)]"}],["$","span",null,{"className":"eyebrow","children":"Physics knowledge tree"}]]}],["$","h1",null,{"className":"display mt-5 max-w-3xl text-[clamp(2.2rem,5vw,3.6rem)] text-white","children":"Learn one chapter completely, from fundamentals to olympiad."}],["$","p",null,{"className":"mt-5 max-w-2xl text-[15px] leading-relaxed text-ink-300","children":[61," chapters · ",347," formulas · roughly ","98h 35m"," of focused study. Class tags show where a concept first appears — they are never a wall. Pick any chapter and climb its ladder in order."]}],["$","div",null,{"className":"mt-10","children":["$","$L15",null,{}]}]]}],[["$","script","script-0",{"src":"/Physics-Infinity/_next/static/chunks/3qm46j96uvhj3.js","async":true}]],["$","$L16",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@18"}]}]]}],"p":"$@19","v":null,"s":"$f"}}]]
+10:[["children",{"s":"learn","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@11","v":"$12","s":"$f"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Physics-Infinity/_next/static/chunks/2uwchspd_545x.css","precedence":"next"}],["$","script","script-0",{"src":"/Physics-Infinity/_next/static/chunks/2sv1-y-ytxlqm.js","async":true}],["$","script","script-1",{"src":"/Physics-Infinity/_next/static/chunks/2l24usugcg1xe.js","async":true}],["$","script","script-2",{"src":"/Physics-Infinity/_next/static/chunks/2fp0xognrtk2n.js","async":true}],["$","script","script-3",{"src":"/Physics-Infinity/_next/static/chunks/0bt6p0_fkgtc7.js","async":true}],["$","script","script-4",{"src":"/Physics-Infinity/_next/static/chunks/0_cbxkom777sb.js","async":true}]],["$","html",null,{"lang":"en","className":"h-full antialiased","suppressHydrationWarning":true,"children":["$","body",null,{"className":"min-h-full grain","children":[["$","$L7",null,{"children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}],"notFound":[["$","div",null,{"className":"mx-auto flex min-h-[70vh] max-w-[700px] flex-col items-center justify-center px-6 text-center","children":[["$","span",null,{"className":"grid h-14 w-14 place-items-center rounded-2xl border border-white/12 bg-white/[0.03]","children":["$","$Lb",null,{"icon":{"name":"compass","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z","key":"9ktpf1"}]]},"className":"h-5 w-5 text-ink-300"}]}],["$","div",null,{"className":"mt-6 font-mono text-[11px] uppercase tracking-[0.3em] text-ink-500","children":"404 · off the manifold"}],["$","h1",null,{"className":"display mt-4 text-[clamp(2rem,5vw,3.2rem)] text-white","children":"This coordinate does not exist."}],["$","p",null,{"className":"mt-4 max-w-md text-[14px] leading-relaxed text-ink-400","children":"The page you asked for is not in this universe. It may have been a chapter id that changed, or a link that escaped."}],["$","div",null,{"className":"mt-8 flex flex-wrap justify-center gap-2","children":[["$","$Lc",null,{"href":"/learn","className":"inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-[13px] font-semibold text-ink-950","children":"Open the knowledge tree"}],["$","$Lc",null,{"href":"/","className":"inline-flex h-11 items-center gap-2 rounded-full border border-white/12 px-6 text-[13px] text-ink-200 hover:border-white/25","children":[["$","$Lb",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"className":"h-3.5 w-3.5"}]," Home"]}]]}]]}],[]]}]}],["$","$Ld",null,{}]]}]}]]}],"p":"$@e","v":null,"s":"$f"},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5"}],["$","meta","2",{"name":"theme-color","content":"#05060a"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"The Knowledge Tree · Physics Infinity"}],["$","meta","1",{"name":"description","content":"Every physics chapter as one interconnected tree — 61 chapters from measurement to quantum mechanics, each with a 12-stage learning ladder."}],["$","meta","2",{"name":"application-name","content":"Physics Infinity"}],["$","meta","3",{"name":"author","content":"Physics Infinity"}],["$","meta","4",{"name":"keywords","content":"physics,JEE Advanced,JEE Main,NSEP,INPhO,APhO,IPhO,olympiad physics,class 10 physics,class 11 physics,class 12 physics,Pathfinder,Irodov,FPM classes"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://sg-shrijit-dev.github.io/Physics-Infinity/"}],["$","meta","7",{"property":"og:title","content":"Physics Infinity — From Class 10 to IPhO"}],["$","meta","8",{"property":"og:description","content":"A complete physics learning universe. One chapter at a time, from first principles to olympiad mastery."}],["$","meta","9",{"property":"og:site_name","content":"Physics Infinity"}],["$","meta","10",{"property":"og:locale","content":"en_IN"}],["$","meta","11",{"property":"og:image","content":"https://sg-shrijit-dev.github.io/Physics-Infinity/opengraph-image?9fad5af8a06c9f72"}],"$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c"]}]}],null]}],"$L2d"]}],"p":"$@2e","v":null,"s":"$f"}},"u":"$@2f","b":"uoH4Eyk_IWNwMOo3LLG77"}
+30:I[27201,["$8"],"IconMark"]
+18:null
+1e:["$","meta","12",{"property":"og:image:type","content":"image/png"}]
+1f:["$","meta","13",{"property":"og:image:width","content":"1200"}]
+20:["$","meta","14",{"property":"og:image:height","content":"630"}]
+21:["$","meta","15",{"property":"og:image:alt","content":"Physics Infinity — from Class 10 to IPhO"}]
+22:["$","meta","16",{"property":"og:type","content":"website"}]
+23:["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}]
+24:["$","meta","18",{"name":"twitter:title","content":"Physics Infinity — From Class 10 to IPhO"}]
+25:["$","meta","19",{"name":"twitter:description","content":"61 chapters, twelve stages each, from first principles to olympiad mastery."}]
+26:["$","meta","20",{"name":"twitter:image","content":"https://sg-shrijit-dev.github.io/Physics-Infinity/opengraph-image?9fad5af8a06c9f72"}]
+27:["$","meta","21",{"name":"twitter:image:alt","content":"Physics Infinity — from Class 10 to IPhO"}]
+28:["$","meta","22",{"name":"twitter:image:type","content":"image/png"}]
+29:["$","meta","23",{"name":"twitter:image:width","content":"1200"}]
+2a:["$","meta","24",{"name":"twitter:image:height","content":"630"}]
+2b:["$","link","25",{"rel":"icon","href":"/Physics-Infinity/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}]
+2c:["$","$L30","26",{}]
+2d:["$","meta",null,{"name":"next-size-adjust","content":""}]
+f:300
+2f:true
+f:C
+11:"$undefined"
+e:"$undefined"
+2e:"$undefined"
+19:"$undefined"

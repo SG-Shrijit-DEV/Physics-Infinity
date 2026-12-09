@@ -1,0 +1,68 @@
+1:"$Sreact.fragment"
+2:"/Physics-Infinity/_next/static/chunks/2sv1-y-ytxlqm.js"
+3:"/Physics-Infinity/_next/static/chunks/2l24usugcg1xe.js"
+4:"/Physics-Infinity/_next/static/chunks/2fp0xognrtk2n.js"
+5:"/Physics-Infinity/_next/static/chunks/0bt6p0_fkgtc7.js"
+6:"/Physics-Infinity/_next/static/chunks/0_cbxkom777sb.js"
+7:I[23429,["$2","$3","$4","$5","$6"],"AppShell"]
+8:"/Physics-Infinity/_next/static/chunks/12zzghlqdi8c5.js"
+9:I[39756,["$8"],"default"]
+a:I[37457,["$8"],"default"]
+b:I[5014,["$2","$3","$4","$5","$6"],"default"]
+c:I[22016,["$2","$3","$4","$5","$6"],""]
+d:I[99209,["$2","$3","$4","$5","$6"],"ServiceWorker"]
+1c:"ViewportBoundary"
+1d:I[97367,["$8"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$8"],"$1e"]
+20:"$Sreact.suspense"
+:HL["/Physics-Infinity/_next/static/chunks/2uwchspd_545x.css","style"]
+f:X
+12:X
+12:C
+15:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":[\"LearningResource\",\"Course\"],\"name\":\"Thermal Expansion & Calorimetry\",\"description\":\"Linear and volumetric expansion, anomalous water, specific heat, latent heat and mixtures.\",\"educationalLevel\":\"11\",\"learningResourceType\":\"12-stage chapter ladder\",\"inLanguage\":\"en\",\"isAccessibleForFree\":true,\"timeRequired\":\"PT80M\",\"url\":\"https://sg-shrijit-dev.github.io/Physics-Infinity/learn/thermal-expansion\",\"keywords\":\"expansion, specific heat, latent heat, mixtures, board, jee-main\",\"teaches\":[\"Solids expand linearly; volumes expand three times as fast.\",\"Water is anomalous between 0 °C and 4 °C, which is why lakes freeze from the top.\",\"Heat gained equals heat lost in an insulated mixture.\",\"Latent heat changes phase without changing temperature.\"],\"provider\":{\"@type\":\"Organization\",\"name\":\"Physics Infinity\",\"sameAs\":\"https://sg-shrijit-dev.github.io/Physics-Infinity\"},\"hasCourseInstance\":{\"@type\":\"CourseInstance\",\"courseMode\":\"online\",\"courseWorkload\":\"PT80M\"}}"}}],"$L16"],["$L17","$L18","$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$f"}}]]
+13:[["children",{"s":{"n":"id","t":"d","k":"thermal-expansion","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@14","v":"$12","s":"$f"},"c":"$Q15"}]]
+10:[["children",{"s":"learn","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@11","v":"$12","s":"$f"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Physics-Infinity/_next/static/chunks/2uwchspd_545x.css","precedence":"next"}],["$","script","script-0",{"src":"/Physics-Infinity/_next/static/chunks/2sv1-y-ytxlqm.js","async":true}],["$","script","script-1",{"src":"/Physics-Infinity/_next/static/chunks/2l24usugcg1xe.js","async":true}],["$","script","script-2",{"src":"/Physics-Infinity/_next/static/chunks/2fp0xognrtk2n.js","async":true}],["$","script","script-3",{"src":"/Physics-Infinity/_next/static/chunks/0bt6p0_fkgtc7.js","async":true}],["$","script","script-4",{"src":"/Physics-Infinity/_next/static/chunks/0_cbxkom777sb.js","async":true}]],["$","html",null,{"lang":"en","className":"h-full antialiased","suppressHydrationWarning":true,"children":["$","body",null,{"className":"min-h-full grain","children":[["$","$L7",null,{"children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}],"notFound":[["$","div",null,{"className":"mx-auto flex min-h-[70vh] max-w-[700px] flex-col items-center justify-center px-6 text-center","children":[["$","span",null,{"className":"grid h-14 w-14 place-items-center rounded-2xl border border-white/12 bg-white/[0.03]","children":["$","$Lb",null,{"icon":{"name":"compass","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z","key":"9ktpf1"}]]},"className":"h-5 w-5 text-ink-300"}]}],["$","div",null,{"className":"mt-6 font-mono text-[11px] uppercase tracking-[0.3em] text-ink-500","children":"404 · off the manifold"}],["$","h1",null,{"className":"display mt-4 text-[clamp(2rem,5vw,3.2rem)] text-white","children":"This coordinate does not exist."}],["$","p",null,{"className":"mt-4 max-w-md text-[14px] leading-relaxed text-ink-400","children":"The page you asked for is not in this universe. It may have been a chapter id that changed, or a link that escaped."}],["$","div",null,{"className":"mt-8 flex flex-wrap justify-center gap-2","children":[["$","$Lc",null,{"href":"/learn","className":"inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-[13px] font-semibold text-ink-950","children":"Open the knowledge tree"}],["$","$Lc",null,{"href":"/","className":"inline-flex h-11 items-center gap-2 rounded-full border border-white/12 px-6 text-[13px] text-ink-200 hover:border-white/25","children":[["$","$Lb",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"className":"h-3.5 w-3.5"}]," Home"]}]]}]]}],[]]}]}],["$","$Ld",null,{}]]}]}]]}],"p":"$@e","v":null,"s":"$f"},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5"}],["$","meta","2",{"name":"theme-color","content":"#05060a"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Thermal Expansion & Calorimetry · Physics Infinity"}],["$","meta","1",{"name":"description","content":"Linear and volumetric expansion, anomalous water, specific heat, latent heat and mixtures. Learn Thermal Expansion & Calorimetry from fundamentals to JEE Advanced and olympiad level."}],["$","meta","2",{"name":"application-name","content":"Physics Infinity"}],["$","meta","3",{"name":"author","content":"Physics Infinity"}],["$","meta","4",{"name":"keywords","content":"physics,JEE Advanced,JEE Main,NSEP,INPhO,APhO,IPhO,olympiad physics,class 10 physics,class 11 physics,class 12 physics,Pathfinder,Irodov,FPM classes"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://sg-shrijit-dev.github.io/Physics-Infinity/learn/thermal-expansion/"}],["$","meta","7",{"property":"og:title","content":"Physics Infinity — From Class 10 to IPhO"}],["$","meta","8",{"property":"og:description","content":"A complete physics learning universe. One chapter at a time, from first principles to olympiad mastery."}],["$","meta","9",{"property":"og:site_name","content":"Physics Infinity"}],"$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31"]}]}],null]}],"$L32"]}],"p":"$@33","v":null,"s":"$f"}},"u":"$@34","b":"uoH4Eyk_IWNwMOo3LLG77"}
+35:"/Physics-Infinity/_next/static/chunks/1-zswxv-qt3y8.js"
+36:"/Physics-Infinity/_next/static/chunks/08f0ug0m_6gsp.js"
+37:"/Physics-Infinity/_next/static/chunks/1tik91w13xr_e.js"
+38:I[53140,["$2","$3","$4","$5","$6","$35","$36","$37"],"ChapterRoute"]
+3a:I[97367,["$8"],"OutletBoundary"]
+3c:I[27201,["$8"],"IconMark"]
+39:T426,Almost nothing in engineering is designed for the temperature it will be at. Bridges have expansion joints because steel grows by a millimetre per metre per fifty degrees, and over a kilometre that is half a metre. Railway lines buckle for the same reason, and a bimetallic strip is a thermometer made of the same fact.
+
+The physics is that the interatomic potential is not symmetric. Pull two atoms apart and the restoring force is weaker than when you push them together, so as thermal vibration grows, the average separation grows with it. That asymmetry is why nearly every material expands when heated, and why water is the famous exception below 4 °C — hydrogen bonding changes the packing.
+
+The examinable content is the compensation of two expansions. A pendulum clock runs slow in summer; a compensated pendulum uses metals with different coefficients. A bimetallic strip bends because the two metals expand by different amounts. Every one of these is a linear-superposition argument, and once you see it that way the formulae are almost unnecessary.16:["$","$20",null,{"fallback":["$","div",null,{"className":"mx-auto max-w-3xl px-4 py-24 text-center text-[13px] text-ink-500","children":"Opening the ladder…"}],"children":["$","$L38",null,{"ch":{"id":"thermal-expansion","title":"Thermal Expansion & Calorimetry","domain":"fluids-thermal","classTag":"11","level":2,"minutes":80,"blurb":"Linear and volumetric expansion, anomalous water, specific heat, latent heat and mixtures.","why":"Calorimetry is the simplest energy-conservation problem in physics — and the one with the most real-world consequences.","ideas":["Solids expand linearly; volumes expand three times as fast.","Water is anomalous between 0 °C and 4 °C, which is why lakes freeze from the top.","Heat gained equals heat lost in an insulated mixture.","Latent heat changes phase without changing temperature."],"formulas":[{"name":"Linear expansion","latex":"\\Delta L = L\\alpha\\Delta T","note":"α ≈ 10⁻⁵ K⁻¹ for metals."},{"name":"Volumetric expansion","latex":"\\Delta V = V\\gamma\\Delta T,\\quad \\gamma = 3\\alpha","note":"Only for isotropic solids."},{"name":"Heat","latex":"Q = mc\\Delta T","note":"No phase change."},{"name":"Latent heat","latex":"Q = mL","note":"At constant temperature."},{"name":"Mixture","latex":"\\sum m_ic_i(T_f-T_i) = 0","note":"Signed temperatures."}],"pitfalls":["Sign errors in mixture problems — define one temperature direction.","Forgetting that the container and the thermometer also absorb heat.","Forgetting that expansion changes area and volume as the square and cube of the linear coefficient — β = 2α and γ = 3α.","Ignoring that a constrained rod develops thermal stress even though its length does not change; the stress is YαΔT."],"tricks":["If one body is much more massive, the final temperature is close to its initial value.","A bimetallic strip bends toward the metal with the smaller α.","For a bimetallic strip the curvature grows with the difference of the expansion coefficients, not with their sum — a small mismatch produces a large bend."],"history":"Black's latent-heat concept (1761) launched calorimetry; the anomalous expansion of water was mapped by Rumford.","realWorld":["Railway gaps","Thermostats","Cryogenic storage"],"prereqs":["units-dimensions"],"exams":["board","jee-main"],"tags":["expansion","specific heat","latent heat","mixtures"],"fpmWeek":20,"deepDive":"$39"}}]}]
+17:["$","script","script-0",{"src":"/Physics-Infinity/_next/static/chunks/1-zswxv-qt3y8.js","async":true}]
+18:["$","script","script-1",{"src":"/Physics-Infinity/_next/static/chunks/08f0ug0m_6gsp.js","async":true}]
+19:["$","script","script-2",{"src":"/Physics-Infinity/_next/static/chunks/1tik91w13xr_e.js","async":true}]
+1a:["$","$L3a",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@3b"}]}]
+21:["$","meta","10",{"property":"og:locale","content":"en_IN"}]
+22:["$","meta","11",{"property":"og:image","content":"https://sg-shrijit-dev.github.io/Physics-Infinity/opengraph-image?9fad5af8a06c9f72"}]
+23:["$","meta","12",{"property":"og:image:type","content":"image/png"}]
+24:["$","meta","13",{"property":"og:image:width","content":"1200"}]
+25:["$","meta","14",{"property":"og:image:height","content":"630"}]
+26:["$","meta","15",{"property":"og:image:alt","content":"Physics Infinity — from Class 10 to IPhO"}]
+27:["$","meta","16",{"property":"og:type","content":"website"}]
+28:["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}]
+29:["$","meta","18",{"name":"twitter:title","content":"Physics Infinity — From Class 10 to IPhO"}]
+2a:["$","meta","19",{"name":"twitter:description","content":"61 chapters, twelve stages each, from first principles to olympiad mastery."}]
+2b:["$","meta","20",{"name":"twitter:image","content":"https://sg-shrijit-dev.github.io/Physics-Infinity/opengraph-image?9fad5af8a06c9f72"}]
+2c:["$","meta","21",{"name":"twitter:image:alt","content":"Physics Infinity — from Class 10 to IPhO"}]
+2d:["$","meta","22",{"name":"twitter:image:type","content":"image/png"}]
+2e:["$","meta","23",{"name":"twitter:image:width","content":"1200"}]
+2f:["$","meta","24",{"name":"twitter:image:height","content":"630"}]
+30:["$","link","25",{"rel":"icon","href":"/Physics-Infinity/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}]
+31:["$","$L3c","26",{}]
+32:["$","meta",null,{"name":"next-size-adjust","content":""}]
+f:300
+3b:null
+34:true
+f:C
+14:"$undefined"
+11:"$undefined"
+e:"$undefined"
+33:"$undefined"
+1b:"$undefined"

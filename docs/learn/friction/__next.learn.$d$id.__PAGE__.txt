@@ -1,0 +1,67 @@
+1:"$Sreact.fragment"
+2:"/Physics-Infinity/_next/static/chunks/2sv1-y-ytxlqm.js"
+3:"/Physics-Infinity/_next/static/chunks/2l24usugcg1xe.js"
+4:"/Physics-Infinity/_next/static/chunks/2fp0xognrtk2n.js"
+5:"/Physics-Infinity/_next/static/chunks/0bt6p0_fkgtc7.js"
+6:"/Physics-Infinity/_next/static/chunks/0_cbxkom777sb.js"
+7:I[23429,["$2","$3","$4","$5","$6"],"AppShell"]
+8:"/Physics-Infinity/_next/static/chunks/12zzghlqdi8c5.js"
+9:I[39756,["$8"],"default"]
+a:I[37457,["$8"],"default"]
+b:I[5014,["$2","$3","$4","$5","$6"],"default"]
+c:I[22016,["$2","$3","$4","$5","$6"],""]
+d:I[99209,["$2","$3","$4","$5","$6"],"ServiceWorker"]
+1d:"ViewportBoundary"
+1e:I[97367,["$8"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$8"],"$1f"]
+21:"$Sreact.suspense"
+:HL["/Physics-Infinity/_next/static/chunks/2uwchspd_545x.css","style"]
+f:X
+12:X
+12:C
+16:T495,{"@context":"https://schema.org","@type":["LearningResource","Course"],"name":"Friction & Equilibrium","description":"Static versus kinetic friction, angle of repose, wedges and the geometry of toppling.","educationalLevel":"11","learningResourceType":"12-stage chapter ladder","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT90M","url":"https://sg-shrijit-dev.github.io/Physics-Infinity/learn/friction","keywords":"static friction, kinetic friction, incline, toppling, board, jee-main, jee-adv","teaches":["Static friction is self-adjusting up to μsN; kinetic friction is fixed at μkN, opposing sliding.","Friction always acts along the surface, opposite to the *tendency* of relative motion.","The angle of repose satisfies tanθ = μs.","Toppling happens when the normal force reaches the edge of the base — the torque condition fails.","On an incline, resolve along and across the plane and check whether the body can rest at all."],"provider":{"@type":"Organization","name":"Physics Infinity","sameAs":"https://sg-shrijit-dev.github.io/Physics-Infinity"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT90M"}}15:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$16"}}],"$L17"],["$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$f"}}]]
+13:[["children",{"s":{"n":"id","t":"d","k":"friction","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@14","v":"$12","s":"$f"},"c":"$Q15"}]]
+10:[["children",{"s":"learn","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@11","v":"$12","s":"$f"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Physics-Infinity/_next/static/chunks/2uwchspd_545x.css","precedence":"next"}],["$","script","script-0",{"src":"/Physics-Infinity/_next/static/chunks/2sv1-y-ytxlqm.js","async":true}],["$","script","script-1",{"src":"/Physics-Infinity/_next/static/chunks/2l24usugcg1xe.js","async":true}],["$","script","script-2",{"src":"/Physics-Infinity/_next/static/chunks/2fp0xognrtk2n.js","async":true}],["$","script","script-3",{"src":"/Physics-Infinity/_next/static/chunks/0bt6p0_fkgtc7.js","async":true}],["$","script","script-4",{"src":"/Physics-Infinity/_next/static/chunks/0_cbxkom777sb.js","async":true}]],["$","html",null,{"lang":"en","className":"h-full antialiased","suppressHydrationWarning":true,"children":["$","body",null,{"className":"min-h-full grain","children":[["$","$L7",null,{"children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}],"notFound":[["$","div",null,{"className":"mx-auto flex min-h-[70vh] max-w-[700px] flex-col items-center justify-center px-6 text-center","children":[["$","span",null,{"className":"grid h-14 w-14 place-items-center rounded-2xl border border-white/12 bg-white/[0.03]","children":["$","$Lb",null,{"icon":{"name":"compass","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z","key":"9ktpf1"}]]},"className":"h-5 w-5 text-ink-300"}]}],["$","div",null,{"className":"mt-6 font-mono text-[11px] uppercase tracking-[0.3em] text-ink-500","children":"404 · off the manifold"}],["$","h1",null,{"className":"display mt-4 text-[clamp(2rem,5vw,3.2rem)] text-white","children":"This coordinate does not exist."}],["$","p",null,{"className":"mt-4 max-w-md text-[14px] leading-relaxed text-ink-400","children":"The page you asked for is not in this universe. It may have been a chapter id that changed, or a link that escaped."}],["$","div",null,{"className":"mt-8 flex flex-wrap justify-center gap-2","children":[["$","$Lc",null,{"href":"/learn","className":"inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-[13px] font-semibold text-ink-950","children":"Open the knowledge tree"}],["$","$Lc",null,{"href":"/","className":"inline-flex h-11 items-center gap-2 rounded-full border border-white/12 px-6 text-[13px] text-ink-200 hover:border-white/25","children":[["$","$Lb",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"className":"h-3.5 w-3.5"}]," Home"]}]]}]]}],[]]}]}],["$","$Ld",null,{}]]}]}]]}],"p":"$@e","v":null,"s":"$f"},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5"}],["$","meta","2",{"name":"theme-color","content":"#05060a"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Friction & Equilibrium · Physics Infinity"}],["$","meta","1",{"name":"description","content":"Static versus kinetic friction, angle of repose, wedges and the geometry of toppling. Learn Friction & Equilibrium from fundamentals to JEE Advanced and olympiad level."}],["$","meta","2",{"name":"application-name","content":"Physics Infinity"}],["$","meta","3",{"name":"author","content":"Physics Infinity"}],["$","meta","4",{"name":"keywords","content":"physics,JEE Advanced,JEE Main,NSEP,INPhO,APhO,IPhO,olympiad physics,class 10 physics,class 11 physics,class 12 physics,Pathfinder,Irodov,FPM classes"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","link","6",{"rel":"canonical","href":"https://sg-shrijit-dev.github.io/Physics-Infinity/learn/friction/"}],["$","meta","7",{"property":"og:title","content":"Physics Infinity — From Class 10 to IPhO"}],["$","meta","8",{"property":"og:description","content":"A complete physics learning universe. One chapter at a time, from first principles to olympiad mastery."}],["$","meta","9",{"property":"og:site_name","content":"Physics Infinity"}],["$","meta","10",{"property":"og:locale","content":"en_IN"}],"$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31"]}]}],null]}],"$L32"]}],"p":"$@33","v":null,"s":"$f"}},"u":"$@34","b":"uoH4Eyk_IWNwMOo3LLG77"}
+35:"/Physics-Infinity/_next/static/chunks/1-zswxv-qt3y8.js"
+36:"/Physics-Infinity/_next/static/chunks/08f0ug0m_6gsp.js"
+37:"/Physics-Infinity/_next/static/chunks/1tik91w13xr_e.js"
+38:I[53140,["$2","$3","$4","$5","$6","$35","$36","$37"],"ChapterRoute"]
+3a:I[97367,["$8"],"OutletBoundary"]
+3c:I[27201,["$8"],"IconMark"]
+39:T443,Friction is the first place where physics asks you to accept something it cannot fully derive. The laws of dry friction — the force is proportional to the normal force, independent of contact area, and opposes impending motion — are empirical. They work remarkably well, and they are not fundamental.
+
+Working with them requires care about the two regimes. Static friction is a constraint, not a formula: it takes whatever value up to μₛN is needed to prevent sliding. That is why a block on a slope stays put at 20° and at 30° with the same coefficient, and why the answer to "what is the friction force" is often "whatever balances the other forces". Kinetic friction is a fixed μₖN once sliding begins.
+
+The chapter also introduces the incline, which is the single most useful laboratory in elementary mechanics. Rotate the axes and mg becomes mg sin θ along the slope and mg cos θ into it, which is where the classic tan θ = μ makes its first appearance. That angle — the angle of repose — is one of the few results in physics you can measure with a ruler and a book.17:["$","$21",null,{"fallback":["$","div",null,{"className":"mx-auto max-w-3xl px-4 py-24 text-center text-[13px] text-ink-500","children":"Opening the ladder…"}],"children":["$","$L38",null,{"ch":{"id":"friction","title":"Friction & Equilibrium","domain":"mechanics","classTag":"11","level":2,"minutes":90,"blurb":"Static versus kinetic friction, angle of repose, wedges and the geometry of toppling.","why":"Friction questions separate careful students from fast ones. The number of possible cases makes a method — not memory — essential.","ideas":["Static friction is self-adjusting up to μsN; kinetic friction is fixed at μkN, opposing sliding.","Friction always acts along the surface, opposite to the *tendency* of relative motion.","The angle of repose satisfies tanθ = μs.","Toppling happens when the normal force reaches the edge of the base — the torque condition fails.","On an incline, resolve along and across the plane and check whether the body can rest at all."],"formulas":[{"name":"Limiting static friction","latex":"f_{s,max} = \\mu_s N","note":"Not always equal to μsN."},{"name":"Kinetic friction","latex":"f_k = \\mu_k N","note":"Independent of contact area and speed (ideal model)."},{"name":"Angle of repose","latex":"\\tan\\theta = \\mu_s","note":"The steepest incline that holds the block."},{"name":"Block on incline","latex":"a = g(\\sin\\theta - \\mu_k\\cos\\theta)","note":"Sliding down."},{"name":"Toppling condition","latex":"\\tau_{net} \\neq 0 \\text{ about the edge}","note":"Normal force reaches the corner."}],"pitfalls":["Writing f = μN for static friction when the body is not at the limit.","Assuming friction acts down the incline — check the direction of relative motion first.","Ignoring the normal force changing when an external force has a vertical component."],"tricks":["If a problem asks 'minimum force', you are at the limiting case — use μs and set velocity to zero.","For two blocks stacked and pulled, check slipping between them before solving as one body."],"history":"Amontons (1699) and Coulomb (1781) established the laws; tribology remains an active field, with friction still not fully predicted from first principles.","realWorld":["Brake pads","Tyres and aquaplaning","Earthquake faults"],"prereqs":["newtons-laws"],"exams":["board","jee-main","jee-adv"],"tags":["static friction","kinetic friction","incline","toppling"],"fpmWeek":6,"deepDive":"$39"}}]}]
+18:["$","script","script-0",{"src":"/Physics-Infinity/_next/static/chunks/1-zswxv-qt3y8.js","async":true}]
+19:["$","script","script-1",{"src":"/Physics-Infinity/_next/static/chunks/08f0ug0m_6gsp.js","async":true}]
+1a:["$","script","script-2",{"src":"/Physics-Infinity/_next/static/chunks/1tik91w13xr_e.js","async":true}]
+1b:["$","$L3a",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@3b"}]}]
+22:["$","meta","11",{"property":"og:image","content":"https://sg-shrijit-dev.github.io/Physics-Infinity/opengraph-image?9fad5af8a06c9f72"}]
+23:["$","meta","12",{"property":"og:image:type","content":"image/png"}]
+24:["$","meta","13",{"property":"og:image:width","content":"1200"}]
+25:["$","meta","14",{"property":"og:image:height","content":"630"}]
+26:["$","meta","15",{"property":"og:image:alt","content":"Physics Infinity — from Class 10 to IPhO"}]
+27:["$","meta","16",{"property":"og:type","content":"website"}]
+28:["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}]
+29:["$","meta","18",{"name":"twitter:title","content":"Physics Infinity — From Class 10 to IPhO"}]
+2a:["$","meta","19",{"name":"twitter:description","content":"61 chapters, twelve stages each, from first principles to olympiad mastery."}]
+2b:["$","meta","20",{"name":"twitter:image","content":"https://sg-shrijit-dev.github.io/Physics-Infinity/opengraph-image?9fad5af8a06c9f72"}]
+2c:["$","meta","21",{"name":"twitter:image:alt","content":"Physics Infinity — from Class 10 to IPhO"}]
+2d:["$","meta","22",{"name":"twitter:image:type","content":"image/png"}]
+2e:["$","meta","23",{"name":"twitter:image:width","content":"1200"}]
+2f:["$","meta","24",{"name":"twitter:image:height","content":"630"}]
+30:["$","link","25",{"rel":"icon","href":"/Physics-Infinity/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}]
+31:["$","$L3c","26",{}]
+32:["$","meta",null,{"name":"next-size-adjust","content":""}]
+f:300
+3b:null
+34:true
+f:C
+14:"$undefined"
+11:"$undefined"
+e:"$undefined"
+33:"$undefined"
+1c:"$undefined"
