@@ -3,6 +3,8 @@ import { ImageResponse } from "next/og";
 export const alt = "Physics Infinity — from Class 10 to IPhO";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+// Required for `output: "export"`: the OG image must be generated at build time.
+export const dynamic = "force-static";
 
 export default function OpengraphImage() {
   return new ImageResponse(

@@ -8,8 +8,7 @@ export const metadata: Metadata = {
   description: `Build a custom problem set by chapter, ladder stage, format and exam. ${totalQuestionCapacity().toLocaleString("en")}+ graded problems with worked solutions.`,
 };
 
-export default async function PracticePage({ searchParams }: { searchParams: Promise<{ chapter?: string; stage?: string }> }) {
-  const { chapter, stage } = await searchParams;
+export default function PracticePage() {
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-8">
       <SectionLabel>Practice engine</SectionLabel>
@@ -21,7 +20,7 @@ export default async function PracticePage({ searchParams }: { searchParams: Pro
         full worked solution — no answer key errors, no missing steps.
       </p>
       <div className="mt-10">
-        <PracticeBuilder initialChapter={chapter} initialStage={stage ? parseInt(stage, 10) : undefined} />
+        <PracticeBuilder />
       </div>
     </div>
   );

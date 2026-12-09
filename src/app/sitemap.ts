@@ -5,7 +5,10 @@ import { SIMS } from "@/data/sims";
 import { BOOKS } from "@/data/library";
 import { CLASSROOMS } from "@/data/fpm";
 
-const BASE = "https://physicsinfinity.app";
+// Required for `output: "export"` — the sitemap is generated at build time.
+export const dynamic = "force-static";
+
+const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://sg-shrijit-dev.github.io/Physics-Infinity";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

@@ -5,11 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/serve-out.mjs",
     "lint": "eslint",
     "check": "tsx scripts/check-content.mjs",
     "verify": "npm run check && npm test && tsc --noEmit && npm run lint && npm run build",
-    "test": "tsx scripts/test.mjs"
+    "test": "tsx scripts/test.mjs",
+    "build:pages": "next build",
+    "serve": "node scripts/serve-out.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",

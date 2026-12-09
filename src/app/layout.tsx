@@ -4,6 +4,10 @@ import { AppShell } from "@/components/shell/AppShell";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
 
 
+// No custom domain is required: the default is the GitHub Pages address, and
+// NEXT_PUBLIC_SITE_URL overrides it the day a domain exists.
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://sg-shrijit-dev.github.io/Physics-Infinity";
+
 export const metadata: Metadata = {
   title: {
     default: "Physics Infinity — From Class 10 to IPhO",
@@ -30,7 +34,7 @@ export const metadata: Metadata = {
     title: "Physics Infinity — From Class 10 to IPhO",
     description: "61 chapters, twelve stages each, from first principles to olympiad mastery.",
   },
-  metadataBase: new URL("https://physicsinfinity.app"),
+  metadataBase: new URL(SITE),
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
 };

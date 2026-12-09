@@ -9,8 +9,7 @@ export const metadata: Metadata = {
   description: `Every physics chapter as one interconnected tree — ${TOTAL_CHAPTERS} chapters from measurement to quantum mechanics, each with a 12-stage learning ladder.`,
 };
 
-export default async function LearnPage({ searchParams }: { searchParams: Promise<{ domain?: string }> }) {
-  const { domain } = await searchParams;
+export default function LearnPage() {
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-8">
       <SectionLabel>Physics knowledge tree</SectionLabel>
@@ -23,7 +22,7 @@ export default async function LearnPage({ searchParams }: { searchParams: Promis
         its ladder in order.
       </p>
       <div className="mt-10">
-        <ChapterBrowser initialDomain={domain} />
+        <ChapterBrowser />
       </div>
     </div>
   );

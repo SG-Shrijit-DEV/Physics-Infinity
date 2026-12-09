@@ -2,16 +2,24 @@
 
 A complete physics learning universe — Class 10 through IPhO — built as one interconnected chapter tree instead of a video catalogue. Next.js 16 (App Router) · React 19 · Tailwind 4 · TypeScript · zero backend (local-first student state).
 
+**New here? → [`SETUP.md`](SETUP.md)** has the one-click hosting steps and the exact file to open.
+
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm run build   # 177 prerendered pages
+npm run build   # 177 prerendered pages, static export in out/
+npm run serve   # serve out/ with no dependencies
 npm test        # 31-assertion test suite (determinism, answer keys, coverage, planner, tutor)
 npm run check   # content + planner integrity gate (44 checks)
 npm run verify  # check + test + typecheck + lint + build
 ```
 
 ## The map
+
+The build is a **static export** (`output: "export"` in `next.config.ts`), so the whole
+site runs from plain files — GitHub Pages, any CDN, or a USB stick — with no Node server.
+Query-string state (`?stage=`, `?chapter=&n=&seed=`) is read on the client, which is what
+makes a shared practice link work on a static host.
 
 | Area | Routes | What it is |
 | --- | --- | --- |
