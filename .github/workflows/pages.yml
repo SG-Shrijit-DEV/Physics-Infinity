@@ -38,7 +38,11 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
       - name: Disable Jekyll processing
         run: touch out/.nojekyll
+      # enablement: true lets the workflow create the Pages site the first time it
+      # runs, so no manual Settings switch is needed.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
