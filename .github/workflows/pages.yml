@@ -1,7 +1,8 @@
 name: Deploy to GitHub Pages
 
-# Builds the static export and publishes it to GitHub Pages, so the site is
-# reachable at https://<owner>.github.io/<repo>/ with no server and no domain.
+# Only runs when Pages is switched on AND its source is "GitHub Actions".
+# If Pages is off (or uses the branch/docs source), every step is skipped with a
+# message, so `main` never shows a red X for a hosting setting.
 on:
   push:
     branches: [main]
@@ -19,35 +20,57 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
     steps:
+      - name: Is Pages enabled for Actions?
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          body=$(curl -s -H "Authorization: Bearer $GH_TOKEN" \
+            "${{ github.api_url }}/repos/${{ github.repository }}/pages" || true)
+          type=$(echo "$body" | grep -o '"build_type":[[:space:]]*"[a-z]*"' | grep -o '[a-z]*"$' | tr -d '"' || true)
+          if [ "$type" = "workflow" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Pages is enabled with the GitHub Actions source — deploying."
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Pages is not publishing from GitHub Actions (build_type=${type:-none}). Skipping deploy; see SETUP.md."
+          fi
       - uses: actions/checkout@v4
+        if: steps.check.outputs.enabled == 'true'
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.enabled == 'true'
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+        if: steps.check.outputs.enabled == 'true'
       - name: Type check, gate, tests
+        if: steps.check.outputs.enabled == 'true'
         run: |
           npx tsc --noEmit
           npm run check
           npm test
       # Pages serves from /<repo>/, so the build has to know its base path.
       - name: Build static export
-        run: npm run build:pages
+        if: steps.check.outputs.enabled == 'true'
+        run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
       - name: Disable Jekyll processing
+        if: steps.check.outputs.enabled == 'true'
         run: touch out/.nojekyll
-      # enablement: true lets the workflow create the Pages site the first time it
-      # runs, so no manual Settings switch is needed.
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
+        if: steps.check.outputs.enabled == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.check.outputs.enabled == 'true'
         with:
           path: out
   deploy:
     needs: build
+    if: needs.build.outputs.enabled == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
