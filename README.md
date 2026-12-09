@@ -2,7 +2,9 @@
 
 A complete physics learning universe — Class 10 through IPhO — built as one interconnected chapter tree instead of a video catalogue. Next.js 16 (App Router) · React 19 · Tailwind 4 · TypeScript · zero backend (local-first student state).
 
-**New here? → [`SETUP.md`](SETUP.md)** has the one-click hosting steps and the exact file to open.
+**New here? → [`SETUP.md`](SETUP.md)** — the site is prebuilt in [`docs/`](docs); Pages serves it
+with *Settings → Pages → Deploy from a branch → `main` / `docs`*. The public link is
+https://sg-shrijit-dev.github.io/Physics-Infinity/.
 
 ```bash
 npm install
